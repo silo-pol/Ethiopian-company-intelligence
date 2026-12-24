@@ -184,7 +184,7 @@ export function BuildClient({ initialName }: { initialName: string }) {
             <strong className="font-extrabold">Couldn’t build that profile.</strong>
             <p className="mt-1 text-sm leading-relaxed">{error}</p>
             <p className="mt-2 text-sm text-red-900/80">
-              If this is a setup error, add GEMINI_API_KEY to <code className="rounded bg-red-100 px-1 py-0.5 font-mono text-xs">.env.local</code> and
+              If this is a setup error, add GEMINI_API_KEY and EXA_API_KEY to <code className="rounded bg-red-100 px-1 py-0.5 font-mono text-xs">.env.local</code> and
               try again — the builder never fakes a result.
             </p>
           </div>

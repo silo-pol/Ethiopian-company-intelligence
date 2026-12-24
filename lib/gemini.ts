@@ -1,4 +1,4 @@
-import type { RetrievedSource } from "./tavily";
+import type { RetrievedSource } from "./search";
 import type { RawExtraction } from "./validate";
 import { FACT_FIELDS } from "./types";
 

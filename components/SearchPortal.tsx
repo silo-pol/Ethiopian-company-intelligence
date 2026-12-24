@@ -174,7 +174,7 @@ export function SearchPortal({ companies }: { companies: CompanyProfile[] }) {
                   </p>
                 ) : (
                   <p className="mt-3 flex-1 rounded-xl bg-[#faf8f2] px-3.5 py-3 text-sm italic leading-relaxed text-[var(--muted)] ring-1 ring-[var(--line)]">
-                    Not built yet — facts will appear here once the pipeline runs (Gemini key required; Tavily search is keyless).
+                    Not built yet — facts will appear here once the pipeline runs (Gemini + Exa keys required).
                   </p>
                 )}
 

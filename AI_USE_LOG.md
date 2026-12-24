@@ -10,7 +10,8 @@ Fill in the bracketed parts with real examples from the build.
   retrieval-grounded extraction, every fact sourced, honest gaps.
 - Gemini (`gemini-2.5-flash`) — runtime extraction of facts from retrieved
   public sources, structured JSON output.
-- Tavily — public web search (English + Amharic query templates).
+- Exa — public web search (English + Amharic query templates), primary
+  provider. Tavily kept as fallback (see mistake/failure #5).
 - [Copilot / other tools the team used — add here]
 
 ## How we guided the AI
@@ -37,6 +38,13 @@ Fill in the bracketed parts with real examples from the build.
    test it.
 4. [Add one mistake from your own coding with AI tools: what it produced,
    how you checked (test/run/read), and the fix]
+5. **Search provider failure, caught live (2026-12-24).** We first built on
+   Tavily, including its keyless mode so no extra key was needed. Tavily's
+   website then returned CloudFront 403, and keyless search returned 403
+   blocked from the team's connection — seeding wrote 0 profiles. Because
+   the pipeline never fakes data, the failure was loud and honest instead of
+   silent. Fix: switched primary search to Exa (same retrieved-source shape,
+   so extraction/validation were untouched), Tavily kept as fallback.
 
 ## How we checked the work
 

@@ -74,7 +74,7 @@ export default function GraphPage() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 px-6 py-5 text-sm text-[var(--muted)]">
             <span>
-              Add your Gemini API key and run{" "}
+              Add your Gemini + Exa API keys and run{" "}
               <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
                 npm run seed:profiles
               </code>

@@ -3,7 +3,7 @@
  * writes sourced profiles to data/profiles.json (commit that file).
  *
  * Usage:
- *   cp .env.example .env.local   # add GEMINI_API_KEY (TAVILY_API_KEY optional — search runs keyless without it)
+ *   cp .env.example .env.local   # add GEMINI_API_KEY + EXA_API_KEY (TAVILY_API_KEY optional fallback)
  *   npm run seed:profiles
  *   npm run seed:profiles -- bgi-ethiopia derba-cement   # only these slugs
  */
@@ -28,15 +28,20 @@ async function main() {
   if (!process.env.GEMINI_API_KEY) {
     console.error(
       "Missing GEMINI_API_KEY. Copy .env.example to .env.local and add your Gemini key, then re-run. " +
-        "Tavily search works keyless (rate-limited) without TAVILY_API_KEY.",
+        "You also need EXA_API_KEY (free key at dashboard.exa.ai) for web search.",
     );
     process.exit(1);
   }
-  console.log(
-    process.env.TAVILY_API_KEY
-      ? "Tavily: using API key."
-      : "Tavily: no API key set — using free keyless search (rate-limited). Add TAVILY_API_KEY for higher limits.",
-  );
+  if (process.env.EXA_API_KEY?.trim()) {
+    console.log(`Search provider: Exa (type=${process.env.EXA_SEARCH_TYPE?.trim() || "auto"}).`);
+  } else if (process.env.TAVILY_API_KEY?.trim()) {
+    console.log("Search provider: Tavily (API key). Tip: EXA_API_KEY is the primary provider.");
+  } else {
+    console.warn(
+      "WARNING: no EXA_API_KEY or TAVILY_API_KEY set — falling back to Tavily keyless search, " +
+        "which is rate-limited and often blocked (403). Add EXA_API_KEY (free key at dashboard.exa.ai) to .env.local.",
+    );
+  }
   const only = process.argv.slice(2);
   const targets = SEED_COMPANIES.filter((c) => only.length === 0 || only.includes(c.slug));
   const outFile = path.join(process.cwd(), "data", "profiles.json");

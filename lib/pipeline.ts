@@ -1,4 +1,4 @@
-import { retrieveSources } from "./tavily";
+import { retrieveSources, searchProviderLabel } from "./search";
 import { extractWithGemini } from "./gemini";
 import { validateExtraction } from "./validate";
 import { slugify, stripPersonalDetails } from "./normalize";
@@ -21,11 +21,11 @@ export interface BuildInput {
  * -> code validation -> save. The LLM never writes from memory.
  */
 export async function buildProfile(input: BuildInput, onProgress: ProgressFn): Promise<CompanyProfile> {
-  const { geminiConfigured, geminiModel, tavilyMode } = configStatus();
+  const { geminiConfigured, geminiModel, searchProvider } = configStatus();
   if (!geminiConfigured) {
     throw new Error(
       "Setup needed: GEMINI_API_KEY not configured. Copy .env.example to .env.local, add your Gemini key, and restart. " +
-        "Tavily search works keyless (rate-limited) without a key. No profile was faked.",
+        "Also add EXA_API_KEY (free key at dashboard.exa.ai) for web search. No profile was faked.",
     );
   }
 
@@ -35,9 +35,17 @@ export async function buildProfile(input: BuildInput, onProgress: ProgressFn): P
   const amharicName = input.amharicName ?? existing?.amharicName ?? "";
   const aliases = input.aliases ?? existing?.aliases ?? [];
 
-  onProgress("Normalising name and aliases", [name, amharicName, ...aliases].filter(Boolean).join(" · ") + (tavilyMode === "keyless" ? " · Tavily keyless search (rate-limited)" : ""));
-  const sources = await retrieveSources(name, amharicName, aliases, process.env.TAVILY_API_KEY, (m) =>
-    onProgress("Searching public sources", m),
+  onProgress("Normalising name and aliases", [name, amharicName, ...aliases].filter(Boolean).join(" · ") + ` · ${searchProviderLabel(searchProvider)}`);
+  const sources = await retrieveSources(
+    name,
+    amharicName,
+    aliases,
+    {
+      exaApiKey: process.env.EXA_API_KEY,
+      tavilyApiKey: process.env.TAVILY_API_KEY,
+      exaSearchType: process.env.EXA_SEARCH_TYPE,
+    },
+    (m) => onProgress("Searching public sources", m),
   );
   onProgress("Sources retrieved", `${sources.length} public pages. Extracting facts with Gemini (${geminiModel})…`);
 

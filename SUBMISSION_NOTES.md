@@ -34,7 +34,7 @@ Buyer: bank credit and procurement teams, importers and investors vetting
 Ethiopian suppliers/counterparties; journalists and job seekers as secondary
 users. Route to market: [direct sales to banks/importers, partnerships,
 freemium portal]. Pricing: [per-seat subscription / per-report fee, ETB].
-Costs: hosting [ETB/month], per profile ≈ 6 Tavily searches + 1 Gemini call
+Costs: hosting [ETB/month], per profile ≈ 6 Exa searches + 1 Gemini call
 ≈ [calculate from your usage], data is public sources.
 
 ## One constraint and how we solved it
@@ -46,7 +46,7 @@ instead of filling them with guesses.]
 
 ## Data sources
 
-Public web only via Tavily search: company sites, Ethiopian business news
+Public web only via Exa search (Tavily fallback): company sites, Ethiopian business news
 (Addis Fortune, Capital, The Reporter, Ethiopian Business Review, Shega),
 official pages, job adverts. Login-walled social pages excluded; no private
 groups; no personal phone numbers shown.
