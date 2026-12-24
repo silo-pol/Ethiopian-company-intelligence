@@ -5,6 +5,8 @@ import { FACT_FIELDS, completeness, factCount } from "@/lib/types";
 import { computeTrustScorecard } from "@/lib/trust";
 import { ReportActions } from "@/components/ReportActions";
 import { TrustScorecard } from "@/components/TrustScorecard";
+import { CompanyIntelligenceMark } from "@/components/branding/company-intelligence-mark";
+import { CompanyLogo } from "@/components/branding/company-logo";
 import { T } from "@/components/LanguageProvider";
 
 export const dynamic = "force-dynamic";
@@ -23,20 +25,27 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
   const gaps = FACT_FIELDS.filter((f) => p.facts[f.key].length === 0);
 
   return (
+    <div className="container-eci py-8 sm:py-10">
     <article className="card overflow-hidden">
       {/* ---------- report header ---------- */}
       <div className="hero-mesh px-6 py-7 text-white sm:px-8">
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <p className="eyebrow text-teal-300"><T k="reportEyebrow" /></p>
-            <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-              {p.name}
-            </h1>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {p.amharicName && <span className="chip glass text-slate-100">{p.amharicName}</span>}
-              <span className="chip bg-teal-400/15 text-teal-100 ring-1 ring-teal-300/30">
-                {p.sector}
-              </span>
+          <div className="flex min-w-0 items-start gap-4">
+            <CompanyLogo name={p.name} slug={p.slug} size="lg" />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <CompanyIntelligenceMark size={20} />
+                <p className="eyebrow text-[#56D6C2]"><T k="reportEyebrow" /></p>
+              </div>
+              <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+                {p.name}
+              </h1>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {p.amharicName && <span className="chip glass text-slate-100">{p.amharicName}</span>}
+                <span className="chip bg-[#19C6AD]/15 text-[#56D6C2] ring-1 ring-[#19C6AD]/30">
+                  {p.sector}
+                </span>
+              </div>
             </div>
           </div>
           <ReportActions profile={p} />
@@ -199,5 +208,6 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
         </p>
       </div>
     </article>
+    </div>
   );
 }

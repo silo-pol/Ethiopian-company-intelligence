@@ -19,10 +19,16 @@ export default async function TrackerPage() {
       c.facts[t.key].map((fact) => ({ company: c, kind: t, fact })),
     ),
   );
-  items.sort((a, b) => (b.fact.sourceDate > a.fact.sourceDate ? 1 : -1));
+  items.sort((a, b) => {
+    const aKnown = /^\d{4}-\d{2}-\d{2}$/.test(a.fact.sourceDate);
+    const bKnown = /^\d{4}-\d{2}-\d{2}$/.test(b.fact.sourceDate);
+    if (aKnown && !bKnown) return -1;
+    if (!aKnown && bKnown) return 1;
+    return b.fact.sourceDate.localeCompare(a.fact.sourceDate);
+  });
 
   return (
-    <div>
+    <div className="container-eci py-8 sm:py-10">
       <p className="eyebrow text-[var(--pine)]"><T k="trackerEyebrow" /></p>
       <h1 className="page-title mt-2"><T k="trackerTitle" /></h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">

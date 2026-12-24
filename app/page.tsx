@@ -1,8 +1,9 @@
 import { getAllProfiles } from "@/lib/store";
-import { SearchPortal } from "@/components/SearchPortal";
+import { LandingPage } from "@/components/landing/landing-page";
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
-  return <SearchPortal companies={await getAllProfiles()} />;
+export default async function RootLandingPage() {
+  const companies = await getAllProfiles();
+  return <LandingPage companies={companies} />;
 }

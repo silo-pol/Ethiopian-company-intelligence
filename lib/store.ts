@@ -186,6 +186,7 @@ export function configStatus() {
     tavilySearchAvailable: true,
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
     geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+    addisAiConfigured: Boolean(process.env.ADDIS_API_KEY?.trim()),
     databaseConfigured: Boolean(getDatabaseUrl()),
     databaseProvider: "postgresql" as const,
   };

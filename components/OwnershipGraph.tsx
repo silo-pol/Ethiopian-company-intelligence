@@ -16,6 +16,7 @@ import {
   type GraphNode,
   type RelationType,
 } from "@/lib/graph";
+import { matchesQuery } from "@/lib/normalize";
 
 const W = 1200;
 const H = 760;
@@ -111,10 +112,10 @@ export function OwnershipGraph({ data }: { data: GraphData }) {
   );
 
   const searchResults = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     if (q.length < 2) return [];
     return data.nodes
-      .filter((n) => n.name.toLowerCase().includes(q))
+      .filter((n) => matchesQuery(q, [n.name]))
       .sort((a, b) => b.degree - a.degree)
       .slice(0, 8);
   }, [query, data]);

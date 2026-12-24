@@ -31,11 +31,77 @@ export function translateSector(sector: string, lang: Lang): string {
 
 export const STRINGS = {
   brandSubtitle: { en: "Sourced profiles · የኢትዮጵያ ኩባንያዎች", am: "በማስረጃ የተደገፉ መረጃዎች · Ethiopia" },
-  navSearch: { en: "Search", am: "ፍለጋ" },
+  navSearch: { en: "Discover", am: "አግኝ" },
+  navHome: { en: "Overview", am: "አጠቃላይ" },
+  navDiscover: { en: "Discover Companies", am: "ኩባንያዎችን አግኝ" },
+  navSectors: { en: "Sectors", am: "ዘርፎች" },
   navCompare: { en: "Compare", am: "አወዳድር" },
-  navGraph: { en: "Ownership map", am: "የባለቤትነት ካርታ" },
-  navTracker: { en: "Tracker", am: "ክትትል" },
-  navBuild: { en: "Build profile", am: "መረጃ ፍጠር" },
+  navGraph: { en: "Ownership Network", am: "የባለቤትነት ካርታ" },
+  navTracker: { en: "Business Tracker", am: "የንግድ ክትትል" },
+  navBuild: { en: "Build Profile", am: "መረጃ ፍጠር" },
+
+  // Landing experience (/)
+  landEyebrow: { en: "Evidence-first corporate intelligence", am: "በማስረጃ ላይ የተመሠረተ የኩባንያ መረጃ" },
+  landHeadline: {
+    en: "Understand the businesses shaping Ethiopia.",
+    am: "ኢትዮጵያን የሚገነቡ ኩባንያዎችን በትክክል ይረዱ።",
+  },
+  landSubtitle: {
+    en: "Discover who owns them, what they do, where they operate, and how they are growing — backed by evidence, not assumptions.",
+    am: "ባለቤታቸው ማን እንደሆነ፣ ምን እንደሚሠሩ፣ የት እንደሚንቀሳቀሱ እና እንዴት እያደጉ እንደሆነ — በግምት ሳይሆን በሕዝባዊ ማስረጃ።",
+  },
+  landPrimaryCta: { en: "Explore Company Intelligence", am: "የኩባንያ መረጃን ያስሱ" },
+  landSecondaryCta: { en: "See How It Works", am: "እንዴት እንደሚሠራ ይመልከቱ" },
+  landExploreAll: { en: "Explore all companies", am: "ሁሉንም ኩባንያዎች ያስሱ" },
+  landFinalHeadline: {
+    en: "Make better business decisions with better information.",
+    am: "በተሻለ መረጃ የተሻሉ የንግድ ውሳኔዎችን ያድርጉ።",
+  },
+  landFinalCta: { en: "Explore the platform", am: "መድረኩን ያስሱ" },
+
+  // Intelligence Home (/home)
+  homeEyebrow: { en: "Intelligence Overview", am: "የመረጃ ማጠቃለያ" },
+  homeTitle: {
+    en: "Explore Ethiopia’s Corporate Landscape.",
+    am: "የኢትዮጵያን የንግድ ገጽታ ያስሱ።",
+  },
+  homeSubtitle: {
+    en: "Discover the companies, industries and relationships shaping Ethiopia’s economy.",
+    am: "የኢትዮጵያን ኢኮኖሚ የሚቀርጹ ኩባንያዎችን፣ ዘርፎችን እና ግንኙነቶችን ያግኙ።",
+  },
+  homeSearchPlaceholder: {
+    en: "Search companies in English or Amharic...",
+    am: "ኩባንያዎችን በእንግሊዝኛ ወይም በአማርኛ ይፈልጉ...",
+  },
+  homeStatCompanies: { en: "Companies profiled", am: "የተመዘገቡ ኩባንያዎች" },
+  homeStatSectors: { en: "Sectors covered", am: "የተሸፈኑ ዘርፎች" },
+  homeStatFacts: { en: "Sourced facts", am: "በምንጭ የተረጋገጡ መረጃዎች" },
+  homeStatUpdated: { en: "Built profiles", am: "የተገነቡ መረጃዎች" },
+  homeFeaturedTitle: { en: "Featured companies", am: "ተለይተው የቀረቡ ኩባንያዎች" },
+  homeSectorTitle: { en: "Explore by sector", am: "በዘርፍ ያስሱ" },
+  homeFeedTitle: { en: "Recent business intelligence", am: "የቅርብ ጊዜ የንግድ መረጃዎች" },
+  homeViewAll: { en: "View all", am: "ሁሉንም ይመልከቱ" },
+
+  // Addis AI assistant
+  assistantLabel: { en: "Addis AI", am: "አዲስ AI" },
+  assistantTitle: { en: "Addis AI Assistant", am: "የአዲስ AI ረዳት" },
+  assistantSubtitle: {
+    en: "Bilingual navigation & business research helper",
+    am: "የአማርኛ እና እንግሊዝኛ የንግድ ምርምር ረዳት",
+  },
+  assistantPlaceholder: {
+    en: "Ask in English or Amharic...",
+    am: "በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ...",
+  },
+  assistantSend: { en: "Send", am: "ላክ" },
+  assistantUnconfiguredTitle: {
+    en: "Addis AI is not connected yet",
+    am: "አዲስ AI ገና አልተገናኘም",
+  },
+  assistantUnconfiguredBody: {
+    en: "This workspace uses the official Addis AI REST adapter. Add ADDIS_API_KEY in .env.local to enable live answers — nothing is faked.",
+    am: "ይህ መተግበሪያ ከAddis AI ጋር ለመገናኘት ዝግጁ ነው። ቀጥታ መልስ ለማግኘት ADDIS_API_KEY በ.env.local ያስገቡ።",
+  },
 
   footerTagline: {
     en: "Built from public sources only. Every fact links to its source and date. Gaps are marked “not found in public sources” rather than guessed. No private phone numbers or personal details are shown.",

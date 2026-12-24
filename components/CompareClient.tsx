@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { FACT_FIELDS, completeness, factCount, type CompanyProfile } from "@/lib/types";
 import { FIELD_LABELS_AM, translateSector } from "@/lib/i18n";
+import { CompanyLogo } from "@/components/branding/company-logo";
 import { useLang } from "./LanguageProvider";
 
 const COMPARE_FIELDS = FACT_FIELDS.filter((f) =>
@@ -19,12 +20,12 @@ export function CompareClient({
 }) {
   const { lang, tr } = useLang();
   const sectors = useMemo(() => [...new Set(companies.map((c) => c.sector))], [companies]);
-  const [sector, setSector] = useState(
-    initialSector && sectors.includes(initialSector) ? initialSector : sectors[0],
-  );
+  const initialValidSector =
+    initialSector && sectors.includes(initialSector) ? initialSector : sectors[0];
+  const [sector, setSector] = useState(initialValidSector);
   const inSector = companies.filter((c) => c.sector === sector);
   const [selected, setSelected] = useState<string[]>(() =>
-    companies.filter((c) => c.sector === (initialSector ?? sectors[0])).slice(0, 4).map((c) => c.slug),
+    companies.filter((c) => c.sector === initialValidSector).slice(0, 4).map((c) => c.slug),
   );
 
   function chooseSector(s: string) {
@@ -74,19 +75,23 @@ export function CompareClient({
         <div className="mt-3 flex flex-wrap gap-2">
           {inSector.map((c) => {
             const active = selected.includes(c.slug);
+            const atLimit = !active && selected.length >= 4;
             return (
               <label
                 key={c.slug}
                 className={
                   active
                     ? "flex cursor-pointer items-center gap-2 rounded-full border border-teal-600/50 bg-[var(--mint)] px-4 py-2 text-sm font-semibold text-[var(--pine-dark)] shadow-sm transition dark:border-teal-400/45"
-                    : "flex cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-teal-600/40 dark:bg-[#13253b] dark:text-slate-200 dark:hover:border-teal-400/50"
+                    : atLimit
+                      ? "flex cursor-not-allowed items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-4 py-2 text-sm text-[var(--muted)] opacity-55"
+                      : "flex cursor-pointer items-center gap-2 rounded-full border border-[var(--line)] bg-white px-4 py-2 text-sm text-slate-700 transition hover:border-teal-600/40 dark:bg-[#13253b] dark:text-slate-200 dark:hover:border-teal-400/50"
                 }
               >
                 <input
                   type="checkbox"
                   className="h-4 w-4 accent-teal-600"
                   checked={active}
+                  disabled={atLimit}
                   onChange={() => toggle(c.slug)}
                 />
                 {c.name}
@@ -122,12 +127,15 @@ export function CompareClient({
                       scope="col"
                       className="sticky top-0 z-10 min-w-[190px] border-b border-[var(--line)] bg-[#eef3f1] p-4 align-bottom dark:bg-[#112438]"
                     >
-                      <Link
-                        className="text-[0.98rem] font-extrabold tracking-tight text-[var(--ink)] transition hover:text-[var(--pine-dark)]"
-                        href={`/companies/${c.slug}`}
-                      >
-                        {c.name}
-                      </Link>
+                      <div className="flex items-center gap-2.5">
+                        <CompanyLogo name={c.name} slug={c.slug} size="sm" />
+                        <Link
+                          className="text-[0.95rem] font-extrabold tracking-tight text-[var(--ink)] transition hover:text-[var(--pine-dark)]"
+                          href={`/companies/${c.slug}`}
+                        >
+                          {c.name}
+                        </Link>
+                      </div>
                       <div className="mt-1 text-xs font-normal leading-relaxed text-[var(--muted)]">
                         {c.amharicName && <span className="block">{c.amharicName}</span>}
                         {factCount(c)} facts · {completeness(c)}% complete

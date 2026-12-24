@@ -9,5 +9,9 @@ export default async function BuildPage({
   searchParams: Promise<{ name?: string }>;
 }) {
   const [{ name }, initialLogs] = await Promise.all([searchParams, getRecentBuildLogs(12)]);
-  return <BuildClient initialName={name ?? ""} initialLogs={initialLogs} />;
+  return (
+    <div className="container-eci py-8 sm:py-10">
+      <BuildClient initialName={name ?? ""} initialLogs={initialLogs} />
+    </div>
+  );
 }

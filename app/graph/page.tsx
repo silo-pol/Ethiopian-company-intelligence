@@ -16,7 +16,7 @@ export default async function GraphPage() {
   const entities = data.nodes.length - companies;
 
   return (
-    <div>
+    <div className="container-eci py-8 sm:py-10">
       <p className="eyebrow text-[var(--pine)]"><T k="graphEyebrow" /></p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <h1 className="page-title"><T k="graphTitle" /></h1>

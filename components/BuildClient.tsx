@@ -64,10 +64,22 @@ export function BuildClient({
     const es = new EventSource(`/api/build?name=${encodeURIComponent(name.trim())}`);
     sourceRef.current = es;
     es.onmessage = (ev) => {
-      const msg = JSON.parse(ev.data);
-      if (msg.type === "step") setSteps((s) => [...s, { step: msg.step, detail: msg.detail }]);
+      let msg: {
+        type?: string;
+        step?: string;
+        detail?: string;
+        audit?: ValidationAudit;
+        profile?: CompanyProfile;
+        message?: string;
+      };
+      try {
+        msg = JSON.parse(ev.data);
+      } catch {
+        return;
+      }
+      if (msg.type === "step" && msg.step) setSteps((s) => [...s, { step: msg.step!, detail: msg.detail }]);
       if (msg.type === "audit" && msg.audit) setAudit(msg.audit);
-      if (msg.type === "done") {
+      if (msg.type === "done" && msg.profile) {
         setProfile(msg.profile);
         if (msg.audit) setAudit(msg.audit);
         setRunning(false);
@@ -75,7 +87,7 @@ export function BuildClient({
         void refreshLogs();
       }
       if (msg.type === "error") {
-        setError(msg.message);
+        setError(msg.message ?? "Build failed.");
         setRunning(false);
         es.close();
         void refreshLogs();
@@ -135,6 +147,19 @@ export function BuildClient({
                 tr("buildCta")
               )}
             </button>
+            {running && (
+              <button
+                type="button"
+                onClick={() => {
+                  sourceRef.current?.close();
+                  setRunning(false);
+                  setError("Build cancelled.");
+                }}
+                className="btn glass shrink-0 !rounded-2xl !px-5 !py-3.5 text-sm text-white hover:bg-white/15"
+              >
+                Cancel
+              </button>
+            )}
           </form>
           <ol className="mt-7 flex flex-wrap gap-2 text-xs font-medium text-slate-200" aria-label="How building works">
             {["Search public sources", "Extract with Gemini", "Validate every fact", "Show gaps honestly"].map(
@@ -360,8 +385,8 @@ export function BuildClient({
               ✓
             </span>
             <span>
-              Profile built and saved to PostgreSQL. It now appears in{" "}
-              <Link className="font-bold underline underline-offset-3" href="/">search</Link>,{" "}
+              Profile built and saved. It now appears in{" "}
+              <Link className="font-bold underline underline-offset-3" href="/discover">company search</Link>,{" "}
               <Link className="font-bold underline underline-offset-3" href={`/companies/${profile.slug}`}>
                 its own page
               </Link>{" "}

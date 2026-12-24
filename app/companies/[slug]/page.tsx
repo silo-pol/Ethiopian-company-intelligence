@@ -8,5 +8,9 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const profile = await getProfile(slug);
   if (!profile) notFound();
-  return <ProfileView profile={profile} />;
+  return (
+    <div className="container-eci py-8 sm:py-10">
+      <ProfileView profile={profile} />
+    </div>
+  );
 }

@@ -9,5 +9,9 @@ export default async function ComparePage({
   searchParams: Promise<{ sector?: string }>;
 }) {
   const { sector } = await searchParams;
-  return <CompareClient companies={await getAllProfiles()} initialSector={sector} />;
+  return (
+    <div className="container-eci py-8 sm:py-10">
+      <CompareClient companies={await getAllProfiles()} initialSector={sector} />
+    </div>
+  );
 }
