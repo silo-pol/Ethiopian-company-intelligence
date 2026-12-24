@@ -4,11 +4,15 @@ import Link from "next/link";
 import { EcosystemVisual } from "./ecosystem-visual";
 import { useLang } from "@/components/LanguageProvider";
 
+import type { CompanyProfile } from "@/lib/types";
+
 export function HeroSection({
+  companies,
   companyCount,
   sectorCount,
   totalFacts,
 }: {
+  companies: CompanyProfile[];
   companyCount: number;
   sectorCount: number;
   totalFacts: number;
@@ -73,7 +77,7 @@ export function HeroSection({
         </div>
 
         <div className="rise-in">
-          <EcosystemVisual />
+          <EcosystemVisual companies={companies} />
         </div>
       </div>
     </section>

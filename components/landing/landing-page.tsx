@@ -12,6 +12,7 @@ export function LandingPage({ companies }: { companies: CompanyProfile[] }) {
   return (
     <div>
       <HeroSection
+        companies={companies}
         companyCount={companies.length}
         sectorCount={sectorCount}
         totalFacts={totalFacts}

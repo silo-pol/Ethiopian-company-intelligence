@@ -302,14 +302,14 @@ html.dark .link-source {
 }
 .link-source:hover { text-decoration-color: var(--primary); }
 
-/* Executive dark surface (used on hero panels & report headers) */
+/* Executive dark surface (refined, warm atmospheric slate-navy) */
 .hero-mesh {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(620px 320px at 88% -15%, rgb(25 198 173 / 0.22), transparent 62%),
-    radial-gradient(500px 280px at 2% 110%, rgb(231 182 79 / 0.14), transparent 58%),
-    linear-gradient(145deg, #071421 0%, #0b1c2e 55%, #0d2b38 100%);
+    radial-gradient(680px 360px at 84% -10%, rgb(25 198 173 / 0.16), transparent 64%),
+    radial-gradient(540px 310px at 8% 108%, rgb(231 182 79 / 0.14), transparent 60%),
+    linear-gradient(140deg, #0b1c2e 0%, #0f2439 52%, #113044 100%);
   border: 1px solid rgb(255 255 255 / 0.08);
 }
 .hero-mesh::after {
@@ -344,6 +344,34 @@ html.dark .link-source {
   50% { opacity: 1; }
 }
 .pulse-dot { animation: pulse-dot 3s ease-in-out infinite; }
+
+/* Addis AI voice equalizer bars */
+@keyframes voice-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+.voice-bar {
+  transform-origin: center;
+  animation: voice-bar 900ms ease-in-out infinite;
+}
+
+/* Ethiopia-wide corporate network corridor flow */
+@keyframes corridor-dash {
+  to { stroke-dashoffset: -28; }
+}
+.corridor-flow {
+  animation: corridor-dash 7s linear infinite;
+}
+
+@keyframes node-pulse-anim {
+  0%, 100% { opacity: 0.45; transform: scale(0.94); }
+  50% { opacity: 0.95; transform: scale(1.1); }
+}
+.node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse-anim 3.4s ease-in-out infinite;
+}
 
 /* Animated build indicator */
 @keyframes pulse-ring {
@@ -395,6 +423,7 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
   .card-hover:hover { transform: none; }
+  .corridor-particle { display: none; }
 }
 
 /* ---------- print: one-page supplier check ---------- */

@@ -1,22 +1,50 @@
 import { NextResponse } from "next/server";
-import { askAddisAi, isAddisAiConfigured } from "@/lib/addis-ai";
+import {
+  askAddisAi,
+  checkRateLimit,
+  clientIpFromRequest,
+  isAddisAiConfigured,
+  type ChatTurn,
+} from "@/lib/addis-ai";
+import { buildAssistantContext, detectLanguage } from "@/lib/assistant-context";
 import { getAllProfiles } from "@/lib/store";
-import { factCount } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return NextResponse.json({
-    configured: isAddisAiConfigured(),
-    provider: "addis-ai",
-    docs: "https://docs.addisassistant.com",
-  });
+  return NextResponse.json(
+    {
+      configured: isAddisAiConfigured(),
+      provider: "addis-ai",
+      defaultVoice: "am-hana",
+      capabilities: {
+        chat: true,
+        scribeLiveStt: true,
+        voices2StreamingTts: true, // Amharic / African languages
+      },
+      docs: "https://docs.addisassistant.com",
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(req: Request) {
+  const ip = clientIpFromRequest(req);
+  const limit = checkRateLimit(`assistant:${ip}`, 25, 60_000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Too many assistant requests. Please wait a moment." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec), "Cache-Control": "no-store" } },
+    );
+  }
+
   try {
-    const body = (await req.json()) as { prompt?: string; lang?: "en" | "am" };
-    const prompt = String(body.prompt ?? "").trim();
+    const body = (await req.json()) as {
+      prompt?: string;
+      lang?: "en" | "am";
+      history?: { role?: string; content?: string }[];
+    };
+    const prompt = String(body.prompt ?? "").trim().slice(0, 1200);
     if (!prompt) {
       return NextResponse.json({ error: "Please enter a question." }, { status: 400 });
     }
@@ -28,29 +56,49 @@ export async function POST(req: Request) {
           error:
             "Addis AI is not configured yet. Add ADDIS_API_KEY to .env.local to enable live English & Amharic assistance.",
         },
-        { status: 503 },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
       );
     }
 
+    // Auto-match Ethiopic script when user speaks/types Amharic regardless of UI toggle.
+    const effectiveLang = detectLanguage(prompt, body.lang === "en" ? "en" : "am");
+
+    const history: ChatTurn[] = Array.isArray(body.history)
+      ? body.history
+          .filter(
+            (h): h is { role: "user" | "assistant"; content: string } =>
+              (h?.role === "user" || h?.role === "assistant") && typeof h.content === "string",
+          )
+          .slice(-6)
+          .map((h) => ({ role: h.role, content: h.content.slice(0, 500) }))
+      : [];
+
     const profiles = await getAllProfiles();
-    const contextSummary = profiles
-      .slice(0, 20)
-      .map(
-        (c) =>
-          `- ${c.name}${c.amharicName ? ` (${c.amharicName})` : ""} | sector: ${c.sector} | status: ${c.status} | sourcedFacts: ${factCount(c)}`,
-      )
-      .join("\n");
+    const ctx = buildAssistantContext(prompt, profiles, effectiveLang);
 
     const result = await askAddisAi({
       prompt,
-      lang: body.lang === "am" ? "am" : "en",
-      contextSummary,
+      lang: effectiveLang,
+      history,
+      contextSummary: ctx.contextSummary,
     });
 
     if (result.error) {
-      return NextResponse.json(result, { status: 502 });
+      return NextResponse.json(
+        { ...result, suggestedLinks: ctx.suggestedLinks, matchedCompanies: ctx.matchedCompanies },
+        { status: 502, headers: { "Cache-Control": "no-store" } },
+      );
     }
-    return NextResponse.json(result);
+
+    return NextResponse.json(
+      {
+        ...result,
+        lang: effectiveLang,
+        suggestedLinks: ctx.suggestedLinks,
+        matchedCompanies: ctx.matchedCompanies,
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
