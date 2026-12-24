@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAllProfiles } from "@/lib/store";
 import { buildGraphData } from "@/lib/graph";
 import { OwnershipGraph } from "@/components/OwnershipGraph";
+import { T } from "@/components/LanguageProvider";
 
 export const dynamic = "force-dynamic";
 
@@ -9,16 +10,16 @@ export const dynamic = "force-dynamic";
  * Ownership / partner map derived ONLY from sourced relationship facts.
  * No relationship facts yet -> honest empty state, never an invented graph.
  */
-export default function GraphPage() {
-  const data = buildGraphData(getAllProfiles());
+export default async function GraphPage() {
+  const data = buildGraphData(await getAllProfiles());
   const companies = data.nodes.filter((n) => n.kind === "company").length;
   const entities = data.nodes.length - companies;
 
   return (
     <div>
-      <p className="eyebrow text-[var(--pine)]">Relationships</p>
+      <p className="eyebrow text-[var(--pine)]"><T k="graphEyebrow" /></p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="page-title">Ownership &amp; partner map</h1>
+        <h1 className="page-title"><T k="graphTitle" /></h1>
         {data.edges.length > 0 && (
           <dl className="flex gap-2.5" aria-label="Map statistics">
             {[
@@ -69,7 +70,7 @@ export default function GraphPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 px-6 py-5 text-sm text-[var(--muted)]">
             <span>
               Add your Gemini + Exa API keys and run{" "}
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)] dark:bg-slate-800">
                 npm run seed:profiles
               </code>
               , or

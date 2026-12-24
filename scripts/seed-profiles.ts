@@ -22,6 +22,7 @@ for (const file of [".env.local", ".env"]) {
 
 import { SEED_COMPANIES } from "../lib/seed";
 import { buildProfile } from "../lib/pipeline";
+import { getPool } from "../lib/db";
 import { factCount, type CompanyProfile } from "../lib/types";
 
 async function main() {
@@ -64,8 +65,9 @@ async function main() {
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, JSON.stringify(existing, null, 2));
   }
-  console.log(`\nWrote ${Object.keys(existing).length} profile(s) to data/profiles.json`);
+  console.log(`\nWrote ${Object.keys(existing).length} profile(s) to data/profiles.json (and PostgreSQL if DATABASE_URL is configured).`);
   console.log("Review a few facts against their sources, then commit data/profiles.json.");
+  await getPool()?.end();
 }
 
 main();

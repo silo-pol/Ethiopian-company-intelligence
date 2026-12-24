@@ -9,5 +9,5 @@ export default async function ComparePage({
   searchParams: Promise<{ sector?: string }>;
 }) {
   const { sector } = await searchParams;
-  return <CompareClient companies={getAllProfiles()} initialSector={sector} />;
+  return <CompareClient companies={await getAllProfiles()} initialSector={sector} />;
 }

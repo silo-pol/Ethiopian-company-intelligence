@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
-import { configStatus, getAllProfiles } from "@/lib/store";
+import { configStatus, getAllProfiles, getDatabaseHealth } from "@/lib/store";
 import { factCount } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-/** Reports configuration (search provider: exa / tavily-key / tavily-keyless) — never exposes keys. */
+/** Reports server, database & search configuration — never exposes secrets. */
 export async function GET() {
-  const profiles = getAllProfiles();
+  const [profiles, database] = await Promise.all([getAllProfiles(), getDatabaseHealth()]);
   return NextResponse.json({
     ok: true,
     ...configStatus(),
+    database,
     companies: profiles.length,
     builtProfiles: profiles.filter((p) => p.status === "built").length,
     totalSourcedFacts: profiles.reduce((n, p) => n + factCount(p), 0),

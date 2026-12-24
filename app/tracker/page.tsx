@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { getAllProfiles } from "@/lib/store";
 import type { FactField } from "@/lib/types";
+import { T } from "@/components/LanguageProvider";
 
 export const dynamic = "force-dynamic";
 
 const TRACKED: { key: FactField; label: string; icon: string; disc: string }[] = [
-  { key: "news", label: "News", icon: "📰", disc: "bg-sky-100 ring-sky-600/20" },
-  { key: "hiring", label: "Hiring", icon: "🧑‍💼", disc: "bg-emerald-100 ring-emerald-600/20" },
-  { key: "expansion", label: "Expansion", icon: "🏭", disc: "bg-amber-100 ring-amber-600/25" },
+  { key: "news", label: "News", icon: "📰", disc: "bg-sky-100 ring-sky-600/20 dark:bg-sky-900/40 dark:ring-sky-400/25" },
+  { key: "hiring", label: "Hiring", icon: "🧑‍💼", disc: "bg-emerald-100 ring-emerald-600/20 dark:bg-emerald-900/40 dark:ring-emerald-400/25" },
+  { key: "expansion", label: "Expansion", icon: "🏭", disc: "bg-amber-100 ring-amber-600/25 dark:bg-amber-900/40 dark:ring-amber-400/25" },
 ];
 
 /** Company news / hiring / expansion tracker, from dated sourced facts only. */
-export default function TrackerPage() {
-  const companies = getAllProfiles();
+export default async function TrackerPage() {
+  const companies = await getAllProfiles();
   const items = companies.flatMap((c) =>
     TRACKED.flatMap((t) =>
       c.facts[t.key].map((fact) => ({ company: c, kind: t, fact })),
@@ -22,8 +23,8 @@ export default function TrackerPage() {
 
   return (
     <div>
-      <p className="eyebrow text-[var(--pine)]">Signals</p>
-      <h1 className="page-title mt-2">News, hiring &amp; expansion tracker</h1>
+      <p className="eyebrow text-[var(--pine)]"><T k="trackerEyebrow" /></p>
+      <h1 className="page-title mt-2"><T k="trackerTitle" /></h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">
         What companies announced, where they are hiring and where they are opening — every item
         dated and linked to its public source.
@@ -54,7 +55,7 @@ export default function TrackerPage() {
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted)]">
             This timeline fills from dated news, hiring and expansion facts in company profiles.
             Add your Gemini + Exa API keys and run{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)] dark:bg-slate-800">
               npm run seed:profiles
             </code>
             . We would rather show an empty tracker than invent company news.
@@ -87,8 +88,8 @@ export default function TrackerPage() {
                     {item.fact.sourceDate === "unknown" ? "date unknown" : item.fact.sourceDate}
                   </span>
                 </div>
-                <p className="mt-2.5 leading-relaxed text-slate-800">{item.fact.value}</p>
-                <blockquote className="mt-2.5 border-l-[3px] border-teal-500/60 bg-[#f4faf8] py-1.5 pl-3 pr-2 text-sm italic leading-relaxed text-slate-600">
+                <p className="mt-2.5 leading-relaxed text-slate-800 dark:text-slate-200">{item.fact.value}</p>
+                <blockquote className="mt-2.5 border-l-[3px] border-teal-500/60 bg-[#f4faf8] py-1.5 pl-3 pr-2 text-sm italic leading-relaxed text-slate-600 dark:bg-teal-950/35 dark:text-slate-300">
                   “{item.fact.quote}”
                 </blockquote>
                 <a

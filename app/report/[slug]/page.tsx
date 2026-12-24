@@ -2,26 +2,24 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProfile } from "@/lib/store";
 import { FACT_FIELDS, completeness, factCount } from "@/lib/types";
-import { PrintButton } from "@/components/PrintButton";
+import { computeTrustScorecard } from "@/lib/trust";
+import { ReportActions } from "@/components/ReportActions";
+import { TrustScorecard } from "@/components/TrustScorecard";
+import { T } from "@/components/LanguageProvider";
 
 export const dynamic = "force-dynamic";
 
 /**
  * One-page supplier / counterparty check.
  * What a bank, buyer or investor reads before doing business with a company:
- * facts, gaps, conflicts, confidence and sources — printable.
+ * facts, gaps, conflicts, trust scorecard, confidence, sources and exports.
  */
 export default async function ReportPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = getProfile(slug);
+  const p = await getProfile(slug);
   if (!p) notFound();
 
-  const allFacts = FACT_FIELDS.flatMap((f) => p.facts[f.key]);
-  const byConfidence = {
-    high: allFacts.filter((f) => f.confidence === "high").length,
-    medium: allFacts.filter((f) => f.confidence === "medium").length,
-    low: allFacts.filter((f) => f.confidence === "low").length,
-  };
+  const scorecard = computeTrustScorecard(p);
   const gaps = FACT_FIELDS.filter((f) => p.facts[f.key].length === 0);
 
   return (
@@ -30,7 +28,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
       <div className="hero-mesh px-6 py-7 text-white sm:px-8">
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="eyebrow text-teal-300">Supplier / counterparty check</p>
+            <p className="eyebrow text-teal-300"><T k="reportEyebrow" /></p>
             <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
               {p.name}
             </h1>
@@ -41,7 +39,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
               </span>
             </div>
           </div>
-          <PrintButton />
+          <ReportActions profile={p} />
         </div>
       </div>
 
@@ -52,14 +50,14 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
             { label: "Completeness", value: `${completeness(p)}%`, big: true },
             {
               label: "Confidence",
-              value: `${byConfidence.high} high · ${byConfidence.medium} med · ${byConfidence.low} low`,
+              value: `${scorecard.byConfidence.high} high · ${scorecard.byConfidence.medium} med · ${scorecard.byConfidence.low} low`,
               big: false,
             },
             { label: "Profile built", value: p.builtAt ? p.builtAt.slice(0, 10) : "Not yet", big: false },
           ].map((s) => (
             <div
               key={s.label}
-              className="rounded-2xl bg-gradient-to-br from-[#eef6f3] to-[#faf8f2] px-4 py-3.5 ring-1 ring-[var(--line)]"
+              className="rounded-2xl bg-gradient-to-br from-[#eef6f3] to-[#faf8f2] px-4 py-3.5 ring-1 ring-[var(--line)] dark:from-[#122a38] dark:to-[#132234]"
             >
               <dt className="section-label">{s.label}</dt>
               <dd
@@ -75,7 +73,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           ))}
         </dl>
         <div
-          className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"
+          className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
           role="progressbar"
           aria-valuenow={completeness(p)}
           aria-valuemin={0}
@@ -88,12 +86,15 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           />
         </div>
 
+        {/* ---------- Source Trust & Freshness Scorecard ---------- */}
+        <TrustScorecard data={scorecard} />
+
         {p.conflicts.length > 0 && (
           <section
             aria-label="Conflicting sources"
-            className="mt-6 rounded-[1.25rem] border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5"
+            className="mt-6 rounded-[1.25rem] border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5 dark:border-amber-500/40 dark:from-amber-950/50 dark:to-orange-950/40"
           >
-            <h2 className="flex items-center gap-2 font-extrabold text-amber-950">
+            <h2 className="flex items-center gap-2 font-extrabold text-amber-950 dark:text-amber-100">
               <span
                 aria-hidden
                 className="grid h-7 w-7 place-items-center rounded-full bg-amber-400/90 text-sm text-amber-950"
@@ -103,7 +104,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
               Verify before relying — sources disagree
             </h2>
             {p.conflicts.map((c) => (
-              <p key={c.field} className="mt-2 text-sm leading-relaxed text-amber-950">
+              <p key={c.field} className="mt-2 text-sm leading-relaxed text-amber-950 dark:text-amber-100/90">
                 <strong>{FACT_FIELDS.find((f) => f.key === c.field)?.label}:</strong>{" "}
                 {c.values.join("  vs  ")}
               </p>
@@ -116,13 +117,13 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
             <section key={f.key} className="border-t border-[var(--line)] pt-4">
               <h2 className="section-label">{f.label}</h2>
               {p.facts[f.key].length === 0 ? (
-                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium italic text-[var(--muted)]">
-                  <span aria-hidden className="not-italic">○</span> Not found in public sources.
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium italic text-[var(--muted)] dark:bg-slate-800/80">
+                  <span aria-hidden className="not-italic">○</span> <T k="notFound" />
                 </p>
               ) : (
                 <ul className="mt-2 space-y-2 text-sm leading-relaxed">
                   {p.facts[f.key].map((fact, i) => (
-                    <li key={i} className="text-slate-800">
+                    <li key={i} className="text-slate-800 dark:text-slate-200">
                       {fact.value}{" "}
                       <a
                         className="link-source whitespace-nowrap"
@@ -130,7 +131,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
                         target="_blank"
                         rel="noreferrer"
                       >
-                        source ↗
+                        <T k="sourceWord" />
                       </a>{" "}
                       <span className="whitespace-nowrap text-xs text-[var(--muted)]">
                         ({fact.sourceDate}, {fact.confidence} confidence)
@@ -143,15 +144,15 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           ))}
 
           <section className="border-t border-[var(--line)] pt-4">
-            <h2 className="section-label">Owners, partners &amp; parent groups</h2>
+            <h2 className="section-label"><T k="ownersPartners" /></h2>
             {p.relationships.length === 0 ? (
-              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium italic text-[var(--muted)]">
-                <span aria-hidden className="not-italic">○</span> Not found in public sources.
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium italic text-[var(--muted)] dark:bg-slate-800/80">
+                <span aria-hidden className="not-italic">○</span> <T k="notFound" />
               </p>
             ) : (
               <ul className="mt-2 space-y-2 text-sm leading-relaxed">
                 {p.relationships.map((r, i) => (
-                  <li key={i} className="text-slate-800">
+                  <li key={i} className="text-slate-800 dark:text-slate-200">
                     <strong className="font-bold text-[var(--ink)]">{r.relatedName}</strong>{" "}
                     <span className="chip chip-sector">{r.relationType}</span> — {r.fact.value}{" "}
                     <a
@@ -160,7 +161,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
                       target="_blank"
                       rel="noreferrer"
                     >
-                      source ↗
+                      <T k="sourceWord" />
                     </a>{" "}
                     <span className="whitespace-nowrap text-xs text-[var(--muted)]">
                       ({r.fact.sourceDate})
@@ -172,8 +173,8 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
           </section>
         </div>
 
-        <section className="mt-7 rounded-[1.25rem] bg-[#0a1a2f] p-5 text-sm leading-relaxed text-slate-200">
-          <h2 className="font-extrabold tracking-tight text-white">Gaps &amp; limits of this check</h2>
+        <section className="mt-7 rounded-[1.25rem] bg-[#0a1a2f] p-5 text-sm leading-relaxed text-slate-200 dark:border dark:border-white/10 dark:bg-[#081525]">
+          <h2 className="font-extrabold tracking-tight text-white"><T k="gapsAndLimits" /></h2>
           {gaps.length === 0 ? (
             <p className="mt-2">All profile fields have at least one sourced fact.</p>
           ) : (
@@ -193,7 +194,7 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
 
         <p className="no-print mt-6">
           <Link className="btn btn-ghost" href={`/companies/${p.slug}`}>
-            ← Full profile with quotes
+            <T k="fullProfileQuotes" />
           </Link>
         </p>
       </div>

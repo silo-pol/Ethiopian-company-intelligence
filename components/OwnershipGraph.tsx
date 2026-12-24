@@ -261,12 +261,12 @@ export function OwnershipGraph({ data }: { data: GraphData }) {
               autoComplete="off"
             />
             {searchResults.length > 0 && (
-              <ul className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[var(--shadow-lift)]">
+              <ul className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[var(--shadow-lift)] dark:bg-[#0e1d30]">
                 {searchResults.map((n) => (
                   <li key={n.id}>
                     <button
                       type="button"
-                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm hover:bg-[#f3f7f5]"
+                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm hover:bg-[#f3f7f5] dark:hover:bg-[#162940]"
                       onClick={() => pickSearchResult(n)}
                     >
                       <span
@@ -325,8 +325,8 @@ export function OwnershipGraph({ data }: { data: GraphData }) {
                 onClick={() => toggleType(t)}
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${
                   on
-                    ? "border-transparent bg-[#0a1a2f] text-white shadow-md shadow-slate-900/20"
-                    : "border-[var(--line)] bg-white text-slate-500 hover:border-teal-600/40"
+                    ? "border-transparent bg-[#0a1a2f] text-white shadow-md shadow-slate-900/20 dark:bg-teal-500 dark:text-[#04211e]"
+                    : "border-[var(--line)] bg-white text-slate-500 hover:border-teal-600/40 dark:bg-[#13253b] dark:text-slate-300 dark:hover:border-teal-400/50"
                 }`}
               >
                 <span
@@ -614,7 +614,7 @@ export function OwnershipGraph({ data }: { data: GraphData }) {
                         setSelectedId(n.id);
                         centreOn(n.id);
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5 text-left text-sm transition hover:border-teal-600/40 hover:bg-[#f3f7f5]"
+                      className="flex w-full items-center gap-2.5 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5 text-left text-sm transition hover:border-teal-600/40 hover:bg-[#f3f7f5] dark:bg-[#13253b] dark:hover:border-teal-400/50 dark:hover:bg-[#18304c]"
                     >
                       <span
                         aria-hidden
@@ -649,7 +649,7 @@ export function OwnershipGraph({ data }: { data: GraphData }) {
             <caption className="sr-only">
               Every relationship shown on the map, with the public source behind it.
             </caption>
-            <thead className="sticky top-0 bg-[#faf8f2]">
+            <thead className="sticky top-0 bg-[#faf8f2] dark:bg-[#112438]">
               <tr className="border-b border-[var(--line)] text-xs uppercase tracking-wider text-[var(--muted)]">
                 <th scope="col" className="px-4 py-3 font-bold">Company</th>
                 <th scope="col" className="px-4 py-3 font-bold">Relationship</th>
@@ -659,16 +659,15 @@ export function OwnershipGraph({ data }: { data: GraphData }) {
             </thead>
             <tbody className="divide-y divide-[var(--line)]">
               {tableEdges.map((e) => (
-                <tr key={e.id} className="transition hover:bg-[#f7faf8]">
+                <tr key={e.id} className="transition hover:bg-[#f7faf8] dark:hover:bg-[#13253b]">
                   <td className="px-4 py-3 font-semibold text-[var(--ink)]">
                     {nodeById.get(e.from)?.name ?? e.from}
                   </td>
                   <td className="px-4 py-3">
                     <span
-                      className="chip"
+                      className="chip text-[#0a1a2f] dark:text-slate-100"
                       style={{
                         background: `${RELATION_META[e.type].color}26`,
-                        color: "#0a1a2f",
                         borderColor: `${RELATION_META[e.type].color}66`,
                       }}
                     >
@@ -724,8 +723,8 @@ function RelationshipRow({
     <li className="px-5 py-4">
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className="chip"
-          style={{ background: `${meta.color}26`, color: "#0a1a2f", borderColor: `${meta.color}66` }}
+          className="chip text-[#0a1a2f] dark:text-slate-100"
+          style={{ background: `${meta.color}26`, borderColor: `${meta.color}66` }}
         >
           <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: meta.color }} />
           {meta.label}
@@ -738,9 +737,9 @@ function RelationshipRow({
           {other?.name ?? otherId}
         </button>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-slate-700">{edge.value}</p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{edge.value}</p>
       {edge.quote && (
-        <blockquote className="mt-2 border-l-[3px] border-teal-600/40 bg-[#f3f7f5] px-3 py-2 text-[13px] italic leading-relaxed text-slate-600">
+        <blockquote className="mt-2 border-l-[3px] border-teal-600/40 bg-[#f3f7f5] px-3 py-2 text-[13px] italic leading-relaxed text-slate-600 dark:bg-teal-950/35 dark:text-slate-300">
           “{truncateLabel(edge.quote, 220)}”
         </blockquote>
       )}

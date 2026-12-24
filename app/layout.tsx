@@ -3,6 +3,8 @@ import Link from "next/link";
 import "./globals.css";
 import { configStatus } from "@/lib/store";
 import { NavLinks } from "@/components/NavLinks";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { LangToggle, LanguageProvider, T } from "@/components/LanguageProvider";
 
 export const metadata: Metadata = {
   title: "Ethiopian Company Intelligence",
@@ -11,6 +13,18 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
+
+const THEME_INIT_SCRIPT = `
+try {
+  var saved = localStorage.getItem("eci-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  if (saved === "dark" || (!saved && prefersDark)) {
+    document.documentElement.classList.add("dark");
+  } else {
+    document.documentElement.classList.remove("dark");
+  }
+} catch (_) {}
+`;
 
 function LogoMark() {
   return (
@@ -41,55 +55,60 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const geminiReady = cfg.geminiConfigured;
   const searchReady = cfg.searchProvider !== "tavily-keyless";
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen">
-        <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-[#0a1a2f]/92 text-white shadow-lg shadow-slate-950/10 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-            <Link href="/" className="flex items-center gap-3" aria-label="Ethiopian Company Intelligence — home">
-              <LogoMark />
-              <span className="leading-tight">
-                <span className="block text-[1.02rem] font-extrabold tracking-tight">
-                  Ethiopian Company Intelligence
+        <LanguageProvider>
+          <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-[#0a1a2f]/92 text-white shadow-lg shadow-slate-950/10 backdrop-blur-md dark:bg-[#050d17]/92 dark:shadow-black/40">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:px-6">
+              <Link href="/" className="flex items-center gap-3" aria-label="Ethiopian Company Intelligence — home">
+                <LogoMark />
+                <span className="leading-tight">
+                  <span className="block text-[1.02rem] font-extrabold tracking-tight">
+                    Ethiopian Company Intelligence
+                  </span>
+                  <span className="block text-[0.72rem] font-medium tracking-wide text-teal-200/90">
+                    <T k="brandSubtitle" />
+                  </span>
                 </span>
-                <span className="block text-[0.72rem] font-medium tracking-wide text-teal-200/90">
-                  Sourced profiles · የኢትዮጵያ ኩባንያዎች
-                </span>
+              </Link>
+              <div className="ml-auto flex flex-wrap items-center gap-1">
+                <NavLinks />
+                <LangToggle />
+                <ThemeToggle />
+              </div>
+            </div>
+            {!geminiReady ? (
+              <div className="border-t border-amber-200/60 bg-amber-50 px-4 py-2.5 text-center text-[0.83rem] text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/60 dark:text-amber-100">
+                <strong className="font-bold">Setup needed:</strong> add{" "}
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem] dark:bg-amber-900/70">GEMINI_API_KEY</code> to{" "}
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem] dark:bg-amber-900/70">.env.local</code> (copy{" "}
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem] dark:bg-amber-900/70">.env.example</code>), then run{" "}
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem] dark:bg-amber-900/70">npm run seed:profiles</code>.
+                You also need <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem] dark:bg-amber-900/70">EXA_API_KEY</code> for
+                web search (free key at dashboard.exa.ai). Until then profiles honestly show “not found” — nothing is faked.
+              </div>
+            ) : !searchReady ? (
+              <div className="border-t border-amber-200/60 bg-amber-50 px-4 py-2 text-center text-[0.8rem] text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/60 dark:text-amber-100">
+                Web search is on the <strong className="font-bold">Tavily keyless fallback</strong> (rate-limited, often blocked).
+                Add <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.75rem] dark:bg-amber-900/70">EXA_API_KEY</code> to{" "}
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.75rem] dark:bg-amber-900/70">.env.local</code> (free key at
+                dashboard.exa.ai) and restart for reliable search.
+              </div>
+            ) : null}
+          </header>
+          <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+          <footer className="no-print border-t border-[var(--line)]">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-xs leading-relaxed text-[var(--muted)] sm:px-6">
+              <span className="font-semibold text-[var(--ink)]">Ethiopian Company Intelligence</span>
+              <span>
+                <T k="footerTagline" />
               </span>
-            </Link>
-            <div className="ml-auto">
-              <NavLinks />
             </div>
-          </div>
-          {!geminiReady ? (
-            <div className="border-t border-amber-200/60 bg-amber-50 px-4 py-2.5 text-center text-[0.83rem] text-amber-950">
-              <strong className="font-bold">Setup needed:</strong> add{" "}
-              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">GEMINI_API_KEY</code> to{" "}
-              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">.env.local</code> (copy{" "}
-              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">.env.example</code>), then run{" "}
-              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">npm run seed:profiles</code>.
-              You also need <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">EXA_API_KEY</code> for
-              web search (free key at dashboard.exa.ai). Until then profiles honestly show “not found” — nothing is faked.
-            </div>
-          ) : !searchReady ? (
-            <div className="border-t border-amber-200/60 bg-amber-50 px-4 py-2 text-center text-[0.8rem] text-amber-950">
-              Web search is on the <strong className="font-bold">Tavily keyless fallback</strong> (rate-limited, often blocked).
-              Add <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.75rem]">EXA_API_KEY</code> to{" "}
-              <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.75rem]">.env.local</code> (free key at
-              dashboard.exa.ai) and restart for reliable search.
-            </div>
-          ) : null}
-        </header>
-        <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
-        <footer className="no-print border-t border-[var(--line)]">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-xs leading-relaxed text-[var(--muted)] sm:px-6">
-            <span className="font-semibold text-[var(--ink)]">Ethiopian Company Intelligence</span>
-            <span>
-              Built from public sources only. Every fact links to its source and date. Gaps are marked
-              “not found in public sources” rather than guessed. No private phone numbers or personal
-              details are shown.
-            </span>
-          </div>
-        </footer>
+          </footer>
+        </LanguageProvider>
       </body>
     </html>
   );

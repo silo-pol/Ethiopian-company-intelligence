@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLang } from "./LanguageProvider";
+import type { StringKey } from "@/lib/i18n";
 
-const LINKS = [
-  { href: "/", label: "Search" },
-  { href: "/compare", label: "Compare" },
-  { href: "/graph", label: "Ownership map" },
-  { href: "/tracker", label: "Tracker" },
+const LINKS: { href: string; labelKey: StringKey }[] = [
+  { href: "/", labelKey: "navSearch" },
+  { href: "/compare", labelKey: "navCompare" },
+  { href: "/graph", labelKey: "navGraph" },
+  { href: "/tracker", labelKey: "navTracker" },
 ];
 
 export function NavLinks() {
   const pathname = usePathname();
+  const { tr } = useLang();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" || pathname.startsWith("/companies") : pathname.startsWith(href);
 
@@ -28,7 +31,7 @@ export function NavLinks() {
               : "rounded-full px-3.5 py-1.5 font-medium text-slate-300 transition hover:bg-white/8 hover:text-white"
           }
         >
-          {l.label}
+          {tr(l.labelKey)}
         </Link>
       ))}
       <Link
@@ -36,7 +39,7 @@ export function NavLinks() {
         aria-current={pathname.startsWith("/build") ? "page" : undefined}
         className="btn btn-gold ml-1 !px-4 !py-1.5 text-sm"
       >
-        <span aria-hidden>＋</span> Build profile
+        <span aria-hidden>＋</span> {tr("navBuild")}
       </Link>
     </nav>
   );

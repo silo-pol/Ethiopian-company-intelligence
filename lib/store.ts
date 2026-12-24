@@ -2,14 +2,21 @@ import fs from "node:fs";
 import path from "node:path";
 import { SEED_COMPANIES } from "./seed";
 import { emptyFacts, type CompanyProfile } from "./types";
-import { normalizeName } from "./normalize";
+import { matchesQuery, normalizeName } from "./normalize";
+import {
+  deleteProfileFromDb,
+  ensureDbInitialized,
+  getDatabaseHealth,
+  getDatabaseUrl,
+  loadProfilesFromDb,
+  saveProfileToDb,
+} from "./db";
 
 /**
- * Profile storage, simplest thing that works in two days:
- * - data/profiles.json  : written by `npm run seed:profiles`, committed by the team.
- * - data/generated-profiles.json : live-built profiles cached at runtime
- *   (best-effort; on read-only/serverless hosts the in-memory cache still works
- *   for the session, and the profile is returned to the user regardless).
+ * Profile storage backed by PostgreSQL when DATABASE_URL is configured.
+ * If DATABASE_URL is absent or unreachable, falls back gracefully to
+ * data/profiles.json + data/generated-profiles.json + in-memory cache so
+ * the app always shows honest states rather than crashing or faking data.
  */
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -23,28 +30,38 @@ function readJson(file: string): Record<string, CompanyProfile> {
   }
 }
 
-function seedProfile(slug: string): CompanyProfile | null {
-  const seed = SEED_COMPANIES.find((c) => c.slug === slug);
-  if (!seed) return null;
+export function makeSeedProfile(seed: {
+  slug: string;
+  name: string;
+  amharicName?: string;
+  aliases?: string[];
+  sector?: string;
+}): CompanyProfile {
   return {
-    ...seed,
+    slug: seed.slug,
+    name: seed.name,
+    amharicName: seed.amharicName ?? "",
+    aliases: seed.aliases ?? [],
+    sector: seed.sector || "Uncategorised",
     facts: emptyFacts(),
     relationships: [],
     conflicts: [],
     sourcesUsed: [],
     builtAt: null,
     status: "seed",
-    notes: ["Profile not built yet. Add GEMINI_API_KEY + EXA_API_KEY and run `npm run seed:profiles`, or use “Build new profile”."],
+    notes: [
+      "Profile not built yet. Add GEMINI_API_KEY + EXA_API_KEY and run `npm run seed:profiles`, or use “Build new profile”.",
+    ],
   };
 }
 
-export function getAllProfiles(): CompanyProfile[] {
+function getAllProfilesFromFiles(): CompanyProfile[] {
   const fromSeedFile = readJson("profiles.json");
   const fromGenerated = readJson("generated-profiles.json");
   const bySlug = new Map<string, CompanyProfile>();
 
   for (const seed of SEED_COMPANIES) {
-    bySlug.set(seed.slug, fromSeedFile[seed.slug] ?? seedProfile(seed.slug)!);
+    bySlug.set(seed.slug, fromSeedFile[seed.slug] ?? makeSeedProfile(seed));
   }
   for (const [slug, p] of Object.entries(fromSeedFile)) if (!bySlug.has(slug)) bySlug.set(slug, p);
   for (const [slug, p] of Object.entries(fromGenerated)) bySlug.set(slug, p);
@@ -52,14 +69,50 @@ export function getAllProfiles(): CompanyProfile[] {
   return [...bySlug.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function getProfile(slug: string): CompanyProfile | null {
-  return getAllProfiles().find((p) => p.slug === slug) ?? null;
+export async function getAllProfiles(filters?: {
+  query?: string;
+  sector?: string;
+}): Promise<CompanyProfile[]> {
+  let profiles: CompanyProfile[];
+  if (getDatabaseUrl()) {
+    try {
+      await ensureDbInitialized();
+      profiles = await loadProfilesFromDb();
+    } catch (err) {
+      console.error("[store] PostgreSQL read failed, falling back to files:", err instanceof Error ? err.message : err);
+      profiles = getAllProfilesFromFiles();
+    }
+  } else {
+    profiles = getAllProfilesFromFiles();
+  }
+
+  const sector = filters?.sector?.trim();
+  const query = filters?.query?.trim() ?? "";
+  return profiles.filter(
+    (c) =>
+      (!sector || sector === "All sectors" || c.sector === sector) &&
+      (!query || matchesQuery(query, [c.name, c.amharicName, c.sector, ...c.aliases])),
+  );
 }
 
-export function findByName(name: string): CompanyProfile | null {
+export async function getProfile(slug: string): Promise<CompanyProfile | null> {
+  if (getDatabaseUrl()) {
+    try {
+      await ensureDbInitialized();
+      const rows = await loadProfilesFromDb(slug);
+      return rows[0] ?? null;
+    } catch (err) {
+      console.error("[store] PostgreSQL read failed, falling back to files:", err instanceof Error ? err.message : err);
+    }
+  }
+  return getAllProfilesFromFiles().find((p) => p.slug === slug) ?? null;
+}
+
+export async function findByName(name: string): Promise<CompanyProfile | null> {
   const q = normalizeName(name);
+  const all = await getAllProfiles();
   return (
-    getAllProfiles().find(
+    all.find(
       (p) =>
         normalizeName(p.name) === q ||
         normalizeName(p.amharicName) === q ||
@@ -68,8 +121,15 @@ export function findByName(name: string): CompanyProfile | null {
   );
 }
 
-export function saveProfile(profile: CompanyProfile): void {
+export async function saveProfile(profile: CompanyProfile): Promise<void> {
   memoryCache.set(profile.slug, profile);
+
+  if (getDatabaseUrl()) {
+    await ensureDbInitialized();
+    await saveProfileToDb(profile);
+  }
+
+  // Keep JSON snapshot best-effort for offline/fallback compatibility.
   try {
     const file = path.join(DATA_DIR, "generated-profiles.json");
     const existing = readJson("generated-profiles.json");
@@ -77,8 +137,33 @@ export function saveProfile(profile: CompanyProfile): void {
     fs.mkdirSync(DATA_DIR, { recursive: true });
     fs.writeFileSync(file, JSON.stringify(existing, null, 2));
   } catch {
-    // Read-only filesystem (e.g. serverless): in-memory cache above still serves it.
+    // Read-only filesystem (e.g. serverless): PostgreSQL + in-memory cache still serve it.
   }
+}
+
+export async function deleteProfile(slug: string): Promise<boolean> {
+  const existedInMemory = memoryCache.delete(slug);
+  let deletedFromDb = false;
+
+  if (getDatabaseUrl()) {
+    await ensureDbInitialized();
+    deletedFromDb = await deleteProfileFromDb(slug);
+  }
+
+  let deletedFromFile = false;
+  try {
+    const file = path.join(DATA_DIR, "generated-profiles.json");
+    const existing = readJson("generated-profiles.json");
+    if (slug in existing) {
+      delete existing[slug];
+      fs.writeFileSync(file, JSON.stringify(existing, null, 2));
+      deletedFromFile = true;
+    }
+  } catch {
+    // Ignore read-only filesystem errors.
+  }
+
+  return deletedFromDb || deletedFromFile || existedInMemory;
 }
 
 export function configStatus() {
@@ -101,5 +186,9 @@ export function configStatus() {
     tavilySearchAvailable: true,
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
     geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+    databaseConfigured: Boolean(getDatabaseUrl()),
+    databaseProvider: "postgresql" as const,
   };
 }
+
+export { getDatabaseHealth };

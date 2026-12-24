@@ -1,10 +1,14 @@
 # Ethiopian Company Intelligence
 
+**Evidence-first company research for Ethiopia.** Search established companies,
+build new profiles from public sources, and inspect every claim back to its
+source.
+
 DevFest Addis 2026 Hackathon · Challenge 03 (Shega × Hulugram × GDG Addis)
 
-Proper profiles of Ethiopia's traditional companies, built from public sources.
-Every fact links to its dated source with a supporting quote. Gaps say
-**"not found in public sources"** — the system never guesses.
+Profiles are built from public sources in English and Amharic. Every fact links
+to its source and supporting quote; gaps are marked **"not found in public
+sources"** instead of being guessed.
 
 ## What it does
 
@@ -24,6 +28,25 @@ Every fact links to its dated source with a supporting quote. Gaps say
 6. **News / hiring / expansion tracker** — dated, sourced timeline.
 7. **One-page supplier check** — printable counterparty report with facts,
    gaps, conflicts, confidence and sources.
+8. **English / Amharic interface** — switch languages from the navigation;
+   language preference is saved in the browser.
+9. **Dark mode** — switch between light and dark themes; your choice is saved.
+10. **PostgreSQL support** — store company profiles and build history in
+    PostgreSQL, with JSON-file and in-memory storage available when a database
+    is not configured.
+
+## What makes it different
+
+- **Evidence, not guesses:** facts must have a supporting quote and a retrieved
+  public source before they can appear in a profile.
+- **Visible uncertainty:** conflicting sources stay visible, and missing facts
+  are clearly identified.
+- **Built for local discovery:** search company names and aliases in English or
+  Amharic, with a bilingual interface.
+- **Useful for real decisions:** compare companies, explore sourced
+  relationships, track business signals, or print/export a supplier check.
+- **Flexible storage:** use PostgreSQL for persistent shared data, or run with
+  the included JSON-backed profile store.
 
 ## Setup
 
@@ -36,6 +59,9 @@ Edit `.env.local` and add your keys (never commit this file, never paste
 keys into chat):
 
 ```env
+# Optional — PostgreSQL persistence
+DATABASE_URL=postgresql://postgres:password@localhost:5432/ethiopian_company_intelligence
+
 # Required — extraction LLM
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-2.5-flash
@@ -55,6 +81,20 @@ TAVILY_API_KEY=
   connection, so seeding produced 0 profiles. We switched the primary search
   provider to Exa the same day; Tavily remains a fallback. Extraction and
   validation did not change. (See `AI_USE_LOG.md`.)
+
+### Database (optional)
+
+Set `DATABASE_URL` to a PostgreSQL connection string to persist company
+profiles and live-build history in PostgreSQL. Initialize the schema and seed
+starter company identities with:
+
+```bash
+npm run db:init
+```
+
+Without `DATABASE_URL`, the app uses its JSON profile store and in-memory
+fallback for live-built profiles. Do not commit credentials or a real
+connection string.
 
 Then populate the 12 starter profiles through the same pipeline judges will
 see live, and start the app:
@@ -76,7 +116,7 @@ a setup banner naming the missing key. Nothing is faked.
 ## Verify
 
 ```bash
-npm test          # validator + name normalisation unit tests
+npm test          # unit tests
 npm run typecheck
 npm run build
 curl localhost:3000/api/health   # config incl. searchProvider exa/tavily-key/tavily-keyless (never the keys), profile/fact counts

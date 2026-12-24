@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { FACT_FIELDS, completeness, factCount, type CompanyProfile } from "@/lib/types";
+import { FIELD_LABELS_AM, translateSector } from "@/lib/i18n";
 import { FactList } from "./FactList";
+import { useLang } from "./LanguageProvider";
 
 function initials(name: string) {
   return name
@@ -12,6 +16,7 @@ function initials(name: string) {
 }
 
 export function ProfileView({ profile, compact = false }: { profile: CompanyProfile; compact?: boolean }) {
+  const { lang, tr } = useLang();
   const fields = compact
     ? FACT_FIELDS.filter((f) => ["overview", "ownership", "parentGroup", "headquarters", "sizeSignals"].includes(f.key))
     : FACT_FIELDS;
@@ -38,7 +43,7 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
               )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="chip bg-teal-400/15 text-teal-100 ring-1 ring-teal-300/30">
-                  {profile.sector}
+                  {translateSector(profile.sector, lang)}
                 </span>
                 {profile.aliases.map((a) => (
                   <span key={a} className="chip glass text-slate-200">
@@ -90,7 +95,7 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
       {profile.notes.map((n, i) => (
         <p
           key={i}
-          className="mt-4 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950"
+          className="mt-4 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-500/35 dark:bg-amber-950/50 dark:text-amber-100"
         >
           <span aria-hidden>ℹ️</span>
           <span>{n}</span>
@@ -100,16 +105,16 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
       {profile.conflicts.length > 0 && (
         <section
           aria-label="Conflicting sources"
-          className="mt-5 rounded-[1.25rem] border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5 shadow-[var(--shadow-card)]"
+          className="mt-5 rounded-[1.25rem] border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5 shadow-[var(--shadow-card)] dark:border-amber-500/40 dark:from-amber-950/50 dark:to-orange-950/40"
         >
-          <h2 className="flex items-center gap-2 font-extrabold text-amber-950">
+          <h2 className="flex items-center gap-2 font-extrabold text-amber-950 dark:text-amber-100">
             <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-amber-400/90 text-sm text-amber-950">
               ⚠
             </span>
             Sources disagree — verify before relying
           </h2>
           {profile.conflicts.map((c) => (
-            <p key={c.field} className="mt-2 text-sm leading-relaxed text-amber-950">
+            <p key={c.field} className="mt-2 text-sm leading-relaxed text-amber-950 dark:text-amber-100/90">
               <strong>{FACT_FIELDS.find((f) => f.key === c.field)?.label}:</strong>{" "}
               {c.values.join("  vs  ")} — both are shown below with their sources.
             </p>
@@ -122,7 +127,7 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
         {fields.map((f) => (
           <section key={f.key} className="card p-5">
             <h2 className="section-label flex items-center justify-between gap-2">
-              <span>{f.label}</span>
+              <span>{lang === "am" ? FIELD_LABELS_AM[f.key] : f.label}</span>
               {profile.facts[f.key].length > 0 && (
                 <span className="chip chip-sector !px-2 !py-0.5 !text-[0.68rem]">
                   {profile.facts[f.key].length} sourced
@@ -138,22 +143,22 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
 
       {/* ---------- relationships ---------- */}
       <section className="card mt-5 p-5">
-        <h2 className="section-label">Owners, partners &amp; parent groups</h2>
+        <h2 className="section-label">{tr("ownersPartners")}</h2>
         {profile.relationships.length === 0 ? (
-          <p className="mt-3.5 flex items-center gap-2 rounded-2xl border border-dashed border-[var(--line)] bg-[#faf8f2] px-4 py-3.5 text-sm italic text-[var(--muted)]">
+          <p className="mt-3.5 flex items-center gap-2 rounded-2xl border border-dashed border-[var(--line)] bg-[#faf8f2] px-4 py-3.5 text-sm italic text-[var(--muted)] dark:bg-[#13253b]">
             <span aria-hidden className="not-italic">○</span>
-            Not found in public sources.
+            {tr("notFound")}
           </p>
         ) : (
           <ul className="mt-3.5 space-y-2.5">
             {profile.relationships.map((r, i) => (
               <li
                 key={i}
-                className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl border border-[var(--line)] bg-white px-4 py-3 text-sm shadow-[var(--shadow-card)]"
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl border border-[var(--line)] bg-white px-4 py-3 text-sm shadow-[var(--shadow-card)] dark:bg-[#13253b]"
               >
                 <strong className="font-bold text-[var(--ink)]">{r.relatedName}</strong>
                 <span className="chip chip-sector">{r.relationType}</span>
-                <span className="text-slate-700">— {r.fact.value}</span>
+                <span className="text-slate-700 dark:text-slate-300">— {r.fact.value}</span>
                 <a className="link-source" href={r.fact.sourceUrl} target="_blank" rel="noreferrer">
                   Source ↗
                 </a>
@@ -170,7 +175,7 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
           <ul className="mt-3.5 space-y-2 text-sm">
             {profile.sourcesUsed.map((s) => (
               <li key={s.url} className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                <span aria-hidden className="text-teal-700">↗</span>
+                <span aria-hidden className="text-teal-700 dark:text-teal-300">↗</span>
                 <a className="link-source break-words" href={s.url} target="_blank" rel="noreferrer">
                   {s.title}
                 </a>
