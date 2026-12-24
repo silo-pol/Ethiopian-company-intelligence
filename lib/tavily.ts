@@ -7,11 +7,25 @@ export interface RetrievedSource {
 
 const BLOCKED = ["facebook.com", "linkedin.com", "instagram.com"];
 
-async function tavilySearch(query: string, apiKey: string, signal: AbortSignal): Promise<RetrievedSource[]> {
+export type TavilyMode = "api-key" | "keyless";
+
+/** With a key we authenticate normally; without one we use Tavily's free,
+ * rate-limited keyless Search access (docs.tavily.com/documentation/keyless). */
+export function tavilyMode(apiKey?: string | null): TavilyMode {
+  return apiKey?.trim() ? "api-key" : "keyless";
+}
+
+export function tavilyHeaders(apiKey?: string | null): Record<string, string> {
+  return tavilyMode(apiKey) === "api-key"
+    ? { "Content-Type": "application/json", Authorization: `Bearer ${apiKey!.trim()}` }
+    : { "Content-Type": "application/json", "X-Tavily-Access-Mode": "keyless" };
+}
+
+async function tavilySearch(query: string, apiKey: string | undefined, signal: AbortSignal): Promise<RetrievedSource[]> {
   const res = await fetch("https://api.tavily.com/search", {
     method: "POST",
     signal,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+    headers: tavilyHeaders(apiKey),
     body: JSON.stringify({
       query,
       search_depth: "basic",
@@ -22,7 +36,15 @@ async function tavilySearch(query: string, apiKey: string, signal: AbortSignal):
   });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    throw new Error(`Tavily search failed (${res.status}). ${body.slice(0, 200)}`);
+    const detail = body.slice(0, 200);
+    if (tavilyMode(apiKey) === "keyless" && (res.status === 403 || res.status === 429 || /rate|limit|quota|credit/i.test(body))) {
+      const retryAfter = body.match(/"retry_after_seconds"\s*:\s*(\d+)/)?.[1];
+      throw new Error(
+        `Tavily keyless search was rate-limited or blocked (${res.status}). ` +
+          `Add a TAVILY_API_KEY to .env.local for higher limits, or wait${retryAfter ? ` about ${retryAfter} seconds` : ""} and try again.`,
+      );
+    }
+    throw new Error(`Tavily search failed (${res.status}). ${detail}`);
   }
   const data = (await res.json()) as {
     results?: { url: string; title?: string; content?: string; raw_content?: string; published_date?: string }[];
@@ -56,14 +78,17 @@ export async function retrieveSources(
   name: string,
   amharicName: string,
   aliases: string[],
-  apiKey: string,
+  apiKey: string | undefined,
   onStep: (msg: string) => void,
 ): Promise<RetrievedSource[]> {
   const queries = buildQueries(name, amharicName, aliases);
   const byUrl = new Map<string, RetrievedSource>();
   let failures = 0;
+  let lastError = "";
 
   for (const [i, q] of queries.entries()) {
+    // Pace keyless requests gently — the free tier is IP rate-limited.
+    if (i > 0 && tavilyMode(apiKey) === "keyless") await new Promise((r) => setTimeout(r, 900));
     onStep(`Searching public sources (${i + 1}/${queries.length})…`);
     try {
       const controller = new AbortController();
@@ -73,13 +98,16 @@ export async function retrieveSources(
       for (const r of results) if (!byUrl.has(r.url)) byUrl.set(r.url, r);
     } catch (e) {
       failures++;
-      onStep(`One search failed (${e instanceof Error ? e.message : "unknown error"}). Continuing with what we have…`);
+      lastError = e instanceof Error ? e.message : "unknown error";
+      onStep(`One search failed (${lastError}). Continuing with what we have…`);
     }
   }
   if (byUrl.size === 0) {
     throw new Error(
       failures > 0
-        ? "All searches failed. Check the Tavily API key and network, then try again."
+        ? tavilyMode(apiKey) === "keyless"
+          ? `All searches failed in Tavily keyless mode. ${lastError} Add a TAVILY_API_KEY for higher limits, or wait and try again.`
+          : `All searches failed. Check the Tavily API key and network, then try again. ${lastError}`
         : "No public sources found for this company name. Try a different spelling or the Amharic name.",
     );
   }

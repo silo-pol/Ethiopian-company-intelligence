@@ -34,7 +34,7 @@ function seedProfile(slug: string): CompanyProfile | null {
     sourcesUsed: [],
     builtAt: null,
     status: "seed",
-    notes: ["Profile not built yet. Add API keys and run `npm run seed:profiles`, or use “Build new profile”."],
+    notes: ["Profile not built yet. Add GEMINI_API_KEY and run `npm run seed:profiles`, or use “Build new profile”. Tavily search works keyless (rate-limited) without a key."],
   };
 }
 
@@ -82,9 +82,15 @@ export function saveProfile(profile: CompanyProfile): void {
 }
 
 export function configStatus() {
+  const tavilyKeyConfigured = Boolean(process.env.TAVILY_API_KEY?.trim());
   return {
-    tavilyConfigured: Boolean(process.env.TAVILY_API_KEY),
-    geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
+    // Back-compat: true only when a real key is set. Search still works
+    // without one via Tavily keyless mode — see tavilyMode.
+    tavilyConfigured: tavilyKeyConfigured,
+    tavilyKeyConfigured,
+    tavilyMode: tavilyKeyConfigured ? ("api-key" as const) : ("keyless" as const),
+    tavilySearchAvailable: true,
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
     geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
   };
 }

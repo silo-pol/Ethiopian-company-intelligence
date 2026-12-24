@@ -3,7 +3,7 @@
  * writes sourced profiles to data/profiles.json (commit that file).
  *
  * Usage:
- *   cp .env.example .env.local   # add TAVILY_API_KEY and GEMINI_API_KEY
+ *   cp .env.example .env.local   # add GEMINI_API_KEY (TAVILY_API_KEY optional — search runs keyless without it)
  *   npm run seed:profiles
  *   npm run seed:profiles -- bgi-ethiopia derba-cement   # only these slugs
  */
@@ -25,12 +25,18 @@ import { buildProfile } from "../lib/pipeline";
 import { factCount, type CompanyProfile } from "../lib/types";
 
 async function main() {
-  if (!process.env.TAVILY_API_KEY || !process.env.GEMINI_API_KEY) {
+  if (!process.env.GEMINI_API_KEY) {
     console.error(
-      "Missing keys. Copy .env.example to .env.local and add TAVILY_API_KEY and GEMINI_API_KEY, then re-run.",
+      "Missing GEMINI_API_KEY. Copy .env.example to .env.local and add your Gemini key, then re-run. " +
+        "Tavily search works keyless (rate-limited) without TAVILY_API_KEY.",
     );
     process.exit(1);
   }
+  console.log(
+    process.env.TAVILY_API_KEY
+      ? "Tavily: using API key."
+      : "Tavily: no API key set — using free keyless search (rate-limited). Add TAVILY_API_KEY for higher limits.",
+  );
   const only = process.argv.slice(2);
   const targets = SEED_COMPANIES.filter((c) => only.length === 0 || only.includes(c.slug));
   const outFile = path.join(process.cwd(), "data", "profiles.json");

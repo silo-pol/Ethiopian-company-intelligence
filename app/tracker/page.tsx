@@ -53,7 +53,7 @@ export default function TrackerPage() {
           </p>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted)]">
             This timeline fills from dated news, hiring and expansion facts in company profiles.
-            Add your API keys and run{" "}
+            Add your Gemini API key and run{" "}
             <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
               npm run seed:profiles
             </code>

@@ -32,17 +32,21 @@ npm install
 cp .env.example .env.local
 ```
 
-Edit `.env.local` and add your own keys (never commit this file, never paste
+Edit `.env.local` and add your Gemini key (never commit this file, never paste
 keys into chat):
 
 ```env
-TAVILY_API_KEY=your-tavily-key
+# Optional/recommended — leave empty for free keyless Tavily search (rate-limited)
+TAVILY_API_KEY=
+# Required
 GEMINI_API_KEY=your-google-ai-studio-key
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-- Tavily key: https://tavily.com
-- Gemini key: https://aistudio.google.com/apikey
+- Gemini key (required): https://aistudio.google.com/apikey
+- Tavily key (optional, higher search limits): https://tavily.com — without
+  one, search automatically uses Tavily's free keyless mode
+  (`X-Tavily-Access-Mode: keyless`), which is rate-limited.
 
 Then populate the 12 starter profiles through the same pipeline judges will
 see live, and start the app:
@@ -54,8 +58,9 @@ npm run dev                  # http://localhost:3000
 
 Seed only some companies: `npm run seed:profiles -- bgi-ethiopia derba-cement`
 
-Without keys the app still runs: profiles show honest "not found" states and a
-setup banner. Nothing is faked.
+Without a Gemini key the app still runs: profiles show honest "not found"
+states and a setup banner. Nothing is faked. Tavily search needs no key
+(keyless, rate-limited); add `TAVILY_API_KEY` only for higher limits.
 
 ## Verify
 
@@ -63,7 +68,7 @@ setup banner. Nothing is faked.
 npm test          # validator + name normalisation unit tests
 npm run typecheck
 npm run build
-curl localhost:3000/api/health   # key status (never the keys), profile/fact counts
+curl localhost:3000/api/health   # config incl. tavilyMode keyless/api-key (never the keys), profile/fact counts
 ```
 
 ## Architecture
@@ -107,8 +112,8 @@ Any Node host works (Vercel, Railway, Render, a VPS):
 npm run build && npm start
 ```
 
-Set `TAVILY_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` in the host's
-environment settings. Commit `data/profiles.json` after seeding so the 12
+Set `GEMINI_API_KEY` and `GEMINI_MODEL` in the host's environment settings
+(`TAVILY_API_KEY` optional — search runs keyless/rate-limited without it). Commit `data/profiles.json` after seeding so the 12
 starter profiles are live immediately. Live-built profiles cache in memory on
 serverless hosts and to `data/generated-profiles.json` on hosts with a
 writable disk.
@@ -130,8 +135,9 @@ writable disk.
 
 Failure recovery to mention: a failed search still returns a partial profile
 with honest gaps; unsourced or hallucinated facts are rejected by the
-validator (see `AI_USE_LOG.md`); missing keys produce a clear setup message,
-never fake data.
+validator (see `AI_USE_LOG.md`); a missing Gemini key produces a clear setup
+message, never fake data; Tavily keyless rate limits produce a clear message
+telling the team to add a Tavily key for higher limits.
 
 ## Data & rules compliance
 

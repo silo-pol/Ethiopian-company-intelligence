@@ -38,7 +38,8 @@ function LogoMark() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const cfg = configStatus();
-  const keysReady = cfg.tavilyConfigured && cfg.geminiConfigured;
+  const geminiReady = cfg.geminiConfigured;
+  const tavilyKeyless = cfg.tavilyMode === "keyless";
   return (
     <html lang="en">
       <body className="min-h-screen">
@@ -59,16 +60,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <NavLinks />
             </div>
           </div>
-          {!keysReady && (
+          {!geminiReady ? (
             <div className="border-t border-amber-200/60 bg-amber-50 px-4 py-2.5 text-center text-[0.83rem] text-amber-950">
-              <strong className="font-bold">Setup needed:</strong> add <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">TAVILY_API_KEY</code> and{" "}
+              <strong className="font-bold">Setup needed:</strong> add{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">GEMINI_API_KEY</code> to{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">.env.local</code> (copy{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">.env.example</code>), then run{" "}
               <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.78rem]">npm run seed:profiles</code>.
-              Until then profiles honestly show “not found” — nothing is faked.
+              Tavily search works keyless (rate-limited) without a key. Until then profiles honestly
+              show “not found” — nothing is faked.
             </div>
-          )}
+          ) : tavilyKeyless ? (
+            <div className="border-t border-teal-200/60 bg-teal-50 px-4 py-2 text-center text-[0.8rem] text-teal-950">
+              Tavily search is running in free <strong className="font-bold">keyless mode</strong> (rate-limited).
+              Add <code className="rounded bg-teal-100 px-1 py-0.5 font-mono text-[0.75rem]">TAVILY_API_KEY</code> for higher limits.
+            </div>
+          ) : null}
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
         <footer className="no-print border-t border-[var(--line)]">

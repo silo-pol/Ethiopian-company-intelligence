@@ -21,14 +21,11 @@ export interface BuildInput {
  * -> code validation -> save. The LLM never writes from memory.
  */
 export async function buildProfile(input: BuildInput, onProgress: ProgressFn): Promise<CompanyProfile> {
-  const { tavilyConfigured, geminiConfigured, geminiModel } = configStatus();
-  if (!tavilyConfigured || !geminiConfigured) {
-    const missing = [
-      !tavilyConfigured && "TAVILY_API_KEY",
-      !geminiConfigured && "GEMINI_API_KEY",
-    ].filter(Boolean).join(" and ");
+  const { geminiConfigured, geminiModel, tavilyMode } = configStatus();
+  if (!geminiConfigured) {
     throw new Error(
-      `Setup needed: ${missing} not configured. Copy .env.example to .env.local, add your keys, and restart. No profile was faked.`,
+      "Setup needed: GEMINI_API_KEY not configured. Copy .env.example to .env.local, add your Gemini key, and restart. " +
+        "Tavily search works keyless (rate-limited) without a key. No profile was faked.",
     );
   }
 
@@ -38,8 +35,8 @@ export async function buildProfile(input: BuildInput, onProgress: ProgressFn): P
   const amharicName = input.amharicName ?? existing?.amharicName ?? "";
   const aliases = input.aliases ?? existing?.aliases ?? [];
 
-  onProgress("Normalising name and aliases", [name, amharicName, ...aliases].filter(Boolean).join(" · "));
-  const sources = await retrieveSources(name, amharicName, aliases, process.env.TAVILY_API_KEY!, (m) =>
+  onProgress("Normalising name and aliases", [name, amharicName, ...aliases].filter(Boolean).join(" · ") + (tavilyMode === "keyless" ? " · Tavily keyless search (rate-limited)" : ""));
+  const sources = await retrieveSources(name, amharicName, aliases, process.env.TAVILY_API_KEY, (m) =>
     onProgress("Searching public sources", m),
   );
   onProgress("Sources retrieved", `${sources.length} public pages. Extracting facts with Gemini (${geminiModel})…`);

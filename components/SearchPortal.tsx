@@ -94,7 +94,7 @@ export function SearchPortal({ companies }: { companies: CompanyProfile[] }) {
               { value: String(sectorCount), label: "sectors covered" },
               {
                 value: totalFacts > 0 ? String(totalFacts) : "0 — honestly",
-                label: totalFacts > 0 ? "sourced facts" : "sourced facts until keys are added",
+                label: totalFacts > 0 ? "sourced facts" : "sourced facts until profiles are seeded",
               },
             ].map((s) => (
               <div key={s.label} className="glass rounded-2xl px-4 py-3.5">
@@ -174,7 +174,7 @@ export function SearchPortal({ companies }: { companies: CompanyProfile[] }) {
                   </p>
                 ) : (
                   <p className="mt-3 flex-1 rounded-xl bg-[#faf8f2] px-3.5 py-3 text-sm italic leading-relaxed text-[var(--muted)] ring-1 ring-[var(--line)]">
-                    Not built yet — facts will appear here once the pipeline runs with API keys.
+                    Not built yet — facts will appear here once the pipeline runs (Gemini key required; Tavily search is keyless).
                   </p>
                 )}
 

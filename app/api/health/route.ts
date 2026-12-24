@@ -4,7 +4,7 @@ import { factCount } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-/** Reports whether keys are configured — never exposes the keys themselves. */
+/** Reports configuration (incl. Tavily keyless mode) — never exposes keys. */
 export async function GET() {
   const profiles = getAllProfiles();
   return NextResponse.json({
