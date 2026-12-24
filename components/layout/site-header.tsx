@@ -44,15 +44,18 @@ export function SiteHeader({
         {/* Brand */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
           aria-label="Ethiopian Company Intelligence — home"
         >
-          <CompanyIntelligenceMark size={38} />
+          <CompanyIntelligenceMark size={36} />
           <span className="leading-tight">
-            <span className="block text-[0.95rem] font-bold tracking-tight text-[#F4F7FA]">
+            <span className="block whitespace-nowrap text-[0.95rem] font-bold tracking-tight text-[#F4F7FA] sm:hidden">
+              ECI
+            </span>
+            <span className="hidden whitespace-nowrap text-[0.95rem] font-bold tracking-tight text-[#F4F7FA] sm:block">
               Ethiopian Company Intelligence
             </span>
-            <span className="hidden text-[0.69rem] font-medium text-[#56D6C2] sm:block">
+            <span className="hidden whitespace-nowrap text-[0.69rem] font-medium text-[#56D6C2] sm:block">
               {lang === "am" ? "በእያንዳንዱ ንግድ ጀርባ ማስረጃ።" : "Evidence behind every business."}
             </span>
           </span>
@@ -60,7 +63,7 @@ export function SiteHeader({
 
         {/* Desktop navigation */}
         {!isLanding ? (
-          <nav aria-label="Primary" className="hidden items-center gap-0.5 text-[0.83rem] xl:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 text-[0.8rem] xl:flex">
             {NAV_LINKS.map((l) => {
               const active = l.match ? l.match(pathname) : pathname === l.href;
               return (
@@ -70,11 +73,17 @@ export function SiteHeader({
                   aria-current={active ? "page" : undefined}
                   className={
                     active
-                      ? "rounded-full bg-white/12 px-3 py-1.5 font-semibold text-white ring-1 ring-white/20"
-                      : "rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:bg-white/8 hover:text-white"
+                      ? "whitespace-nowrap rounded-full bg-white/12 px-2.5 py-1.5 font-semibold text-white ring-1 ring-white/20"
+                      : "whitespace-nowrap rounded-full px-2.5 py-1.5 font-medium text-[#A8B8C8] transition hover:bg-white/8 hover:text-white"
                   }
                 >
-                  {tr(l.labelKey)}
+                  {l.labelKey === "navDiscover" && lang === "en"
+                    ? "Discover"
+                    : l.labelKey === "navGraph" && lang === "en"
+                      ? "Ownership"
+                      : l.labelKey === "navTracker" && lang === "en"
+                        ? "Tracker"
+                        : tr(l.labelKey)}
                 </Link>
               );
             })}
@@ -83,25 +92,25 @@ export function SiteHeader({
           <nav aria-label="Landing" className="hidden items-center gap-1 text-sm md:flex">
             <Link
               href="/#principles"
-              className="rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
             >
               {lang === "am" ? "መርሆዎች" : "Principles"}
             </Link>
             <Link
               href="/#featured"
-              className="rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
             >
               {lang === "am" ? "ኩባንያዎች" : "Companies"}
             </Link>
             <Link
               href="/#how-it-works"
-              className="rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
             >
               {lang === "am" ? "እንዴት ይሠራል" : "How it works"}
             </Link>
             <Link
               href="/home"
-              className="rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 font-medium text-[#A8B8C8] transition hover:text-white"
             >
               {tr("navHome")}
             </Link>
@@ -109,26 +118,28 @@ export function SiteHeader({
         )}
 
         {/* Right utility actions */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {!isLanding && (
             <button
               type="button"
               onClick={openAssistant}
-              className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#19C6AD]/40 bg-[#19C6AD]/12 px-3 text-xs font-semibold text-[#56D6C2] transition hover:bg-[#19C6AD]/22 sm:inline-flex"
+              className="hidden h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#19C6AD]/40 bg-[#19C6AD]/12 px-3 text-xs font-semibold text-[#56D6C2] transition hover:bg-[#19C6AD]/22 sm:inline-flex"
               aria-label={tr("assistantTitle")}
             >
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#19C6AD]" />
+              <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#19C6AD]" />
               {tr("assistantLabel")}
             </button>
           )}
           <LangToggle />
           <ThemeToggle />
-          <Link
-            href={isLanding ? "/home" : "/build"}
-            className="btn btn-gold hidden !px-4 !py-2 text-xs sm:inline-flex"
-          >
-            {isLanding ? tr("landPrimaryCta") : tr("navBuild")}
-          </Link>
+          <div className="hidden sm:block">
+            <Link
+              href={isLanding ? "/home" : "/build"}
+              className="btn btn-gold !px-4 !py-2 text-xs"
+            >
+              {isLanding ? tr("landPrimaryCta") : tr("navBuild")}
+            </Link>
+          </div>
 
           {/* Mobile drawer toggle */}
           <button

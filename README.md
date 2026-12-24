@@ -1,52 +1,113 @@
+<div align="center">
+
+<img src="app/icon.svg" alt="Ethiopian Company Intelligence logo" width="64" height="64" />
+
 # Ethiopian Company Intelligence
 
-**Evidence-first company research for Ethiopia.** Search established companies,
-build new profiles from public sources, and inspect every claim back to its
-source.
+**Evidence behind every business.**
 
-DevFest Addis 2026 Hackathon · Challenge 03 (Shega × Hulugram × GDG Addis)
+An evidence-first corporate intelligence platform for Ethiopia — built from public sources in English and Amharic, with every fact linked to its source URL, date, and verbatim quote.
 
-Profiles are built from public sources in English and Amharic. Every fact links
-to its source and supporting quote; gaps are marked **"not found in public
-sources"** instead of being guessed.
+**DevFest Addis 2026 Hackathon · Challenge 03** (Shega × Hulugram × GDG Addis)
 
-## What it does
+[![Next.js 15](https://img.shields.io/badge/Next.js-15.5-071421?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-0B1C2E?style=flat-square&logo=typescript&logoColor=56D6C2)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-0B1C2E?style=flat-square&logo=tailwindcss&logoColor=19C6AD)](https://tailwindcss.com)
+[![Tests](https://img.shields.io/badge/Vitest-42%20passed-19C6AD?style=flat-square&labelColor=071421)](#verify)
+[![Audit](https://img.shields.io/badge/npm_audit-0_vulnerabilities-E7B64F?style=flat-square&labelColor=071421)](#verify)
 
-1. **Searchable portal** — search 12 starter companies (beverages, cement &
-   construction materials, groups & manufacturing) in English or Amharic,
-   filter by sector.
-2. **Company profiles** — what it does, founded, headquarters, ownership,
-   parent group, leaders, locations, size signals, products, news, hiring,
-   expansion. Every fact: value + quote + source link + date + confidence.
-   Conflicting sources are shown side by side.
-3. **Build a new profile live** — type any company name; watch the pipeline
-   search public sources (English + Amharic), extract with Gemini, validate
-   every fact in code, and return a profile in about a minute.
-4. **Sector comparison** — 2–4 companies side by side.
-5. **Ownership & partner map** — graph derived only from sourced
-   relationship facts (honest empty state until profiles are built).
-6. **News / hiring / expansion tracker** — dated, sourced timeline.
-7. **One-page supplier check** — printable counterparty report with facts,
-   gaps, conflicts, confidence and sources.
-8. **English / Amharic interface** — switch languages from the navigation;
-   language preference is saved in the browser.
-9. **Dark mode** — switch between light and dark themes; your choice is saved.
-10. **PostgreSQL support** — store company profiles and build history in
-    PostgreSQL, with JSON-file and in-memory storage available when a database
-    is not configured.
+<br />
 
-## What makes it different
+<img src="docs/screenshots/eci-checkpoint.png" alt="Ethiopian Company Intelligence landing page with Ethiopia-wide corporate network map" width="100%" />
 
-- **Evidence, not guesses:** facts must have a supporting quote and a retrieved
-  public source before they can appear in a profile.
-- **Visible uncertainty:** conflicting sources stay visible, and missing facts
-  are clearly identified.
-- **Built for local discovery:** search company names and aliases in English or
-  Amharic, with a bilingual interface.
-- **Useful for real decisions:** compare companies, explore sourced
-  relationships, track business signals, or print/export a supplier check.
-- **Flexible storage:** use PostgreSQL for persistent shared data, or run with
-  the included JSON-backed profile store.
+</div>
+
+---
+
+## Why Ethiopian Company Intelligence?
+
+To research a traditional Ethiopian company today — a manufacturer, cement producer, beverage firm, or holding group — banks, investors, suppliers, and journalists piece together scattered news, directories, and word of mouth by hand.
+
+**Ethiopian Company Intelligence (ECI)** turns public records into structured, traceable company profiles:
+
+- **Evidence, not guesses:** every displayed fact requires a retrieved public URL, publication date (or `unknown`), and a verbatim supporting quote.
+- **Honest gaps & conflicts:** missing facts explicitly say *"not found in public sources."* When sources disagree, both values are shown side by side.
+- **Bilingual from the ground up:** full English / Amharic (`EN` / `አማ`) interface, Ethiopic homophone-aware search, and a real-time **Addis AI Amharic voice assistant**.
+- **Built for real decisions:** side-by-side sector comparisons, an ownership & partner graph, a business tracker, and printable/exportable (CSV & JSON) one-page supplier checks.
+
+---
+
+## Product Preview
+
+### Nationwide Map & Verified Locations
+| Ethiopia Network (Default) | Company Locations (Evidence-Only) |
+| :---: | :---: |
+| <img src="docs/screenshots/eci-checkpoint.png" alt="Ethiopia Network view connecting 10 major Ethiopian cities" width="100%" /> | <img src="docs/screenshots/eci-locations-view.png" alt="Company Locations view showing honest empty state when no sourced locations exist yet" width="100%" /> |
+| *59-point Natural Earth silhouette with 10 major Ethiopian cities & illustrative corridors.* | *Plots gold diamond markers strictly from sourced HQ/branch facts — zero fictional pins.* |
+
+### Intelligence Home & Company Directory
+| Intelligence Home (`/home`) | Company Directory (`/discover`) |
+| :---: | :---: |
+| <img src="docs/screenshots/eci-home.png" alt="Intelligence Home overview with EN/AM search and real stats" width="100%" /> | <img src="docs/screenshots/eci-discover.png" alt="Company Directory featuring official company logos" width="100%" /> |
+| *Welcome overview with integrated EN/AM search, real metrics, sectors, and feed.* | *Responsive grid with 10 verified local official logos, filters, and supplier check links.* |
+
+### Addis AI Amharic Voice Assistant & Mobile Experience
+| Addis AI Voice Assistant (`am-hana`) | Mobile Responsive (`390×844`) |
+| :---: | :---: |
+| <img src="docs/screenshots/eci-addis-ai.png" alt="Addis AI Amharic voice assistant panel open with live microphone controls" width="100%" /> | <img src="docs/screenshots/eci-mobile.png" alt="Mobile landing view of Ethiopian Company Intelligence" width="100%" /> |
+| *Live Addis Scribe STT, grounded EN/AM answers, and Addis Voices 2 streaming TTS.* | *Clean single-row mobile header, drawer navigation, and simplified map view.* |
+
+---
+
+## Three Connected Experiences
+
+1. **Landing Page (`/`)** — introduces ECI's evidence-first mission with an interactive **Ethiopia-Wide Corporate Intelligence Network** (switchable between *Ethiopia Network* and *Company Locations*), core principles, 3-step workflow, and featured companies.
+2. **Intelligence Home (`/home`)** — main discovery hub with integrated English/Amharic search, live directory stats, sector explorer cards, featured companies, and a dated business intelligence feed.
+3. **Research Workspace**
+   - `/discover` — searchable, sector-filtered directory of 12 starter companies across Beverages, Cement & construction materials, and Groups & manufacturing.
+   - `/companies/[slug]` — full corporate research profile with expandable evidence quotes, source hostnames, confidence levels, conflict callouts, and consulted sources.
+   - `/compare` — compare 2–4 companies side by side with official logos and sourced cells.
+   - `/graph` — deterministic force-directed ownership & partner map with Ethiopic-normalized search, relationship filters, and accessible table view.
+   - `/tracker` — chronological timeline of dated news, hiring, and expansion signals (`unknown` dates sort last).
+   - `/report/[slug]` — printable one-page supplier / counterparty check with trust scorecard and RFC 4180 formula-safe CSV / JSON export.
+   - `/build` — live SSE profile builder with real-time validator audit counts, cancel control, and PostgreSQL build history.
+
+---
+
+## Addis AI — Real-Time Amharic Voice Assistant
+
+Integrated into the floating **Addis AI** launcher across the platform using documented server-side ticket issuance (`ADDIS_API_KEY` never leaves the server):
+
+- **Live transcription:** `POST /api/v1/scribe/sessions` issues a 60-second single-use WebSocket ticket; browser captures 16 kHz mono PCM16 frames via [public/scribe-pcm-worklet.js](public/scribe-pcm-worklet.js) with partial & finalized transcription.
+- **Grounded intelligence chat:** `POST /api/v1/chat_generate` answers in Amharic or English strictly from real platform context, returning clickable profile, compare, sector, graph, and live-build links.
+- **Streaming speech:** `POST /api/v1/realtime/sessions` streams **Addis Voices 2** MP3 chunks over WebSocket → `MediaSource` (default voice **`am-hana`**, 69 live Amharic voices via `GET /api/v1/voice/voices?language=am`). English replies fall back cleanly to browser speech synthesis.
+- **Always accessible:** text input fallback, distinct `IDLE` / `LISTENING` / `PROCESSING` / `SPEAKING` / `ERROR` states, playback interruption, and `prefers-reduced-motion` support.
+
+---
+
+## Architecture
+
+```text
+Browser ──► Next.js 15 App Router (/, /home, /discover, /companies, /compare, /graph, /tracker, /report, /build)
+        ├──► GET  /api/build?name=…              (Server-Sent Events, live extraction pipeline)
+        ├──► POST /api/assistant                 (Addis AI grounded EN/AM chat + navigation links)
+        ├──► GET  /api/assistant/voices          (Cached Addis Voices 2 Amharic catalog)
+        ├──► POST /api/assistant/scribe-session  (60s single-use Scribe STT WebSocket ticket)
+        └──► POST /api/assistant/voice-session   (Short-lived Voices 2 streaming TTS ticket)
+                │
+                ▼
+        lib/pipeline.ts
+          1. lib/normalize.ts – EN/AM alias normalisation & Ethiopic homophone folding
+          2. lib/search.ts    – Exa (primary) / Tavily (fallback), 6 public-web query templates
+          3. lib/gemini.ts    – Gemini generateContent REST, structured JSON extraction
+          4. lib/validate.ts  – deterministic trust layer: reject unsourced/unquoted facts,
+                                strip phone numbers/personal emails, flag conflicts
+          5. lib/store.ts     – PostgreSQL (optional) + JSON snapshot + in-memory cache
+```
+
+> **Key design choice:** the LLM never writes from memory. It only extracts candidate facts from retrieved public pages, and deterministic code decides what is saved and displayed.
+
+---
 
 ## Setup
 
@@ -55,146 +116,87 @@ npm install
 cp .env.example .env.local
 ```
 
-Edit `.env.local` and add your keys (never commit this file, never paste
-keys into chat):
+Configure `.env.local` (never commit this file or paste keys into chat):
 
 ```env
-# Optional — PostgreSQL persistence
+# Optional — PostgreSQL persistence (falls back to JSON + in-memory without it)
 DATABASE_URL=postgresql://postgres:password@localhost:5432/ethiopian_company_intelligence
 
-# Required — extraction LLM
+# Required for live profile extraction
 GEMINI_API_KEY=
 GEMINI_MODEL=gemini-2.5-flash
+
 # Required for reliable web search (primary provider)
 EXA_API_KEY=
 EXA_SEARCH_TYPE=auto
-# Optional fallback only (used if EXA_API_KEY is empty)
+
+# Optional fallback (used if EXA_API_KEY is empty)
 TAVILY_API_KEY=
+
+# Optional — enables Addis AI Amharic voice & chat assistant
+ADDIS_API_KEY=
 ```
 
-- Gemini key (required): https://aistudio.google.com/apikey
-- Exa key (required for search): https://dashboard.exa.ai — free monthly
-  credits. Search provider selection: `EXA_API_KEY` → Exa; else
-  `TAVILY_API_KEY` → Tavily; else Tavily keyless (rate-limited last resort).
-- Why Exa? We started on Tavily, but on 2026-12-24 Tavily's website returned
-  CloudFront 403 and its keyless search was blocked (403/429) from the team's
-  connection, so seeding produced 0 profiles. We switched the primary search
-  provider to Exa the same day; Tavily remains a fallback. Extraction and
-  validation did not change. (See `AI_USE_LOG.md`.)
+- **Gemini key:** <https://aistudio.google.com/apikey>
+- **Exa key:** <https://dashboard.exa.ai> (free monthly credits). *Why Exa?* On 2026-12-24 Tavily's site returned CloudFront 403 and keyless search was blocked from our network, so we switched primary search to Exa while keeping Tavily as a fallback (see [AI_USE_LOG.md](AI_USE_LOG.md)).
+- **Addis AI key:** <https://docs.addisassistant.com>
 
-### Database (optional)
-
-Set `DATABASE_URL` to a PostgreSQL connection string to persist company
-profiles and live-build history in PostgreSQL. Initialize the schema and seed
-starter company identities with:
+### Optional PostgreSQL setup
 
 ```bash
 npm run db:init
 ```
 
-Without `DATABASE_URL`, the app uses its JSON profile store and in-memory
-fallback for live-built profiles. Do not commit credentials or a real
-connection string.
-
-Then populate the 12 starter profiles through the same pipeline judges will
-see live, and start the app:
+### Seed starter profiles & run locally
 
 ```bash
-npm run seed:profiles        # writes data/profiles.json — review, then commit it
-npm run dev                  # http://localhost:3000
+npm run seed:profiles                         # populates data/profiles.json via the live pipeline
+npm run seed:profiles -- bgi-ethiopia         # seed a single company first to verify
+npm run dev                                   # http://localhost:3000
 ```
 
-Seed only some companies: `npm run seed:profiles -- bgi-ethiopia derba-cement`
+Without extraction keys, the app still runs cleanly and displays honest empty / *"not found"* states — nothing is faked.
 
-Test one company before seeding all twelve:
-`npm run seed:profiles -- bgi-ethiopia`, check the sourced-fact count, then
-run the full seed.
-
-Without keys the app still runs: profiles show honest "not found" states and
-a setup banner naming the missing key. Nothing is faked.
+---
 
 ## Verify
 
 ```bash
-npm test          # unit tests
-npm run typecheck
-npm run build
-curl localhost:3000/api/health   # config incl. searchProvider exa/tavily-key/tavily-keyless (never the keys), profile/fact counts
+npm run typecheck    # TypeScript strict check (0 errors)
+npm test             # Vitest 5 suite (42/42 tests across 8 files)
+npm run build        # Production Next.js build
+npm audit            # 0 vulnerabilities (vitest 5.1.2, postcss override ^8.5.35)
+curl localhost:3000/api/health
 ```
 
-## Architecture
-
-```
-Browser ──► Next.js pages (search / profile / compare / graph / tracker / report)
-        └─► GET /api/build?name=…  (Server-Sent Events, live progress)
-                │
-                ▼
-        lib/pipeline.ts
-          1. normalise name + aliases (EN/AM, Ethiopic homophone folding)
-          2. lib/search.ts   – Exa (primary) / Tavily (fallback) search,
-                               6 query templates (overview, ownership,
-                               leadership, size/locations, news/hiring/
-                               expansion, Amharic), public pages only,
-                               login-walled social domains excluded
-          3. lib/gemini.ts   – Gemini generateContent REST, structured JSON
-                               (responseMimeType + responseSchema),
-                               extract ONLY from retrieved sources
-          4. lib/validate.ts – reject facts without a quote, facts citing a
-                               URL that was not retrieved, non-public
-                               sources; strip phone numbers/personal
-                               emails; surface conflicts
-          5. lib/store.ts    – cache to data/generated-profiles.json
-                               (+ in-memory on read-only hosts)
-```
-
-How a request flows: judge types a company → SSE progress steps stream to the
-browser → Exa returns public pages → Gemini extracts candidate facts with
-quotes → validator drops anything unsourced → profile is saved and rendered
-with gaps marked "not found".
-
-Key design choice: **the LLM never writes from memory.** It only extracts from
-retrieved pages, and code — not the model — decides what is shown. That is
-what makes "click any fact, see the source" true.
+---
 
 ## Deployment
 
-Any Node host works (Vercel, Railway, Render, a VPS):
+Works on any Node host (Vercel, Railway, Render, or a VPS):
 
 ```bash
 npm run build && npm start
 ```
 
-Set `GEMINI_API_KEY`, `GEMINI_MODEL` and `EXA_API_KEY` in the host's
-environment settings (`TAVILY_API_KEY` optional fallback). Commit `data/profiles.json` after seeding so the 12
-starter profiles are live immediately. Live-built profiles cache in memory on
-serverless hosts and to `data/generated-profiles.json` on hosts with a
-writable disk.
+Set `GEMINI_API_KEY`, `GEMINI_MODEL`, `EXA_API_KEY`, and optionally `ADDIS_API_KEY` and `DATABASE_URL` in your host's environment variables. Commit `data/profiles.json` after seeding so the 12 starter profiles render immediately on deploy.
 
-## Demo script for judges (5 minutes)
+---
 
-1. **Search** "ሚድሮክ" (Amharic) → open MIDROC Ethiopia. Click any fact's
-   source. Point at a "not found" field: "we would rather show a gap than
-   guess."
-2. **Compare** the four cement companies side by side.
-3. **Supplier check** for one company → print preview. "This is what a bank
-   or procurement team reads before signing."
-4. **Live test:** "Name a company that is not in our database." Build it live,
-   narrate the progress steps, then click a fact to its source.
-5. **Ownership map / tracker** if relationship and news facts were found.
-6. Close with the buyer: banks, importers and procurement teams vetting
-   suppliers; per-seat subscription or per-report pricing; cost per profile
-   is a handful of search + one LLM call.
+## 5-Minute Judge Demo Flow
 
-Failure recovery to mention: a failed search still returns a partial profile
-with honest gaps; unsourced or hallucinated facts are rejected by the
-validator (see `AI_USE_LOG.md`); a missing Gemini key produces a clear setup
-message, never fake data; search-provider errors name the provider and the
-fix (Exa 401 = check key, 402 = credits, 429 = rate limit).
+1. **Landing (`/`):** show the Ethiopia-wide network map and toggle to **Company Locations** to demonstrate honest evidence-only mapping.
+2. **Addis AI:** open the voice panel, select `am-hana`, and ask in Amharic: *"የMIDROC ኢትዮጵያ ባለቤት ማን ነው?"* or *"ዳሸን ቢራን ከሄይነከን ኢትዮጵያ ጋር አነጻጽርልኝ።"*
+3. **Discover (`/discover`):** search `"ሚድሮክ"` in Amharic, open MIDROC Ethiopia, expand a supporting quote, and click through to the source hostname.
+4. **Compare & Supplier Check:** compare the cement manufacturers side by side, then open `/report/[slug]` and show PDF print + CSV/JSON export.
+5. **Live Build (`/build`):** let a judge name a company live, narrate the pipeline + validator audit counts, and verify the resulting sourced profile.
 
-## Data & rules compliance
+---
 
-- Public sources only; Facebook/LinkedIn/Instagram excluded in search and
-  rejected again in validation.
-- No private individuals' phone numbers or personal emails — stripped in code.
-- Every fact carries source URL, date (or "unknown") and a supporting quote.
-- Conflicts shown, not silently resolved.
+## Assets, Data & Rules Compliance
+
+- **Official company logos:** 10 verified logos stored locally under `public/logos/` with source attribution in [public/logos/SOURCES.md](public/logos/SOURCES.md). Companies without a verified standalone logo use a styled monogram fallback.
+- **Public sources only:** Facebook, LinkedIn, and Instagram are excluded in search and rejected again during validation.
+- **Privacy protection:** private phone numbers and personal emails are stripped in code before storage or display.
+- **Security:** `ADDIS_API_KEY`, `GEMINI_API_KEY`, and `EXA_API_KEY` stay strictly server-side; voice tickets are short-lived and served with `Cache-Control: no-store`; CSV exports neutralize spreadsheet formula injection.
+- **AI transparency:** see [AI_USE_LOG.md](AI_USE_LOG.md) and [SUBMISSION_NOTES.md](SUBMISSION_NOTES.md).
