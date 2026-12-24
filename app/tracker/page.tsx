@@ -4,10 +4,10 @@ import type { FactField } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const TRACKED: { key: FactField; label: string; icon: string }[] = [
-  { key: "news", label: "News", icon: "📰" },
-  { key: "hiring", label: "Hiring", icon: "🧑‍💼" },
-  { key: "expansion", label: "Expansion", icon: "🏭" },
+const TRACKED: { key: FactField; label: string; icon: string; disc: string }[] = [
+  { key: "news", label: "News", icon: "📰", disc: "bg-sky-100 ring-sky-600/20" },
+  { key: "hiring", label: "Hiring", icon: "🧑‍💼", disc: "bg-emerald-100 ring-emerald-600/20" },
+  { key: "expansion", label: "Expansion", icon: "🏭", disc: "bg-amber-100 ring-amber-600/25" },
 ];
 
 /** Company news / hiring / expansion tracker, from dated sourced facts only. */
@@ -22,45 +22,84 @@ export default function TrackerPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold tracking-tight">News, hiring &amp; expansion tracker</h1>
-      <p className="mt-2 max-w-2xl text-slate-600">
-        What companies announced, where they are hiring and where they are opening — every item dated
-        and linked to its public source.
+      <p className="eyebrow text-[var(--pine)]">Signals</p>
+      <h1 className="page-title mt-2">News, hiring &amp; expansion tracker</h1>
+      <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">
+        What companies announced, where they are hiring and where they are opening — every item
+        dated and linked to its public source.
       </p>
 
+      <div className="mt-5 flex flex-wrap gap-2" aria-label="Tracked signal types">
+        {TRACKED.map((t) => (
+          <span key={t.key} className="chip chip-neutral !px-3.5 !py-1.5">
+            <span aria-hidden>{t.icon}</span> {t.label}
+            <span className="font-extrabold text-[var(--ink)]">
+              {items.filter((i) => i.kind.key === t.key).length}
+            </span>
+          </span>
+        ))}
+      </div>
+
       {items.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-          <p className="text-lg font-semibold">Nothing tracked yet.</p>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-slate-500">
-            This timeline fills from dated news, hiring and expansion facts in company profiles.
-            Add your API keys and run <code>npm run seed:profiles</code>, or{" "}
-            <Link className="font-semibold text-[#0b5d43] underline" href="/build">build a profile live</Link>.
-            We would rather show an empty tracker than invent company news.
+        <div className="card mt-7 border-dashed p-10 text-center">
+          <div
+            aria-hidden
+            className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[var(--mint)] text-2xl"
+          >
+            🛰️
+          </div>
+          <p className="mt-4 text-lg font-extrabold tracking-tight text-[var(--ink)]">
+            Nothing tracked yet.
           </p>
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted)]">
+            This timeline fills from dated news, hiring and expansion facts in company profiles.
+            Add your API keys and run{" "}
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">
+              npm run seed:profiles
+            </code>
+            . We would rather show an empty tracker than invent company news.
+          </p>
+          <Link className="btn btn-primary mt-5" href="/build">
+            Build a profile live →
+          </Link>
         </div>
       ) : (
-        <ol className="mt-6 space-y-3">
+        <ol className="relative mt-8 space-y-4 before:absolute before:bottom-3 before:left-[27px] before:top-3 before:w-0.5 before:bg-gradient-to-b before:from-teal-600/35 before:via-[var(--line)] before:to-transparent sm:before:left-[31px]">
           {items.map((item, i) => (
-            <li key={i} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="text-2xl" aria-hidden>{item.kind.icon}</div>
-              <div>
-                <div className="flex flex-wrap items-center gap-x-2 text-sm">
-                  <Link className="font-bold text-[#0b5d43] hover:underline" href={`/companies/${item.company.slug}`}>
+            <li key={i} className="relative flex gap-4 sm:gap-5">
+              <span
+                aria-hidden
+                className={`z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-2xl ring-1 sm:h-16 sm:w-16 ${item.kind.disc}`}
+              >
+                {item.kind.icon}
+              </span>
+              <article className="card card-hover min-w-0 flex-1 p-5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm">
+                  <Link
+                    className="font-extrabold tracking-tight text-[var(--ink)] transition hover:text-[var(--pine-dark)]"
+                    href={`/companies/${item.company.slug}`}
+                  >
                     {item.company.name}
                   </Link>
-                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">
-                    {item.kind.label}
-                  </span>
-                  <span className="text-slate-500">
+                  <span className="chip chip-sector">{item.kind.label}</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-[var(--muted)]">
+                    <span aria-hidden>🗓</span>
                     {item.fact.sourceDate === "unknown" ? "date unknown" : item.fact.sourceDate}
                   </span>
                 </div>
-                <p className="mt-1">{item.fact.value}</p>
-                <p className="mt-1 text-sm italic text-slate-500">“{item.fact.quote}”</p>
-                <a className="text-sm font-medium text-[#0b5d43] underline" href={item.fact.sourceUrl} target="_blank" rel="noreferrer">
+                <p className="mt-2.5 leading-relaxed text-slate-800">{item.fact.value}</p>
+                <blockquote className="mt-2.5 border-l-[3px] border-teal-500/60 bg-[#f4faf8] py-1.5 pl-3 pr-2 text-sm italic leading-relaxed text-slate-600">
+                  “{item.fact.quote}”
+                </blockquote>
+                <a
+                  className="link-source mt-3 inline-block text-sm"
+                  href={item.fact.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Source ↗
                 </a>
-              </div>
+              </article>
             </li>
           ))}
         </ol>

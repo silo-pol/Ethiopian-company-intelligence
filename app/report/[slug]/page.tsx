@@ -25,120 +25,178 @@ export default async function ReportPage({ params }: { params: Promise<{ slug: s
   const gaps = FACT_FIELDS.filter((f) => p.facts[f.key].length === 0);
 
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#0b5d43]">
-            Supplier / counterparty check
-          </p>
-          <h1 className="mt-1 text-3xl font-bold">{p.name}</h1>
-          <p className="text-slate-600">
-            {p.amharicName && <>{p.amharicName} · </>}
-            {p.sector}
-          </p>
+    <article className="card overflow-hidden">
+      {/* ---------- report header ---------- */}
+      <div className="hero-mesh px-6 py-7 text-white sm:px-8">
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="eyebrow text-teal-300">Supplier / counterparty check</p>
+            <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              {p.name}
+            </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {p.amharicName && <span className="chip glass text-slate-100">{p.amharicName}</span>}
+              <span className="chip bg-teal-400/15 text-teal-100 ring-1 ring-teal-300/30">
+                {p.sector}
+              </span>
+            </div>
+          </div>
+          <PrintButton />
         </div>
-        <PrintButton />
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-        <div className="rounded-lg bg-[#e6f4ee] p-3">
-          <dt className="text-slate-500">Sourced facts</dt>
-          <dd className="text-xl font-bold">{factCount(p)}</dd>
-        </div>
-        <div className="rounded-lg bg-[#e6f4ee] p-3">
-          <dt className="text-slate-500">Completeness</dt>
-          <dd className="text-xl font-bold">{completeness(p)}%</dd>
-        </div>
-        <div className="rounded-lg bg-[#e6f4ee] p-3">
-          <dt className="text-slate-500">Confidence</dt>
-          <dd className="font-bold">
-            {byConfidence.high} high · {byConfidence.medium} med · {byConfidence.low} low
-          </dd>
-        </div>
-        <div className="rounded-lg bg-[#e6f4ee] p-3">
-          <dt className="text-slate-500">Profile built</dt>
-          <dd className="font-bold">{p.builtAt ? p.builtAt.slice(0, 10) : "Not yet"}</dd>
-        </div>
-      </dl>
-
-      {p.conflicts.length > 0 && (
-        <section className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4">
-          <h2 className="font-bold text-amber-900">⚠ Verify before relying — sources disagree</h2>
-          {p.conflicts.map((c) => (
-            <p key={c.field} className="mt-1 text-sm text-amber-900">
-              <strong>{FACT_FIELDS.find((f) => f.key === c.field)?.label}:</strong> {c.values.join("  vs  ")}
-            </p>
+      <div className="px-6 py-6 sm:px-8">
+        <dl className="grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
+          {[
+            { label: "Sourced facts", value: String(factCount(p)), big: true },
+            { label: "Completeness", value: `${completeness(p)}%`, big: true },
+            {
+              label: "Confidence",
+              value: `${byConfidence.high} high · ${byConfidence.medium} med · ${byConfidence.low} low`,
+              big: false,
+            },
+            { label: "Profile built", value: p.builtAt ? p.builtAt.slice(0, 10) : "Not yet", big: false },
+          ].map((s) => (
+            <div
+              key={s.label}
+              className="rounded-2xl bg-gradient-to-br from-[#eef6f3] to-[#faf8f2] px-4 py-3.5 ring-1 ring-[var(--line)]"
+            >
+              <dt className="section-label">{s.label}</dt>
+              <dd
+                className={
+                  s.big
+                    ? "mt-1 text-2xl font-extrabold tracking-tight text-[var(--ink)]"
+                    : "mt-1.5 font-bold text-[var(--ink)]"
+                }
+              >
+                {s.value}
+              </dd>
+            </div>
           ))}
-        </section>
-      )}
+        </dl>
+        <div
+          className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100"
+          role="progressbar"
+          aria-valuenow={completeness(p)}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Report completeness"
+        >
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-teal-600 to-emerald-500"
+            style={{ width: `${completeness(p)}%` }}
+          />
+        </div>
 
-      <div className="mt-5 space-y-4">
-        {FACT_FIELDS.map((f) => (
-          <section key={f.key}>
-            <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">{f.label}</h2>
-            {p.facts[f.key].length === 0 ? (
-              <p className="text-sm italic text-slate-400">Not found in public sources.</p>
+        {p.conflicts.length > 0 && (
+          <section
+            aria-label="Conflicting sources"
+            className="mt-6 rounded-[1.25rem] border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5"
+          >
+            <h2 className="flex items-center gap-2 font-extrabold text-amber-950">
+              <span
+                aria-hidden
+                className="grid h-7 w-7 place-items-center rounded-full bg-amber-400/90 text-sm text-amber-950"
+              >
+                ⚠
+              </span>
+              Verify before relying — sources disagree
+            </h2>
+            {p.conflicts.map((c) => (
+              <p key={c.field} className="mt-2 text-sm leading-relaxed text-amber-950">
+                <strong>{FACT_FIELDS.find((f) => f.key === c.field)?.label}:</strong>{" "}
+                {c.values.join("  vs  ")}
+              </p>
+            ))}
+          </section>
+        )}
+
+        <div className="mt-7 grid gap-x-8 gap-y-6 md:grid-cols-2">
+          {FACT_FIELDS.map((f) => (
+            <section key={f.key} className="border-t border-[var(--line)] pt-4">
+              <h2 className="section-label">{f.label}</h2>
+              {p.facts[f.key].length === 0 ? (
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium italic text-[var(--muted)]">
+                  <span aria-hidden className="not-italic">○</span> Not found in public sources.
+                </p>
+              ) : (
+                <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+                  {p.facts[f.key].map((fact, i) => (
+                    <li key={i} className="text-slate-800">
+                      {fact.value}{" "}
+                      <a
+                        className="link-source whitespace-nowrap"
+                        href={fact.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        source ↗
+                      </a>{" "}
+                      <span className="whitespace-nowrap text-xs text-[var(--muted)]">
+                        ({fact.sourceDate}, {fact.confidence} confidence)
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
+          <section className="border-t border-[var(--line)] pt-4">
+            <h2 className="section-label">Owners, partners &amp; parent groups</h2>
+            {p.relationships.length === 0 ? (
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium italic text-[var(--muted)]">
+                <span aria-hidden className="not-italic">○</span> Not found in public sources.
+              </p>
             ) : (
-              <ul className="mt-1 space-y-1 text-sm">
-                {p.facts[f.key].map((fact, i) => (
-                  <li key={i}>
-                    {fact.value}{" "}
-                    <a className="text-[#0b5d43] underline" href={fact.sourceUrl} target="_blank" rel="noreferrer">
-                      source
+              <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+                {p.relationships.map((r, i) => (
+                  <li key={i} className="text-slate-800">
+                    <strong className="font-bold text-[var(--ink)]">{r.relatedName}</strong>{" "}
+                    <span className="chip chip-sector">{r.relationType}</span> — {r.fact.value}{" "}
+                    <a
+                      className="link-source whitespace-nowrap"
+                      href={r.fact.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      source ↗
                     </a>{" "}
-                    <span className="text-slate-400">
-                      ({fact.sourceDate}, {fact.confidence} confidence)
+                    <span className="whitespace-nowrap text-xs text-[var(--muted)]">
+                      ({r.fact.sourceDate})
                     </span>
                   </li>
                 ))}
               </ul>
             )}
           </section>
-        ))}
+        </div>
 
-        <section>
-          <h2 className="text-sm font-bold uppercase tracking-wide text-slate-500">
-            Owners, partners &amp; parent groups
-          </h2>
-          {p.relationships.length === 0 ? (
-            <p className="text-sm italic text-slate-400">Not found in public sources.</p>
+        <section className="mt-7 rounded-[1.25rem] bg-[#0a1a2f] p-5 text-sm leading-relaxed text-slate-200">
+          <h2 className="font-extrabold tracking-tight text-white">Gaps &amp; limits of this check</h2>
+          {gaps.length === 0 ? (
+            <p className="mt-2">All profile fields have at least one sourced fact.</p>
           ) : (
-            <ul className="mt-1 space-y-1 text-sm">
-              {p.relationships.map((r, i) => (
-                <li key={i}>
-                  <strong>{r.relatedName}</strong> ({r.relationType}) — {r.fact.value}{" "}
-                  <a className="text-[#0b5d43] underline" href={r.fact.sourceUrl} target="_blank" rel="noreferrer">
-                    source
-                  </a>{" "}
-                  <span className="text-slate-400">({r.fact.sourceDate})</span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2">
+              Not found in public sources:{" "}
+              <span className="font-semibold text-amber-200">
+                {gaps.map((g) => g.label).join(", ")}
+              </span>
+              . Treat these as questions to ask the company directly — not as negative findings.
+            </p>
           )}
-        </section>
-      </div>
-
-      <section className="mt-6 rounded-xl bg-slate-50 p-4 text-sm">
-        <h2 className="font-bold">Gaps &amp; limits of this check</h2>
-        {gaps.length === 0 ? (
-          <p className="mt-1">All profile fields have at least one sourced fact.</p>
-        ) : (
-          <p className="mt-1">
-            Not found in public sources: {gaps.map((g) => g.label).join(", ")}. Treat these as
-            questions to ask the company directly — not as negative findings.
+          <p className="mt-2.5 text-slate-400">
+            Based on {p.sourcesUsed.length} public sources. This is a starting point for due
+            diligence, not a credit decision. Verify critical facts against primary documents.
           </p>
-        )}
-        <p className="mt-2 text-slate-500">
-          Based on {p.sourcesUsed.length} public sources. This is a starting point for due
-          diligence, not a credit decision. Verify critical facts against primary documents.
-        </p>
-      </section>
+        </section>
 
-      <p className="no-print mt-6">
-        <Link className="font-semibold text-[#0b5d43] underline" href={`/companies/${p.slug}`}>
-          ← Full profile with quotes
-        </Link>
-      </p>
+        <p className="no-print mt-6">
+          <Link className="btn btn-ghost" href={`/companies/${p.slug}`}>
+            ← Full profile with quotes
+          </Link>
+        </p>
+      </div>
     </article>
   );
 }

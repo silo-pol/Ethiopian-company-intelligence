@@ -2,39 +2,114 @@ import Link from "next/link";
 import { FACT_FIELDS, completeness, factCount, type CompanyProfile } from "@/lib/types";
 import { FactList } from "./FactList";
 
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+}
+
 export function ProfileView({ profile, compact = false }: { profile: CompanyProfile; compact?: boolean }) {
   const fields = compact
     ? FACT_FIELDS.filter((f) => ["overview", "ownership", "parentGroup", "headquarters", "sizeSignals"].includes(f.key))
     : FACT_FIELDS;
+  const pct = completeness(profile);
+
   return (
     <article>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">{profile.name}</h1>
-          {profile.amharicName && <p className="mt-1 text-lg text-slate-600">{profile.amharicName}</p>}
-          <p className="mt-1 text-sm text-slate-500">
-            {profile.sector}
-            {profile.aliases.length > 0 && <> · Also known as: {profile.aliases.join(", ")}</>}
-          </p>
-        </div>
-        <div className="rounded-xl bg-[#e6f4ee] px-4 py-3 text-sm">
-          <div className="font-bold text-[#0b5d43]">{factCount(profile)} sourced facts</div>
-          <div className="text-slate-600">{completeness(profile)}% of fields filled</div>
-          <div className="text-slate-600">
-            {profile.builtAt ? `Built ${profile.builtAt.slice(0, 10)}` : "Not built yet"}
+      {/* ---------- header card ---------- */}
+      <header className="hero-mesh rise-in rounded-[1.75rem] px-5 py-7 text-white shadow-xl shadow-slate-950/20 sm:px-8 sm:py-9">
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-5">
+          <div className="flex min-w-0 items-start gap-4">
+            <span
+              aria-hidden
+              className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-lg font-extrabold tracking-wide ring-1 ring-white/25 backdrop-blur"
+            >
+              {initials(profile.name)}
+            </span>
+            <div className="min-w-0">
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+                {profile.name}
+              </h1>
+              {profile.amharicName && (
+                <p className="mt-1 text-lg text-teal-100">{profile.amharicName}</p>
+              )}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="chip bg-teal-400/15 text-teal-100 ring-1 ring-teal-300/30">
+                  {profile.sector}
+                </span>
+                {profile.aliases.map((a) => (
+                  <span key={a} className="chip glass text-slate-200">
+                    {a}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
+
+          <dl className="glass grid grid-cols-3 gap-x-6 gap-y-1 rounded-2xl px-5 py-4 text-sm sm:grid-cols-1 sm:gap-y-2.5">
+            <div>
+              <dt className="text-[0.68rem] font-semibold uppercase tracking-widest text-slate-300">
+                Sourced facts
+              </dt>
+              <dd className="text-xl font-extrabold leading-tight">{factCount(profile)}</dd>
+            </div>
+            <div>
+              <dt className="text-[0.68rem] font-semibold uppercase tracking-widest text-slate-300">
+                Fields filled
+              </dt>
+              <dd className="text-xl font-extrabold leading-tight">{pct}%</dd>
+            </div>
+            <div>
+              <dt className="text-[0.68rem] font-semibold uppercase tracking-widest text-slate-300">
+                Profile built
+              </dt>
+              <dd className="font-bold leading-tight">
+                {profile.builtAt ? profile.builtAt.slice(0, 10) : "Not built yet"}
+              </dd>
+            </div>
+          </dl>
         </div>
-      </div>
+        <div
+          className="relative z-10 mt-6 h-1.5 overflow-hidden rounded-full bg-white/15"
+          role="progressbar"
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Profile completeness"
+        >
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-teal-300 to-amber-300"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </header>
 
       {profile.notes.map((n, i) => (
-        <p key={i} className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{n}</p>
+        <p
+          key={i}
+          className="mt-4 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950"
+        >
+          <span aria-hidden>ℹ️</span>
+          <span>{n}</span>
+        </p>
       ))}
 
       {profile.conflicts.length > 0 && (
-        <section className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4">
-          <h2 className="font-bold text-amber-900">⚠ Sources disagree</h2>
+        <section
+          aria-label="Conflicting sources"
+          className="mt-5 rounded-[1.25rem] border border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5 shadow-[var(--shadow-card)]"
+        >
+          <h2 className="flex items-center gap-2 font-extrabold text-amber-950">
+            <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-amber-400/90 text-sm text-amber-950">
+              ⚠
+            </span>
+            Sources disagree — verify before relying
+          </h2>
           {profile.conflicts.map((c) => (
-            <p key={c.field} className="mt-1 text-sm text-amber-900">
+            <p key={c.field} className="mt-2 text-sm leading-relaxed text-amber-950">
               <strong>{FACT_FIELDS.find((f) => f.key === c.field)?.label}:</strong>{" "}
               {c.values.join("  vs  ")} — both are shown below with their sources.
             </p>
@@ -42,34 +117,47 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
         </section>
       )}
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      {/* ---------- fact fields ---------- */}
+      <div className="mt-7 grid items-start gap-5 md:grid-cols-2">
         {fields.map((f) => (
-          <section key={f.key}>
-            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">{f.label}</h2>
-            <FactList facts={profile.facts[f.key]} />
+          <section key={f.key} className="card p-5">
+            <h2 className="section-label flex items-center justify-between gap-2">
+              <span>{f.label}</span>
+              {profile.facts[f.key].length > 0 && (
+                <span className="chip chip-sector !px-2 !py-0.5 !text-[0.68rem]">
+                  {profile.facts[f.key].length} sourced
+                </span>
+              )}
+            </h2>
+            <div className="mt-3.5">
+              <FactList facts={profile.facts[f.key]} />
+            </div>
           </section>
         ))}
       </div>
 
-      <section className="mt-6">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
-          Owners, partners &amp; parent groups
-        </h2>
+      {/* ---------- relationships ---------- */}
+      <section className="card mt-5 p-5">
+        <h2 className="section-label">Owners, partners &amp; parent groups</h2>
         {profile.relationships.length === 0 ? (
-          <p className="text-sm italic text-slate-400">Not found in public sources.</p>
+          <p className="mt-3.5 flex items-center gap-2 rounded-2xl border border-dashed border-[var(--line)] bg-[#faf8f2] px-4 py-3.5 text-sm italic text-[var(--muted)]">
+            <span aria-hidden className="not-italic">○</span>
+            Not found in public sources.
+          </p>
         ) : (
-          <ul className="space-y-2">
+          <ul className="mt-3.5 space-y-2.5">
             {profile.relationships.map((r, i) => (
-              <li key={i} className="rounded-lg border border-slate-200 bg-white p-3 text-sm">
-                <strong>{r.relatedName}</strong>{" "}
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">
-                  {r.relationType}
-                </span>{" "}
-                — {r.fact.value}{" "}
-                <a className="text-[#0b5d43] underline" href={r.fact.sourceUrl} target="_blank" rel="noreferrer">
+              <li
+                key={i}
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-2xl border border-[var(--line)] bg-white px-4 py-3 text-sm shadow-[var(--shadow-card)]"
+              >
+                <strong className="font-bold text-[var(--ink)]">{r.relatedName}</strong>
+                <span className="chip chip-sector">{r.relationType}</span>
+                <span className="text-slate-700">— {r.fact.value}</span>
+                <a className="link-source" href={r.fact.sourceUrl} target="_blank" rel="noreferrer">
                   Source ↗
-                </a>{" "}
-                <span className="text-slate-500">({r.fact.sourceDate})</span>
+                </a>
+                <span className="text-xs text-[var(--muted)]">({r.fact.sourceDate})</span>
               </li>
             ))}
           </ul>
@@ -77,17 +165,16 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
       </section>
 
       {profile.sourcesUsed.length > 0 && (
-        <section className="mt-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
-            Sources consulted ({profile.sourcesUsed.length})
-          </h2>
-          <ul className="list-inside list-disc space-y-1 text-sm">
+        <section className="card mt-5 p-5">
+          <h2 className="section-label">Sources consulted ({profile.sourcesUsed.length})</h2>
+          <ul className="mt-3.5 space-y-2 text-sm">
             {profile.sourcesUsed.map((s) => (
-              <li key={s.url}>
-                <a className="text-[#0b5d43] underline" href={s.url} target="_blank" rel="noreferrer">
+              <li key={s.url} className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <span aria-hidden className="text-teal-700">↗</span>
+                <a className="link-source break-words" href={s.url} target="_blank" rel="noreferrer">
                   {s.title}
-                </a>{" "}
-                <span className="text-slate-500">({s.date})</span>
+                </a>
+                <span className="text-xs text-[var(--muted)]">({s.date})</span>
               </li>
             ))}
           </ul>
@@ -95,17 +182,20 @@ export function ProfileView({ profile, compact = false }: { profile: CompanyProf
       )}
 
       {!compact && (
-        <p className="no-print mt-8 flex flex-wrap gap-3">
-          <Link className="rounded-full bg-[#0b5d43] px-4 py-2 font-semibold text-white" href={`/report/${profile.slug}`}>
+        <div className="no-print mt-8 flex flex-wrap gap-3">
+          <Link className="btn btn-primary" href={`/report/${profile.slug}`}>
             One-page supplier check →
           </Link>
-          <Link className="rounded-full border border-slate-300 px-4 py-2 font-semibold" href={`/compare?sector=${encodeURIComponent(profile.sector)}`}>
+          <Link
+            className="btn btn-ghost"
+            href={`/compare?sector=${encodeURIComponent(profile.sector)}`}
+          >
             Compare in sector
           </Link>
-          <Link className="rounded-full border border-slate-300 px-4 py-2 font-semibold" href="/graph">
+          <Link className="btn btn-ghost" href="/graph">
             Ownership map
           </Link>
-        </p>
+        </div>
       )}
     </article>
   );
