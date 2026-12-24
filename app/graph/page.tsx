@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAllProfiles } from "@/lib/store";
-import { normalizeName } from "@/lib/normalize";
+import { buildGraphData } from "@/lib/graph";
+import { OwnershipGraph } from "@/components/OwnershipGraph";
 
 export const dynamic = "force-dynamic";
 
@@ -9,51 +10,44 @@ export const dynamic = "force-dynamic";
  * No relationship facts yet -> honest empty state, never an invented graph.
  */
 export default function GraphPage() {
-  const companies = getAllProfiles();
-  const byName = new Map<string, string>();
-  for (const c of companies) {
-    byName.set(normalizeName(c.name), c.slug);
-    for (const a of c.aliases) byName.set(normalizeName(a), c.slug);
-  }
-
-  interface Edge { from: string; to: string; label: string; sourceUrl: string; date: string }
-  const edges: Edge[] = [];
-  const nodeNames = new Map<string, string>(); // id -> display name
-  for (const c of companies) nodeNames.set(c.slug, c.name);
-
-  for (const c of companies) {
-    for (const r of c.relationships) {
-      const targetSlug = byName.get(normalizeName(r.relatedName));
-      const targetId = targetSlug ?? `ext:${normalizeName(r.relatedName)}`;
-      if (!nodeNames.has(targetId)) nodeNames.set(targetId, r.relatedName);
-      edges.push({
-        from: c.slug, to: targetId, label: r.relationType,
-        sourceUrl: r.fact.sourceUrl, date: r.fact.sourceDate,
-      });
-    }
-  }
-
-  const involved = new Set(edges.flatMap((e) => [e.from, e.to]));
-  const nodes = [...involved].map((id) => ({ id, name: nodeNames.get(id) ?? id }));
-  const W = 900, H = 560, cx = W / 2, cy = H / 2;
-  const pos = new Map(
-    nodes.map((n, i) => {
-      const angle = (i / Math.max(nodes.length, 1)) * Math.PI * 2;
-      const radius = nodes.length <= 2 ? 140 : 210;
-      return [n.id, { x: cx + Math.cos(angle) * radius, y: cy + Math.sin(angle) * radius * 0.78 }];
-    }),
-  );
+  const data = buildGraphData(getAllProfiles());
+  const companies = data.nodes.filter((n) => n.kind === "company").length;
+  const entities = data.nodes.length - companies;
 
   return (
     <div>
       <p className="eyebrow text-[var(--pine)]">Relationships</p>
-      <h1 className="page-title mt-2">Ownership &amp; partner map</h1>
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+        <h1 className="page-title">Ownership &amp; partner map</h1>
+        {data.edges.length > 0 && (
+          <dl className="flex gap-2.5" aria-label="Map statistics">
+            {[
+              { value: companies, label: "profiled companies" },
+              { value: entities, label: "related entities" },
+              { value: data.edges.length, label: "sourced relationships" },
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="card min-w-[104px] px-4 py-3 text-center"
+              >
+                <dd className="text-2xl font-extrabold tracking-tight text-[var(--ink)]">
+                  {s.value}
+                </dd>
+                <dt className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                  {s.label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
       <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">
         Which companies belong to the same group or share owners — drawn only from sourced
-        relationship facts in the profiles. Every line below links to its source.
+        relationship facts in the profiles. Click any node to see its connections and the
+        public source behind every line.
       </p>
 
-      {edges.length === 0 ? (
+      {data.edges.length === 0 ? (
         <div className="card mt-7 overflow-hidden">
           <div className="hero-mesh px-6 py-10 text-center text-white sm:px-10">
             <div className="relative z-10">
@@ -86,71 +80,7 @@ export default function GraphPage() {
           </div>
         </div>
       ) : (
-        <>
-          <div className="card mt-7 overflow-hidden">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--line)] bg-[#faf8f2] px-5 py-3.5 text-xs font-medium text-[var(--muted)]">
-              <span className="section-label">Legend</span>
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden className="h-3.5 w-3.5 rounded-full bg-[#0f766e] ring-2 ring-teal-600/20" />
-                Profiled company
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden className="h-3.5 w-3.5 rounded-full bg-[#d9a441] ring-2 ring-amber-500/20" />
-                Related organisation
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden className="h-0.5 w-7 rounded bg-teal-700/50" />
-                Sourced relationship
-              </span>
-              <span className="ml-auto chip chip-neutral">
-                {nodes.length} organisations · {edges.length} relationships
-              </span>
-            </div>
-            <div className="overflow-x-auto bg-[radial-gradient(700px_380px_at_50%_0%,rgb(15_118_110/0.07),transparent_65%)]">
-              <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto min-w-[640px]" role="img" aria-label="Company relationship graph">
-                {edges.map((e, i) => {
-                  const a = pos.get(e.from)!, b = pos.get(e.to)!;
-                  return (
-                    <g key={i}>
-                      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#0f766e" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" />
-                      <text x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 5} textAnchor="middle" fontSize="11" fontWeight="600" fill="#115e59">
-                        {e.label}
-                      </text>
-                    </g>
-                  );
-                })}
-                {nodes.map((n) => {
-                  const p = pos.get(n.id)!;
-                  const isCompany = !n.id.startsWith("ext:");
-                  return (
-                    <g key={n.id}>
-                      <circle cx={p.x} cy={p.y} r={(isCompany ? 26 : 20) + 7} fill={isCompany ? "#0f766e" : "#d9a441"} fillOpacity="0.14" />
-                      <circle cx={p.x} cy={p.y} r={isCompany ? 26 : 20} fill={isCompany ? "#0f766e" : "#d9a441"} stroke="#ffffff" strokeWidth="2.5" />
-                      <text x={p.x} y={p.y + (isCompany ? 46 : 40)} textAnchor="middle" fontSize="13" fontWeight="700" fill="#0a1a2f">
-                        {n.name}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
-          </div>
-          <h2 className="section-label mt-7">Relationships and their sources</h2>
-          <ul className="mt-3 space-y-2.5 text-sm">
-            {edges.map((e, i) => (
-              <li key={i} className="card flex flex-wrap items-center gap-x-2.5 gap-y-1.5 px-4 py-3">
-                <strong className="font-bold text-[var(--ink)]">{nodeNames.get(e.from)}</strong>
-                <span className="chip chip-sector">{e.label}</span>
-                <span aria-hidden className="text-[var(--muted)]">→</span>
-                <strong className="font-bold text-[var(--ink)]">{nodeNames.get(e.to)}</strong>
-                <a className="link-source ml-auto" href={e.sourceUrl} target="_blank" rel="noreferrer">
-                  Source ↗
-                </a>
-                <span className="text-xs text-[var(--muted)]">({e.date})</span>
-              </li>
-            ))}
-          </ul>
-        </>
+        <OwnershipGraph data={data} />
       )}
     </div>
   );

@@ -229,6 +229,14 @@ body {
 }
 .rise-in { animation: rise-in 420ms ease both; }
 
+/* Ownership-map labels: dark halo keeps text readable over edges/nodes */
+.graph-label-halo {
+  paint-order: stroke;
+  stroke: rgb(6 21 39 / 0.88);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
 /* Focus visibility everywhere */
 a:focus-visible,
 button:focus-visible,
