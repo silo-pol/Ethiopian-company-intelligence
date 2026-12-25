@@ -1,14 +1,35 @@
 /** Name normalisation for Amharic/English search and alias matching. */
 
 const ETHIOPIC_FOLD: Record<string, string> = {
-  // Common homophone folding so spelling variants still match.
-  "ሀ": "ሀ", "ሐ": "ሀ", "ኀ": "ሀ",
-  "ሠ": "ሰ", "ጸ": "ፀ",
-  "ዐ": "አ",
+  // Common homophone folding across all 7 orders + labialized variants so spelling variants still match.
+  // In modern Amharic, 1st- and 4th-order H/A forms (ሀ/ሃ/ሐ/ሓ/ኀ/ኃ and አ/ኣ/ዐ/ዓ) are also homophones.
+  // ሐ / ኀ / ሃ -> ሀ
+  "ሃ": "ሀ",
+  "ሐ": "ሀ", "ሑ": "ሁ", "ሒ": "ሂ", "ሓ": "ሀ", "ሔ": "ሄ", "ሕ": "ህ", "ሖ": "ሆ", "ሗ": "ኋ",
+  "ኀ": "ሀ", "ኁ": "ሁ", "ኂ": "ሂ", "ኃ": "ሀ", "ኄ": "ሄ", "ኅ": "ህ", "ኆ": "ሆ",
+  // ሠ -> ሰ
+  "ሠ": "ሰ", "ሡ": "ሱ", "ሢ": "ሲ", "ሣ": "ሳ", "ሤ": "ሴ", "ሥ": "ስ", "ሦ": "ሶ", "ሧ": "ሷ",
+  // ዐ / ኣ -> አ
+  "ኣ": "አ",
+  "ዐ": "አ", "ዑ": "ኡ", "ዒ": "ኢ", "ዓ": "አ", "ዔ": "ኤ", "ዕ": "እ", "ዖ": "ኦ",
+  // ጸ -> ፀ
+  "ጸ": "ፀ", "ጹ": "ፁ", "ጺ": "ፂ", "ጻ": "ፃ", "ጼ": "ፄ", "ጽ": "ፅ", "ጾ": "ፆ", "ጿ": "ፇ",
 };
 
 export function foldEthiopic(s: string): string {
   return [...s].map((ch) => ETHIOPIC_FOLD[ch] ?? ch).join("");
+}
+
+/**
+ * Normalise text for strict quote-in-source verification.
+ * Tolerates ONLY whitespace, punctuation, case, NFKC form, and Ethiopic homophones.
+ * Does NOT strip words or legal suffixes (unlike normalizeName).
+ */
+export function normalizeForQuoteMatch(s: string): string {
+  return foldEthiopic(s.normalize("NFKC").toLowerCase())
+    .replace(/[\p{P}]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function normalizeName(s: string): string {

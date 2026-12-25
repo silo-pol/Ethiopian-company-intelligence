@@ -1,5 +1,5 @@
 import { retrieveSources, searchProviderLabel } from "./search";
-import { extractWithGemini } from "./gemini";
+import { extractWithGemini, sourceTextForGemini } from "./gemini";
 import { validateExtraction } from "./validate";
 import { slugify, stripPersonalDetails } from "./normalize";
 import { factCount, type CompanyProfile } from "./types";
@@ -64,12 +64,10 @@ export async function buildProfile(
     onProgress("Sources retrieved", `${sources.length} public pages. Extracting facts with Gemini (${geminiModel})…`);
 
     const raw = await extractWithGemini(name, sources, process.env.GEMINI_API_KEY!, geminiModel);
-    onProgress("Validating every fact", "Checking quotes, source URLs, conflicts and personal details…");
+    onProgress("Validating every fact", "Checking quotes against retrieved source text, URLs, conflicts and personal details…");
 
-    const { facts, relationships, conflicts, rejected } = validateExtraction(
-      raw,
-      sources.map((s) => s.url),
-    );
+    const sourceTexts = new Map(sources.map((s) => [s.url, sourceTextForGemini(s)]));
+    const { facts, relationships, conflicts, rejected } = validateExtraction(raw, sourceTexts);
 
     const profile: CompanyProfile = {
       slug: input.slug ?? existing?.slug ?? slugify(name),
@@ -85,7 +83,7 @@ export async function buildProfile(
       status: "built",
       notes: [
         ...(rejected.length
-          ? [`${rejected.length} extracted fact(s) were rejected by validation (no quote, unknown source, or non-public source) and are not shown.`]
+          ? [`${rejected.length} extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown.`]
           : []),
         ...(conflicts.length ? ["Some sources disagree — conflicting values are shown side by side."] : []),
       ],
@@ -107,9 +105,10 @@ export async function buildProfile(
       sourcesCount: sources.length,
       validationSummary: audit.byReason,
     });
+    const savedTo = configStatus().databaseConfigured ? "PostgreSQL" : "local store";
     onProgress(
       "Done",
-      `${acceptedFacts} sourced facts accepted, ${audit.rejectedCount} rejected by validator, from ${sources.length} sources. Saved to PostgreSQL.`,
+      `${acceptedFacts} sourced facts accepted, ${audit.rejectedCount} rejected by validator, from ${sources.length} sources. Saved to ${savedTo}.`,
     );
     return profile;
   } catch (err) {

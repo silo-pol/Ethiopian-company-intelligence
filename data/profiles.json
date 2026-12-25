@@ -1,1 +1,2901 @@
-{}
+{
+  "bgi-ethiopia": {
+    "slug": "bgi-ethiopia",
+    "name": "BGI Ethiopia",
+    "amharicName": "ቢጂአይ ኢትዮጵያ",
+    "aliases": [
+      "BGI Ethiopia PLC",
+      "Brasseries et Glacières Internationales Ethiopia",
+      "St George Beer",
+      "BGI Ethiopia Private Limited Company",
+      "bgi ethiopia plc"
+    ],
+    "sector": "Beverages",
+    "facts": {
+      "overview": [
+        {
+          "value": "BGI Ethiopia PLC is a major Ethiopian brewery and beverage making company operating breweries and wineries, producing beers such as St. George Beer and Castel Beer, and wines.",
+          "quote": "BGI Ethiopia PLC is an Ethiopian brewery and beverage making company owned by the French brewing company Castel Group divisions Brasseries International Holdings (BIH) and HEBU Properties Ltd.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "1998",
+          "quote": "Founded | 1998",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        },
+        {
+          "value": "1997",
+          "quote": "founded in 1997.",
+          "sourceUrl": "https://bgiethiopia.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Mexico Area, Addis Ababa, Ethiopia",
+          "quote": "Headquarters | Mexico Area, Addis Ababa, Ethiopia",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "Brasseries International Holdings and HEBU Properties Ltd",
+          "quote": "Owners | Brasseries International Holdings HEBU Properties Ltd",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [
+        {
+          "value": "Castel Group",
+          "quote": "Parent | Castel Group",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "leaders": [
+        {
+          "value": "Pierre-Emmanuel Medard (CEO)",
+          "quote": "appointed Pierre-Emmanuel Medard as its new Chief Executive Officer, effective May 1, 2025.",
+          "sourceUrl": "https://birrmetrics.com/bgi-ethiopia-appoints-new-ceo/",
+          "sourceDate": "2025-05-08",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "7 locations (individual city names not listed in this source quote; list is partial where fewer are named)",
+          "quote": "Number of locations | 7",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "3,000 employees (2025)",
+          "quote": "Number of employees | 3,000 (2025)",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "St. George Beer, Castel Beer, Meta Bremer, Meta Decor, Raya Beer, and Castel Wines",
+          "quote": "Brands | St. George Beer, Castel Beer, Meta Bremer, Meta Decor, Raya Beer and Castel Wines",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Appointed Pierre-Emmanuel Medard as Chief Executive Officer effective May 1, 2025.",
+          "quote": "appointed Pierre-Emmanuel Medard as its new Chief Executive Officer, effective May 1, 2025.",
+          "sourceUrl": "https://birrmetrics.com/bgi-ethiopia-appoints-new-ceo/",
+          "sourceDate": "2025-05-08",
+          "confidence": "high"
+        },
+        {
+          "value": "Purpose Black Ethiopia announced it would file a lawsuit after a headquarters building sales contract with BGI Ethiopia was abruptly terminated.",
+          "quote": "ፐርፐዝ ብላክ ኢትዮጵያ ትሬዲንግ አክሲዮን ማኅበር ከቢጂአይ ኢትዮጵያ ጋር ያደረገው የዋና መሥሪያ ቤት ሕንፃ ሽያጭ ውል በድንገት በመቋረጡ፣ ክስ እንደሚመሠርት አስታወቀ፡፡",
+          "sourceUrl": "https://ethiopianreporter.com/127365/",
+          "sourceDate": "2024-03-06",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [],
+      "expansion": [
+        {
+          "value": "Launched Vision 2028 expansion plan aimed at transforming the company and securing its market leadership.",
+          "quote": "BGI-Ethiopia, the leading berewery in Ethiopia, embarked on massive expansion launching its VISION 2028, which aims to transform the Company and secure its market leadership.",
+          "sourceUrl": "https://newbusinessethiopia.com/manufacturing/bgi-ethiopia-embarks-on-massive-expansion/",
+          "sourceDate": "2023-12-20",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Castel Group",
+        "relationType": "parent-group",
+        "fact": {
+          "value": "Parent company of BGI Ethiopia",
+          "quote": "Parent | Castel Group",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Zebidar Brewery",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Subsidiary brewery of BGI Ethiopia",
+          "quote": "Subsidiaries | Zebidar Brewery, Raya Brewery, Castel Winery",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Raya Brewery",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Subsidiary brewery of BGI Ethiopia",
+          "quote": "Subsidiaries | Zebidar Brewery, Raya Brewery, Castel Winery",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Castel Winery",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Subsidiary winery of BGI Ethiopia",
+          "quote": "Subsidiaries | Zebidar Brewery, Raya Brewery, Castel Winery",
+          "sourceUrl": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Meta Abo Brewery Share Company",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Acquired by BGI Ethiopia as part of expansion and merger operations",
+          "quote": "proposed merger between B.G.I Ethiopia Private Limited (“BGI Ethiopia”) as the acquiring undertaking and Meta Abo Brewery Share Company (“Meta Abo”) as the target",
+          "sourceUrl": "https://comesacompetition.org/wp-content/uploads/2026/04/Website-Notice-B.G.I-Ethiopia-Private-Limited-and-Meta-Abo-Brewery-Share-Company.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "founded",
+        "values": [
+          "1998",
+          "1997"
+        ]
+      }
+    ],
+    "sourcesUsed": [
+      {
+        "url": "https://en.wikipedia.org/wiki/BGI_Ethiopia_PLC",
+        "title": "BGI Ethiopia PLC",
+        "date": "2026-12-11"
+      },
+      {
+        "url": "https://addisfortune.news/legal-battle-over-bgi-ethiopia-shares-escalates-to-federal-high-court",
+        "title": "Legal Battle Over BGI Ethiopia Shares Escalates to Federal High Court",
+        "date": "2025-06-21"
+      },
+      {
+        "url": "https://bgiethiopia.com/",
+        "title": "BGI Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/bgi-ethiopia-stirs-the-pot-with-bold-moves-sour-realities",
+        "title": "BGI Ethiopia Stirs the Pot with Bold Moves, Sour Realities",
+        "date": "2024-05-11"
+      },
+      {
+        "url": "https://newbusinessethiopia.com/manufacturing/bgi-ethiopia-embarks-on-massive-expansion/",
+        "title": "BGI Ethiopia embarks on massive expansion – Manufacturing – New Business Ethiopia",
+        "date": "2023-12-20"
+      },
+      {
+        "url": "https://bina.et/jobs/bgi-ethiopia-6-job-vacancies-december-2026-bgi-ethiopia",
+        "title": "BGI Ethiopia – 6 Job Vacancies (December 2026) vacancy",
+        "date": "2026-12-14"
+      },
+      {
+        "url": "https://ethiopianreporter.com/130056/",
+        "title": "ቢጂአይ ኢትዮጵያ በሕገወጥ ሰነድ የባለቤትነትን ድርሻ አሳጥቷል በሚል ክስ ተመሠረተበት - ሪፖርተር - Ethiopian Reporter - #1 Reliable News Source In Ethiopia",
+        "date": "2024-06-01"
+      },
+      {
+        "url": "https://ethiopianreporter.com/127365/",
+        "title": "ፐርፐዝ ብላክ ቢጂአይ ኢትዮጵያ የሽያጭ ውሉን ካልፈረመ ክስ ሊመሠርት እንደሚችል ገለጸ",
+        "date": "2024-03-06"
+      },
+      {
+        "url": "https://comesacompetition.org/wp-content/uploads/2026/04/Website-Notice-B.G.I-Ethiopia-Private-Limited-and-Meta-Abo-Brewery-Share-Company.pdf",
+        "title": "Notice of Inquiry into the Proposed Merger between B.G.I Ethiopia Private Limited and Meta Abo Brewery Share Company",
+        "date": "unknown"
+      },
+      {
+        "url": "https://capitalethiopia.com/2024/06/03/shareholder-sues-bgi-ethiopia-for-over-8-million-birr-claiming-illegal-transfer-of-27-ownership/",
+        "title": "Shareholder sues BGI Ethiopia for over 8 Million Birr, claiming illegal transfer of 27% ownership | Capital Newspaper",
+        "date": "2024-06-03"
+      },
+      {
+        "url": "https://birrmetrics.com/bgi-ethiopia-appoints-new-ceo/",
+        "title": "BGI-Ethiopia Appoints New CEO - Birr Metrics",
+        "date": "2025-05-08"
+      },
+      {
+        "url": "https://bina.et/employer/bgi-ethiopia",
+        "title": "BGI Ethiopia vacancies 2026 – 6 open jobs",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.tradewithethiopia.com/directory/76",
+        "title": "BGI Ethiopia PLC | TradeWithEthiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopiatoday.net/amharic/2024/03/08/%e1%8b%a8%e1%89%a2%e1%8c%82%e1%8a%a0%e1%8b%ad-%e1%8a%95%e1%89%a5%e1%88%a8%e1%89%b6%e1%89%bd%e1%8a%93-%e1%8b%a8%e1%89%a3%e1%8a%95%e1%8a%ad-%e1%8a%a0%e1%8a%ab%e1%8b%89%e1%89%b6%e1%89%bd-%e1%8a%a5/",
+        "title": "የቢጂአይ ንብረቶችና የባንክ አካዉቶች እንዳይንቀሳቀሱ በፍርድቤት መታገዱ ተሰማ",
+        "date": "2024-03-08"
+      }
+    ],
+    "builtAt": "2026-12-25T11:30:16.228Z",
+    "status": "built",
+    "notes": [
+      "Some sources disagree — conflicting values are shown side by side.",
+      "Audit cleanup: removed individual share-ownership lawsuit item and trimmed values to strictly match supporting quotes."
+    ]
+  },
+  "heineken-ethiopia": {
+    "slug": "heineken-ethiopia",
+    "name": "Heineken Ethiopia",
+    "amharicName": "ሄይነከን ኢትዮጵያ",
+    "aliases": [
+      "Heineken Breweries Share Company",
+      "Heineken Breweries S.C.",
+      "Harar Brewery",
+      "Bedele Brewery",
+      "Heineken Breweries Shared Company",
+      "Heineken Breweries SC"
+    ],
+    "sector": "Beverages",
+    "facts": {
+      "overview": [
+        {
+          "value": "Heineken Ethiopia is a major beer manufacturing company in Ethiopia operating three breweries and producing a portfolio of alcoholic and non-alcoholic brands.",
+          "quote": "Heineken Ethiopia (legally Heineken Breweries Shared Company, the operating entity for Bedele Brewery Share Company) is Ethiopia's largest brewer by production capacity, operating three production facilities",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "2011",
+          "quote": "Our journey in Ethiopia began in 2011 with the acquisition of the Harar and Bedele breweries.",
+          "sourceUrl": "https://www.heinekenethiopia.com/our-story/our-breweries/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "2011",
+          "quote": "Founded year int 2011",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Addis Ababa, Ethiopia",
+          "quote": "2Q69+2MM, Jomo Kenyatta St, Addis Ababa",
+          "sourceUrl": "https://ethiopianbusinessreview.net/ethiopia-is-one-of-heinekens-largest-most-promising-markets/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "Wholly-owned subsidiary of Heineken N.V.",
+          "quote": "Heineken Ethiopia is a wholly-owned subsidiary of Heineken N.V., the Dutch multinational brewer",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [
+        {
+          "value": "Heineken N.V.",
+          "quote": "Heineken N.V. is the parent company and ultimate strategic decision-maker for Heineken Ethiopia's operations",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      ],
+      "leaders": [
+        {
+          "value": "Bart De Keninck (Managing Director)",
+          "quote": "The company is led by Managing Director Bart De Keninck (succeeding Hubert Eze)",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "Kilinto Brewery (Addis Ababa), Harar Brewery (Harar), Bedele Brewery (Bedele)",
+          "quote": "Discover HEINEKEN Ethiopia’s three breweries",
+          "sourceUrl": "https://www.heinekenethiopia.com/our-story/our-breweries/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Employs over 2,500 people directly",
+          "quote": "The company now directly employs more than 2,500 people and serves over 100,000 retail and hospitality customers nationwide",
+          "sourceUrl": "https://ethiopiatoday.net/heineken-ethiopia-celebrates-15th-anniversary-highlights-1-16-billion-investment/",
+          "sourceDate": "2026-09-01",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Heineken, Walia, Bedele, Bedele Special, Harar, Desperados, Sofi Malt, Buckler, Bertat",
+          "quote": "The company produces a portfolio of more than eight alcoholic and non-alcoholic brands, including the locally licensed Heineken premium lager, ethnic premium and mainstream brands (Bedele Special, Bedele Regular, Harar, Walia, Hakim Stout), and non-alcoholic malt beverages (Sofi Malt, Buckler, BERTAT), with BERTAT (2022) and Desperados (2026) representing recent category expansions.",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Heineken Ethiopia announced a total investment exceeding $1.16 billion over 15 years during its 15th-anniversary celebration",
+          "quote": "Heineken Ethiopia announced a total investment exceeding $1.16 billion over the past 15 years during its 15th-anniversary celebration held in Addis Ababa today",
+          "sourceUrl": "https://ethiopiatoday.net/heineken-ethiopia-celebrates-15th-anniversary-highlights-1-16-billion-investment/",
+          "sourceDate": "2026-09-01",
+          "confidence": "high"
+        },
+        {
+          "value": "Heineken Ethiopia launched Desperados in the Ethiopian market",
+          "quote": "HEINEKEN Ethiopia Officially Launches Desperados, a Globally Renowned Flavored Beer, in Ethiopia!",
+          "sourceUrl": "https://www.heinekenethiopia.com/press-release-addis-ababa-ethiopia-18-april-2026/",
+          "sourceDate": "2026-04-18",
+          "confidence": "high"
+        },
+        {
+          "value": "Heineken Ethiopia reported that fuel-related disruptions have affected regional operations outside Addis Ababa",
+          "quote": "Heineken Ethiopia said fuel-related disruptions linked to global market pressures have begun affecting its operations outside Addis Ababa",
+          "sourceUrl": "https://birrmetrics.com/heineken-ethiopia-says-regional-operations-constrained-by-fuel-supply-issues/",
+          "sourceDate": "2026-04-20",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [],
+      "expansion": [
+        {
+          "value": "Invested 26 million euros to enhance the Qilinto brewery, expanding output and cutting carbon emissions",
+          "quote": "Heineken Ethiopia is investing 26 million euros in its Qilinto brewery, a move that will accelerate the Dutch company's rise to dominate Africa’s second most populous country and consolidate its regional reach.",
+          "sourceUrl": "https://addisfortune.news/heineken-steps-up-investment-as-a-barley-price-puts-the-beer-giant-on-edge",
+          "sourceDate": "2025-05-04",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Heineken N.V.",
+        "relationType": "parent-group",
+        "fact": {
+          "value": "Heineken N.V. is the parent company and ultimate strategic decision-maker for Heineken Ethiopia.",
+          "quote": "Heineken N.V. is the parent company and ultimate strategic decision-maker for Heineken Ethiopia's operations, portfolio, and capital allocation.",
+          "sourceUrl": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+          "sourceDate": "2026-12-17",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://www.heinekenethiopia.com/our-story/our-breweries/",
+        "title": "Our Breweries – Heineken Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://akta.pro/company-profiles/004kbl8/bedele-brewery-share-company",
+        "title": "Bedele Brewery Share Company company profile: firmographics, business model, customers, competitors | akta.pro",
+        "date": "2026-12-17"
+      },
+      {
+        "url": "https://www.heinekenethiopia.com/heineken-the-brewer-in-it-for-the-long-haul/",
+        "title": "Heineken, the brewer in it for the long haul – Heineken Ethiopia",
+        "date": "2022-10-02"
+      },
+      {
+        "url": "https://www.theheinekencompany.com/newsroom/fund-the-growth-fuel-the-profit-ethiopias-success-story/",
+        "title": "Fund the growth, fuel the profit: Ethiopia's success story",
+        "date": "2026-02-05"
+      },
+      {
+        "url": "https://ethiopianbusinessreview.net/ethiopia-is-one-of-heinekens-largest-most-promising-markets/",
+        "title": "Ethiopia is one of Heineken’s Largest & most promising markets – Ethiopian Business Review",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/heineken-steps-up-investment-as-a-barley-price-puts-the-beer-giant-on-edge",
+        "title": "Heineken Steps Up Investment as a Barley Price Puts the Beer Giant on Edge",
+        "date": "2025-05-04"
+      },
+      {
+        "url": "https://birrmetrics.com/heineken-ethiopia-says-regional-operations-constrained-by-fuel-supply-issues/",
+        "title": "Heineken Ethiopia Says Regional Operations Constrained by Fuel Supply Issues - Birr Metrics",
+        "date": "2026-04-20"
+      },
+      {
+        "url": "https://ethiopiatoday.net/heineken-ethiopia-celebrates-15th-anniversary-highlights-1-16-billion-investment/",
+        "title": "Heineken Ethiopia Celebrates 15th Anniversary, Highlights $1.16 Billion Investment",
+        "date": "2026-09-01"
+      },
+      {
+        "url": "https://drinkabl.media/heineken-ethiopia-marks-15-years-with-1-16bn-investment/",
+        "title": "HEINEKEN Ethiopia Marks 15 Years With $1.16bn Investment",
+        "date": "2026-09-04"
+      },
+      {
+        "url": "https://birrmetrics.com/heineken-ethiopia-to-launch-4bln-birr-oil-free-brewery-in-october/",
+        "title": "Heineken Ethiopia to Launch 4bln Birr Oil-Free Brewery in October - Birr Metrics",
+        "date": "2026-09-01"
+      },
+      {
+        "url": "https://www.heinekenethiopia.com/our-story/",
+        "title": "Our Story – Heineken Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.foodbusinessmea.com/heineken-ethiopia-to-launch-us24-5m-green-energy-project-at-kilinto-brewery/",
+        "title": "Heineken Ethiopia to launch US$24.5M green energy project at Kilinto brewery | Food Business Middle East & Afric ...",
+        "date": "2026-09-03"
+      },
+      {
+        "url": "https://www.heinekenethiopia.com/who-we-are-test/",
+        "title": "Who we are – Heineken Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.heinekenethiopia.com/press-release-addis-ababa-ethiopia-18-april-2026/",
+        "title": "HEINEKEN Ethiopia Officially Launches Desperados, a Globally Renowned Flavored Beer, in Ethiopia! – Heineken Ethiopia",
+        "date": "2026-04-18"
+      }
+    ],
+    "builtAt": "2026-12-25T11:30:52.852Z",
+    "status": "built",
+    "notes": []
+  },
+  "dashen-brewery": {
+    "slug": "dashen-brewery",
+    "name": "Dashen Brewery",
+    "amharicName": "ዳሽን ቢራ",
+    "aliases": [
+      "Dashen Brewery Share Company",
+      "Dashen Brewery S.C.",
+      "Dashen Breweries S.C.",
+      "Dashen Breweries Share Company"
+    ],
+    "sector": "Beverages",
+    "facts": {
+      "overview": [
+        {
+          "value": "Dashen Brewery is an Ethiopian brewing company producing beers such as Dashen Beer, Balageru, Jano, and Royal, with operations spanning plants in Gondar and Debre Birhan.",
+          "quote": "Born in the historic city of Gondar, Dashen Brewery began with a single recipe, a bold dream, and a vision to bring world-class beer to Ethiopia. From this modest beginning, Dashen has grown into one of the country’s most respected brewing traditions.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "Dashen Brewery was founded in 2000 in Gondar under the sole ownership of Tiret Corporate.",
+          "quote": "Dashen Brewery was founded under the sole ownership of Tiret Corporate, beginning with limited resources, a small but dedicated team, and a modest early brewing capacity.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Founded in 2000 in Gondar, Amhara Region, Ethiopia.",
+          "quote": "Dashen Brewery Share Company Ltd is an Ethiopian brewing company established in 2000 in Gondar, Amhara Region.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Dashen_Brewery_Share_Company_Ltd",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [],
+      "ownership": [
+        {
+          "value": "Co-owned by Vasari Global, Duet Group, and TIRET Group.",
+          "quote": "Dashen Brewery, which is co-owned by Vasari Global (Vasari), UK-based asset management firm Duet Group (Duet), and the TIRET Group (TIRET), an Ethiopian endowment fund",
+          "sourceUrl": "https://vasariglobal.com/dashen-brewery-inaugurates-advanced-brewing-plant-in-africa/",
+          "sourceDate": "2015-11-16",
+          "confidence": "high"
+        },
+        {
+          "value": "Vasari Global owns 98% of the controlling offshore company of Dashen Brewery S.C.",
+          "quote": "Vasari owns 98% of the controlling offshore company of Dashen Brewery S.C., having acquired the Duet Private Equity minority investors.",
+          "sourceUrl": "https://www.foodbusinessafrica.com/ethiopian-beer-maker-dashen-brewery-expands-capacity-of-two-of-its-breweries-eyeing-larger-market-share/",
+          "sourceDate": "2022-05-09",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [],
+      "leaders": [
+        {
+          "value": "Matyas Getachew serves as the Chief Executive Officer of Dashen Breweries.",
+          "quote": "Dashen Breweries SC has announced the appointment of Matyas Getachew as its new Chief Executive Officer with effect from Monday, 27 April 2026.",
+          "sourceUrl": "https://dashenbreweries.com/matyas-getachew-appointed-ceo-of-dashen-breweries/",
+          "sourceDate": "2026-04-30",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "Brewery in Gondar",
+          "quote": "Established 25 years ago in the historic city of Gondar, our first brewery stands as a symbol of heritage, pride, and craftsmanship.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Brewery in Debre Birhan",
+          "quote": "Built on the foundation laid in 2012, Dashen inaugurated a state-of-the-art brewery in Debre Birhan.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Team grew to well over a thousand skilled individuals.",
+          "quote": "Our team grew to well over a thousand skilled individuals, and we introduced JANNO, a dynamic brand with three distinctive product lines.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "1,500+ employees",
+          "quote": "With 26 years of excellence, 2 world-class breweries, and 1,500+ employees, Dashen continues to build careers and contribute to Ethiopia’s growth.",
+          "sourceUrl": "https://careers.dashenbreweries.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Dashen Beer",
+          "quote": "With one product—Dashen Beer—we set out to earn the trust and taste of the nation.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Balageru",
+          "quote": "marked the introduction of new brands such as Balageru",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "JANNO",
+          "quote": "we introduced JANNO, a dynamic brand with three distinctive product lines.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "ROYAL",
+          "quote": "On our Silver Anniversary, we unveiled ROYAL, a premium expression of our brewing expertise.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Dashen Draught",
+          "quote": "Dashen Breweries has launched Dashen Draught, extending one of Ethiopia’s most recognised beer brands into the draught format for the first time.",
+          "sourceUrl": "https://drinkabl.media/dashen-opens-a-new-chapter-with-draught-beer-in-addis-ababa/",
+          "sourceDate": "2026-07-07",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Dashen Breweries extended its flagship lager into the draught category, rolling out Dashen Draught starting in Addis Ababa.",
+          "quote": "Dashen Breweries has launched Dashen Draught, extending one of Ethiopia’s most recognised beer brands into the draught format for the first time. The rollout begins in Addis Ababa on July 2, 2026",
+          "sourceUrl": "https://drinkabl.media/dashen-opens-a-new-chapter-with-draught-beer-in-addis-ababa/",
+          "sourceDate": "2026-07-07",
+          "confidence": "high"
+        },
+        {
+          "value": "Matyas Getachew was appointed CEO of Dashen Breweries.",
+          "quote": "Dashen Breweries SC has announced the appointment of Matyas Getachew as its new Chief Executive Officer with effect from Monday, 27 April 2026.",
+          "sourceUrl": "https://dashenbreweries.com/matyas-getachew-appointed-ceo-of-dashen-breweries/",
+          "sourceDate": "2026-04-30",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [
+        {
+          "value": "Hiring a Learning and Development Manager based in Addis Ababa on a permanent contract.",
+          "quote": "Job Title Learning and Development Manager Location Addis Ababa No. of Positions 1 Term of Employment Permanent",
+          "sourceUrl": "https://bina.et/jobs/learning-and-development-manager-dashen-brewery-share-company",
+          "sourceDate": "2026-09-24",
+          "confidence": "high"
+        }
+      ],
+      "expansion": [
+        {
+          "value": "Dashen inaugurated a state-of-the-art brewery in Debre Birhan, marking the introduction of new brands such as Balageru.",
+          "quote": "Built on the foundation laid in 2012, Dashen inaugurated a state-of-the-art brewery in Debre Birhan. This modern facility elevated our brewing craftsmanship, supported by a significantly expanded workforce, and marked the introduction of new brands such as Balageru",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Major enhancements at both plants increased Dashen’s potential to multi-million-hectoliter production.",
+          "quote": "Major enhancements at both plants increased Dashen’s potential to multi-million-hectoliter production, establishing us among Ethiopia’s leading breweries.",
+          "sourceUrl": "https://dashenbreweries.com/who-we-are/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Dashen completed an expansion of its Debre Berhan and Gondar breweries at a cost of over 1.7 billion Birr, increasing annual production capacity.",
+          "quote": "ETHIOPIA – Dashen Brewery S.C., a major player in the rapidly developing Ethiopian Beer Market, has completed expansion of two of its breweries i.e., Debre Berhan and Gondar at a cost of over 1.7 billion Birr (US$32.7m).",
+          "sourceUrl": "https://www.foodbusinessafrica.com/ethiopian-beer-maker-dashen-brewery-expands-capacity-of-two-of-its-breweries-eyeing-larger-market-share/",
+          "sourceDate": "2022-05-09",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Vasari Global",
+        "relationType": "owner",
+        "fact": {
+          "value": "Vasari Global owns 98% of the controlling offshore company of Dashen Brewery S.C.",
+          "quote": "Vasari owns 98% of the controlling offshore company of Dashen Brewery S.C., having acquired the Duet Private Equity minority investors.",
+          "sourceUrl": "https://www.foodbusinessafrica.com/ethiopian-beer-maker-dashen-brewery-expands-capacity-of-two-of-its-breweries-eyeing-larger-market-share/",
+          "sourceDate": "2022-05-09",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "TIRET Group",
+        "relationType": "owner",
+        "fact": {
+          "value": "TIRET Group is a minority shareholder/co-owner of Dashen Brewery.",
+          "quote": "The other minority shareholder of the brewery is TIRET Group (TIRET), an Ethiopian endowment fund.",
+          "sourceUrl": "https://www.foodbusinessafrica.com/ethiopian-beer-maker-dashen-brewery-expands-capacity-of-two-of-its-breweries-eyeing-larger-market-share/",
+          "sourceDate": "2022-05-09",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Duet Group",
+        "relationType": "owner",
+        "fact": {
+          "value": "Duet Group previously held minority shares/co-ownership in Dashen Brewery.",
+          "quote": "Vasari owns 98% of the controlling offshore company of Dashen Brewery S.C., having acquired the Duet Private Equity minority investors.",
+          "sourceUrl": "https://www.foodbusinessafrica.com/ethiopian-beer-maker-dashen-brewery-expands-capacity-of-two-of-its-breweries-eyeing-larger-market-share/",
+          "sourceDate": "2022-05-09",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "founded",
+        "values": [
+          "Dashen Brewery was founded in 2000 in Gondar under the sole ownership of Tiret Corporate.",
+          "Founded in 2000 in Gondar, Amhara Region, Ethiopia."
+        ]
+      }
+    ],
+    "sourcesUsed": [
+      {
+        "url": "https://dashenbreweries.com/who-we-are/",
+        "title": "Who we are - Dashen Brewery",
+        "date": "unknown"
+      },
+      {
+        "url": "https://bina.et/jobs/learning-and-development-manager-dashen-brewery-share-company",
+        "title": "Learning and Development Manager vacancy",
+        "date": "2026-09-24"
+      },
+      {
+        "url": "https://vasariglobal.com/dashen-brewery-inaugurates-advanced-brewing-plant-in-africa/",
+        "title": "Dashen Brewery inaugurates advanced brewing plant in Africa - Vasari",
+        "date": "2015-11-16"
+      },
+      {
+        "url": "https://dashenbreweries.com/matyas-getachew-appointed-ceo-of-dashen-breweries/",
+        "title": "Matyas Getachew appointed CEO of Dashen Breweries . - Dashen Brewery",
+        "date": "2026-04-30"
+      },
+      {
+        "url": "https://drinkabl.media/dashen-opens-a-new-chapter-with-draught-beer-in-addis-ababa/",
+        "title": "Dashen Opens a New Chapter With Draught Beer in Addis Ababa",
+        "date": "2026-07-07"
+      },
+      {
+        "url": "https://careers.dashenbreweries.com/",
+        "title": "Dashen Breweries — Dashen Pathway Program 2026",
+        "date": "unknown"
+      },
+      {
+        "url": "https://habeshajobs.com/job/dashen-brewery-s-c-job-vacancy-2026-21012",
+        "title": "Dashen Brewery S.C Job Vacancy 2026 at Dashen Breweries in Addis Ababa — HabeshaJobs",
+        "date": "2026-11-24"
+      },
+      {
+        "url": "https://eshijobs.com/job/22528-import-ordering-officer-dashen-brewery",
+        "title": "Import Ordering Officer at Dashen Brewery Share Company – Addis Ababa | Eshi Jobs",
+        "date": "2026-11-23"
+      },
+      {
+        "url": "https://www.foodbusinessafrica.com/ethiopian-beer-maker-dashen-brewery-expands-capacity-of-two-of-its-breweries-eyeing-larger-market-share/",
+        "title": "Ethiopian beer maker Dashen Brewery expands capacity of two of its breweries eyeing larger market share | Food Busin ...",
+        "date": "2022-05-09"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Dashen_Brewery_Share_Company_Ltd",
+        "title": "Dashen Brewery Share Company Ltd",
+        "date": "2026-12-11"
+      },
+      {
+        "url": "https://ethpr.com/article/railway/2504270480",
+        "title": "የኢትዮጵያ ፕሬስ ድርጅት - የኢትዮጵያ ድምጽ",
+        "date": "2025-04-27"
+      },
+      {
+        "url": "https://vasariglobal.com/vasari-beverages-plans-ethiopian-brewing-distilling-expansion/",
+        "title": "Vasari Beverages plans Ethiopian brewing, distilling expansion - Vasari",
+        "date": "2019-06-25"
+      },
+      {
+        "url": "https://dashenbreweries.com/",
+        "title": "Dashen Brewery | Ethiopia’s Best Brewing Company - Dashen Brewery",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/dashen-brewery-inaugurates-1-7b-br-expansion-projects",
+        "title": "Dashen Brewery Inaugurates 1.7b Br Expansion Projects",
+        "date": "2022-05-14"
+      }
+    ],
+    "builtAt": "2026-12-25T11:31:05.368Z",
+    "status": "built",
+    "notes": [
+      "2 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown.",
+      "Some sources disagree — conflicting values are shown side by side."
+    ]
+  },
+  "moha-soft-drinks": {
+    "slug": "moha-soft-drinks",
+    "name": "MOHA Soft Drinks",
+    "amharicName": "ሞሃ",
+    "aliases": [
+      "MOHA Soft Drinks Industry S.C.",
+      "Moha Soft Drinks",
+      "MOHA Soft Drinks Industry S.C",
+      "Moha Soft Drinks Industry PLC",
+      "Moha Soft Drinks Share Company"
+    ],
+    "sector": "Beverages",
+    "facts": {
+      "overview": [
+        {
+          "value": "MOHA Soft Drinks Industry S.C. is an Ethiopian beverage manufacturer and sole franchiser for bottling Pepsi products, also autonomously manufacturing Kool water products and Tossa Minch Natural Spring Water.",
+          "quote": "MOHA Soft Drinks Industry S.C a sole franchiser for bottling of Pepsi products and autonomously manufacture of Kool water products (Carbonated and Non carbonated water) and Tossa Minch Natural Spring Water in Ethiopia",
+          "sourceUrl": "https://mohasoftdrinks.com/brands/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "May 15, 1996",
+          "quote": "MOHA soft drinks Industry S.C was acquired from the Ethiopian Privatization Agency and established on May 15,1996 with the following vision, mission and core values.",
+          "sourceUrl": "https://mohasoftdrinks.com/company-overview/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "1996",
+          "quote": "Moha Soft Drinks Industry S.C is a beverage manufacturer based in Addis Ababa, Ethiopia, founded in 1996.",
+          "sourceUrl": "https://afrikakompas.com/african-manufacturers/moha-soft-drinks-industry-s-c/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Addis Ababa, Ethiopia",
+          "quote": "Moha Soft Drinks Industry S.C is a beverage manufacturer based in Addis Ababa, Ethiopia, founded in 1996.",
+          "sourceUrl": "https://afrikakompas.com/african-manufacturers/moha-soft-drinks-industry-s-c/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "Assets belong to Ethiopian investor Sheikh Mohammed Hussein Al Amoudi.",
+          "quote": "The company, whose assets belong to Ethiopian investor Sheikh Mohammed Hussein Al Amoudi and was recently integrated into the MIDROC Investment Group, introduced a new organizational structure aimed at solving structural problems.",
+          "sourceUrl": "https://capitalethiopia.com/2024/07/15/workers-sue-moha-over-mass-layoffs-amid-structural-reorganization/",
+          "sourceDate": "2024-07-15",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [
+        {
+          "value": "MIDROC Investment Group / MIDROC Ethiopia Investment Group",
+          "quote": "MOHA Soft Drinks Industry Share Company, established in 1996, is a subsidiary of MIDROC Ethiopia Investment Group, which is a member of the MIDROC Group of companies owned by the prominent global busi ness tycoon, H.E Sheikh Mohammed Hussein Ali Al-Amoudi and his family.",
+          "sourceUrl": "https://dqsethiopia.com/wp-content/uploads/2016/08/DiD-76.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "leaders": [
+        {
+          "value": "Ammanuel Muhe (General Manager / Chief Executive Officer / General Manager)",
+          "quote": "Getachew Birbo, who had been managing the company for over 30 years, has been replaced by Ammanuel Muhe.",
+          "sourceUrl": "https://capitalethiopia.com/2024/01/15/moha-resumes-production-after-four-month-closure-implements-leadership-changes-amidst-allegations-of-corruption/",
+          "sourceDate": "2024-01-15",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "8 production facilities across Ethiopia (full city list not enumerated in this quote — partial list)",
+          "quote": "Has 8 production facilities through out the country.",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/wp-content/uploads/2025/02/MIG-Brochure-1.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Total sales revenue of more than 150 million USD in 2014, creating job opportunities for over 4000 persons.",
+          "quote": "With a total sales revenue of more than 150 million USD in 2014, the plants created job oppor tunities for over 4000 persons.",
+          "sourceUrl": "https://dqsethiopia.com/wp-content/uploads/2016/08/DiD-76.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Holds 52% of the market share in the soft drinks industry in the country.",
+          "quote": "MOHA holds 52% of the market share in soft drinks industry in the country.",
+          "sourceUrl": "https://habeshajobs.com/job/moha-soft-drinks-industry-plc-vacancy-2026-19725",
+          "sourceDate": "2026-11-07",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Pepsi",
+          "quote": "Pepsi Pepsi Ethiopia",
+          "sourceUrl": "https://mohasoftdrinks.com/brands/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Kool Carbonated Natural Mineral Water",
+          "quote": "Kool Carbonated Natural Mineral Water",
+          "sourceUrl": "https://mohasoftdrinks.com/brands/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Tossa Minch Natural Spring Water",
+          "quote": "Tossa Minch Natural Spring Water",
+          "sourceUrl": "https://mohasoftdrinks.com/brands/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Workers sued Moha over mass layoffs at the Soft Drinks Industry SC following the introduction of a new organizational structure.",
+          "quote": "Moha, a company renowned for exclusively supplying internationally popular Pepsi products to local markets, has been sued by workers for allegedly causing layoffs at the Soft Drinks Industry SC.",
+          "sourceUrl": "https://capitalethiopia.com/2024/07/15/workers-sue-moha-over-mass-layoffs-amid-structural-reorganization/",
+          "sourceDate": "2024-07-15",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [
+        {
+          "value": "Moha Soft Drinks Industry PLC posted 7 vacancies for roles including Junior Materials and Production Planner, Safety Officer, Clinical Nurse, Microbiologist, Civil Works Foreman, Senior Materials and Production Planner, and Senior Planning, Monitoring & Performance Officer.",
+          "quote": "Moha Soft Drinks Industry PLC invites qualified and interested applicants to apply for seven vacant positions in production planning, engineering, healthcare, laboratory services, workplace safety, and performance management.",
+          "sourceUrl": "https://habeshanjobs.com/moha-soft-drinks-industry-plc-vacancy-2026-7-positions/",
+          "sourceDate": "2026-12-10",
+          "confidence": "high"
+        },
+        {
+          "value": "Moha Soft Drinks Industry PLC advertised a vacancy for a Safety Officer in Addis Ababa with an application deadline of December 14, 2026.",
+          "quote": "Moha Soft Drinks Industry PLC invites qualified and interested applicants to apply for the position of Safety Officer in Addis Ababa.",
+          "sourceUrl": "https://habeshanjobs.com/moha-soft-drinks-industry-plc-vacancy-2026-safety-officer/",
+          "sourceDate": "2026-12-08",
+          "confidence": "high"
+        }
+      ],
+      "expansion": []
+    },
+    "relationships": [
+      {
+        "relatedName": "MIDROC Investment Group",
+        "relationType": "parent-group",
+        "fact": {
+          "value": "MOHA is integrated into the MIDROC Investment Group as its 45th enterprise.",
+          "quote": "ሞሐ ራሱን ችሎ የተቋቋመና ለባለቤቱ ሼክ ሁሴን አል-አሙዲ የድርጅቱን ሪፖርት ሲያደርግ የነበረ ሲሆን፣ በባለቤቱ ውሳኔ መሠረት መዋቅራዊ ለውጦችን በማድረግ 45ኛ ድርጅት በመሆን የሚድሮክ ኢንቨስትመንት ግሩፕ ማኑፋክቸሪንግ ዘርፍን እንዲቀላቀል መደረጉን",
+          "sourceUrl": "https://ethiopianreporter.com/126410/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "PepsiCo",
+        "relationType": "partner",
+        "fact": {
+          "value": "MOHA is a sole franchiser for bottling Pepsi products in Ethiopia and maintains a partnership with PepsiCo.",
+          "quote": "MOHA Soft Drinks Industry S.C a sole franchiser for bottling of Pepsi products",
+          "sourceUrl": "https://mohasoftdrinks.com/brands/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "founded",
+        "values": [
+          "May 15, 1996",
+          "1996"
+        ]
+      }
+    ],
+    "sourcesUsed": [
+      {
+        "url": "https://mohasoftdrinks.com/brands/",
+        "title": "Brands - Moha Soft Drinks Industry S.C",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.midrocinvestmentgroup.com/wp-content/uploads/2025/02/MIG-Brochure-1.pdf",
+        "title": "The High Level Organizational Structure of the Group",
+        "date": "unknown"
+      },
+      {
+        "url": "https://dqsethiopia.com/wp-content/uploads/2016/08/DiD-76.pdf",
+        "title": "The changing understanding of Quality",
+        "date": "unknown"
+      },
+      {
+        "url": "https://birrmetrics.com/midroc-collapse-debt-auction-ceo/",
+        "title": "MIDROC Collapse Debt Auction CEO Reveals Turnaround Story",
+        "date": "2026-09-17"
+      },
+      {
+        "url": "https://habeshanjobs.com/moha-soft-drinks-industry-plc-vacancy-2026-7-positions/",
+        "title": "Moha Soft Drinks Industry PLC Vacancy 2026 – 7 Positions",
+        "date": "2026-12-10"
+      },
+      {
+        "url": "https://ethiopianreporter.com/126410/",
+        "title": "https://ethiopianreporter.com/126410/",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.midrocinvestmentgroup.com/%e1%88%9e%e1%88%90-%e1%8b%a8%e1%88%88%e1%88%b5%e1%88%8b%e1%88%b3-%e1%88%98%e1%8c%a0%e1%8c%a6%e1%89%bd-%e1%8a%a2%e1%8a%95%e1%8b%b1%e1%88%b5%e1%89%b5%e1%88%aa-%e1%8a%a5%e1%8a%93-%e1%8d%94%e1%8d%95/",
+        "title": "ሞሐ የለስላሳ መጠጦች ኢንዱስትሪ እና ፔፕሲኮ ምርቶቹን ለማምረት እና በተሻለ ሁኔታ ለገበያ መቅረብ በሚያስችሉ ሁኔታዎች ላይ ተስማሙ ። | MIDROC Investment Group",
+        "date": "unknown"
+      },
+      {
+        "url": "https://capitalethiopia.com/2024/07/15/workers-sue-moha-over-mass-layoffs-amid-structural-reorganization/",
+        "title": "Workers sue Moha over mass layoffs amid structural reorganization | Capital Newspaper",
+        "date": "2024-07-15"
+      },
+      {
+        "url": "https://mohasoftdrinks.com/company-overview/",
+        "title": "Company Overview - Moha Soft Drinks Industry S.C",
+        "date": "unknown"
+      },
+      {
+        "url": "https://habeshanjobs.com/moha-soft-drinks-industry-plc-vacancy-2026-safety-officer/",
+        "title": "Moha Soft Drinks Industry PLC Vacancy 2026 – Safety Officer",
+        "date": "2026-12-08"
+      },
+      {
+        "url": "https://capitalethiopia.com/2024/01/15/moha-resumes-production-after-four-month-closure-implements-leadership-changes-amidst-allegations-of-corruption/",
+        "title": "Moha resumes production after four-month closure, implements leadership changes amidst allegations of corruption | Capital Newspaper",
+        "date": "2024-01-15"
+      },
+      {
+        "url": "https://southwestcommunications.org/dfg-2/",
+        "title": "የማክሮ ኢኮኖሚ ፖሊሲ ትግበራው የወጪ ንግድና ኢንቨስትመንትን የሚያበረታታና ተወዳዳሪነትን የሚያሳድግ ነው – Southwest  Ethiopia  Peoples Regional  State Government Communication  Affairs Bureau",
+        "date": "2024-08-07"
+      },
+      {
+        "url": "https://habeshajobs.com/job/moha-soft-drinks-industry-plc-vacancy-2026-19725",
+        "title": "Moha Soft Drinks Industry PLC Vacancy 2026 in Addis Ababa — HabeshaJobs",
+        "date": "2026-11-07"
+      },
+      {
+        "url": "https://afrikakompas.com/african-manufacturers/moha-soft-drinks-industry-s-c/",
+        "title": "Moha Soft Drinks Industry S.C – Beverages, Ethiopia",
+        "date": "unknown"
+      }
+    ],
+    "builtAt": "2026-12-25T11:31:19.459Z",
+    "status": "built",
+    "notes": [
+      "4 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown.",
+      "Some sources disagree — conflicting values are shown side by side.",
+      "Audit cleanup: removed doubtful southwestcommunications.org item and duplicated job postings from news."
+    ]
+  },
+  "derba-cement": {
+    "slug": "derba-cement",
+    "name": "Derba Cement",
+    "amharicName": "ደርባ ሲሚንቶ",
+    "aliases": [
+      "Derba MIDROC Cement",
+      "Derba Cement PLC",
+      "Derba Midroc Cement",
+      "Derba MIDROC Cement PLC",
+      "Derba Cement"
+    ],
+    "sector": "Cement & construction materials",
+    "facts": {
+      "overview": [
+        {
+          "value": "Derba Midroc Cement PLC is an Ethiopian cement-producing company established to support national development and meet internal demand for cement.",
+          "quote": "Derba Midroc Cement plc is the largest, greenest, and youngest cement factory in Ethiopia with a total project investment of $351 million.",
+          "sourceUrl": "https://ethiopiaembassy.eu/wp-content/uploads/2014/05/EthiopiaReprintFA.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "Derba Cement was founded in 2006.",
+          "quote": "Derba Cement, a subsidiary of the Midroc Group, was founded in 2006, owned by the business tycoon Mohamed Hussien Al-Amoudi and his family and entered the market in 2012.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-moves-to-resume-ardent-plant-expansion",
+          "sourceDate": "2023-06-24",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Headquartered in Addis Ababa, Ethiopia.",
+          "quote": "Derba Midroc Cement PLC is a legal entity registered in Ethiopia, with headquarters in Ādīs Ābeba, Ethiopia.",
+          "sourceUrl": "https://www.gem.wiki/E100002006372",
+          "sourceDate": "2026-12-24",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "Derba Midroc Cement is wholly owned by the business tycoon Mohammed Hussein Al-Amoudi and his family.",
+          "quote": "Owned by the business tycoon Mohammed Hussein Al-Amoudi (Sheikh) and his family, Derba Cement is among the largest producers in the country.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-to-add-additional-plant-double-production",
+          "sourceDate": "2021-08-07",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [
+        {
+          "value": "Derba Cement is a member of the Derba Group / Midroc Group / Midroc Investment Group.",
+          "quote": "Derba Cement, a subsidiary of the Midroc Group, was founded in 2006, owned by the business tycoon Mohamed Hussien Al-Amoudi and his family and entered the market in 2012.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-moves-to-resume-ardent-plant-expansion",
+          "sourceDate": "2023-06-24",
+          "confidence": "high"
+        }
+      ],
+      "leaders": [],
+      "locations": [
+        {
+          "value": "The plant is located in Mugher Valley, Oromia Regional State, 70Km north of Addis Ababa.",
+          "quote": "Derba Cement currently has the capacity to produce 5,600tn of clinker and 7,500tn of cement daily at its plant in Mugher Valley, Oromia Regional State, 70Km north of Addis Abeba.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-to-add-additional-plant-double-production",
+          "sourceDate": "2021-08-07",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "The initial factory investment was 385 million dollars (or 351 million dollars as cited in other sources), with an annual production capacity of up to 2.5 million tons.",
+          "quote": "Derba Midroc Cement plc is the largest, greenest, and youngest cement factory in Ethiopia with a total project investment of $351 million. Wholly owned by the Al-Amoudi family, the plant has an annual production capacity of up to 2.5 million tons per annum.",
+          "sourceUrl": "https://ethiopiaembassy.eu/wp-content/uploads/2014/05/EthiopiaReprintFA.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Produces cement and clinker.",
+          "quote": "Derba Cement currently has the capacity to produce 5,600tn of clinker and 7,500tn of cement daily at its plant in Mugher Valley",
+          "sourceUrl": "https://addisfortune.news/derba-cement-to-add-additional-plant-double-production",
+          "sourceDate": "2021-08-07",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Derba Cement experienced a temporary stoppage of operations due to an employee strike over wage and structural demands in January 2018.",
+          "quote": "ደርባ ሚድሮክ ከታኅሳስ 22 ቀን 2010 ዓ.ም. ጀምሮ በሠራተኞች አድማ ምክንያት ሥራ አቆመ፡፡",
+          "sourceUrl": "https://ethiopianreporter.com/50055/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Derba Cement resumed plant expansion plans in June 2023.",
+          "quote": "Derba Cement embarks on an ambitious plant expansion that will double its daily production to 150,000qtl upon completion.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-moves-to-resume-ardent-plant-expansion",
+          "sourceDate": "2023-06-24",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [],
+      "expansion": [
+        {
+          "value": "Derba Cement is moving forward with an expansion project to double its current production capacity by adding a second cement production plant.",
+          "quote": "Derba MIDROC Cement is moving forward with an expansion project to double its current production capacity.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-to-add-additional-plant-double-production",
+          "sourceDate": "2021-08-07",
+          "confidence": "high"
+        },
+        {
+          "value": "Derba Cement embarked on an ambitious plant expansion that will double its daily production to 150,000qtl upon completion.",
+          "quote": "Derba Cement embarks on an ambitious plant expansion that will double its daily production to 150,000qtl upon completion.",
+          "sourceUrl": "https://addisfortune.news/derba-cement-moves-to-resume-ardent-plant-expansion",
+          "sourceDate": "2023-06-24",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Derba Transport PLC",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Derba Transport PLC is a member of the Derba Group under MIDROC Ethiopia, established to support the Derba Midroc Cement plant.",
+          "quote": "Derba Transport PLC is an Ethiopian-based logistics and transport company established in April 2010. It is a member of the Derba Group, a strategic investment conglomerate under MIDROC Ethiopia",
+          "sourceUrl": "https://ethiojobshub.com/derba-transport-plc-vacancy-2026/",
+          "sourceDate": "2026-03-16",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://addisfortune.news/derba-cement-to-add-additional-plant-double-production",
+        "title": "Derba Cement to Add Additional Plant, Double Production",
+        "date": "2021-08-07"
+      },
+      {
+        "url": "https://ethiopiaembassy.eu/wp-content/uploads/2014/05/EthiopiaReprintFA.pdf",
+        "title": "ETHIOPIA’S GRAND RENAISSANCE",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianbusinessreview.net/business-has-to-be-human-centred/",
+        "title": "“Business Has to be Human Centred” – Ethiopian Business Review",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.billionaires.africa/2026/09/17/billionaire-mohammed-al-amoudi-orders-his-conglomerate-to-hire-40-000-more-ethiopians/",
+        "title": "Billionaire Mohammed Al-Amoudi moves to hire 40,000 Ethiopians",
+        "date": "2026-09-17"
+      },
+      {
+        "url": "https://ethiopianreporter.com/58514/",
+        "title": "‹‹ጊዜው የአምራቾች ሳይሆን የሸማቾች ነው›› አቶ ኃይሌ አሰግዴ፣ የደርባ ሚድሮክ ዋና ሥራ አስፈጻሚ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/50055/",
+        "title": "ደርባ ሚድሮክ ሲሚንቶ ፋብሪካ በሠራተኞች አድማ ሥራ አቆመ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/retailers-on-edge-over-cement-supply",
+        "title": "Retailers on Edge over Cement Supply",
+        "date": "2023-01-01"
+      },
+      {
+        "url": "https://derbacement.com/careers.php",
+        "title": "DERBA MIDROC CEMENT",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiojobshub.com/derba-transport-plc-vacancy-2026/",
+        "title": "New Alert: Derba Transport Plc Vacancy 2026 - EthioJobsHub",
+        "date": "2026-03-16"
+      },
+      {
+        "url": "https://ethiopianreporter.com/58524/",
+        "title": "ደርባ ሲሚንቶ ሁለተኛ ፋብሪካ ሊገነባ ነው - ሪፖርተር - Ethiopian Reporter - #1 Reliable News Source In Ethiopia",
+        "date": "2016-03-27"
+      },
+      {
+        "url": "https://www.gem.wiki/E100002006372",
+        "title": "Derba Midroc Cement PLC",
+        "date": "2026-12-24"
+      },
+      {
+        "url": "https://www.derbacement.com/Management.php",
+        "title": "DERBA MIDROC CEMENT",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/derba-cement-moves-to-resume-ardent-plant-expansion",
+        "title": "Derba Cement Moves to Resume Ardent Plant Expansion",
+        "date": "2023-06-24"
+      },
+      {
+        "url": "https://marcopolis.net/category/africa-reports/ethiopia-report/ethiopia-interviews/ethiopia-construction-engineering-interviews",
+        "title": "Ethiopia Construction & Engineering Interviews - MarcoPolis",
+        "date": "2014-01-30"
+      }
+    ],
+    "builtAt": "2026-12-25T11:31:33.957Z",
+    "status": "built",
+    "notes": [
+      "3 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown."
+    ]
+  },
+  "dangote-cement-ethiopia": {
+    "slug": "dangote-cement-ethiopia",
+    "name": "Dangote Cement Ethiopia",
+    "amharicName": "ዳንጎቴ ሲሚንቶ",
+    "aliases": [
+      "Dangote Industries Ethiopia",
+      "Dangote Cement",
+      "Dangote Cement (Ethiopia) Plc",
+      "Dangote Industries (Ethiopia) Plc"
+    ],
+    "sector": "Cement & construction materials",
+    "facts": {
+      "overview": [
+        {
+          "value": "Dangote Cement Ethiopia PLC is a cement manufacturing company operating a flag-ship plant in Mugher, Ethiopia, producing ordinary portland cement and portland pozzolana cement.",
+          "quote": "Dangote Cement and its flagship Mugher plant have transformed Ethiopia’s construction capacity in the past half-decade, delivering 2.5 million tonnes of high-quality building materials to the local market every year.",
+          "sourceUrl": "https://www.africaoutlookmag.com/company-profiles/1229-dangote-cement-ethiopia-plc",
+          "sourceDate": "2020-02-26",
+          "confidence": "high"
+        }
+      ],
+      "founded": [],
+      "headquarters": [],
+      "ownership": [],
+      "parentGroup": [],
+      "leaders": [],
+      "locations": [],
+      "sizeSignals": [
+        {
+          "value": "Annual production capacity of 2.5 million tonnes",
+          "quote": "Inaugurated June 3, 2015, the facility is able to produce 2.5 million tonnes of cement every year and accounts for 30 percent of the entire local market.",
+          "sourceUrl": "https://www.africaoutlookmag.com/company-profiles/1229-dangote-cement-ethiopia-plc",
+          "sourceDate": "2020-02-26",
+          "confidence": "high"
+        },
+        {
+          "value": "Employs more than 3,000 people directly and indirectly",
+          "quote": "Our factory creates employment opportunities for more than 3,000 people in permanent, contract and agencies directly and indirectly",
+          "sourceUrl": "https://www.africaoutlookmag.com/company-profiles/1229-dangote-cement-ethiopia-plc",
+          "sourceDate": "2020-02-26",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "OPC and PPC cement",
+          "quote": "Production,Packing, Storage and Sales of 32.5 R (PPC) and 42.5 R (OPC) Cement",
+          "sourceUrl": "https://ecae.org.et/?page_id=430",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "news": [],
+      "hiring": [],
+      "expansion": []
+    },
+    "relationships": [
+      {
+        "relatedName": "Dangote Cement Plc",
+        "relationType": "parent-group",
+        "fact": {
+          "value": "Parent company holding 99.97% of Dangote Cement (Ethiopia) Plc",
+          "quote": "Dangote Cement (Ethiopia) Plc | Cement production | Ethiopia | 99.97%",
+          "sourceUrl": "https://cement.dangote.com/wp-content/uploads/2025/05/Dangote-Cement-FY-2024-Annual-Report.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Dangote Industries Limited",
+        "relationType": "owner",
+        "fact": {
+          "value": "Ultimate parent group of Dangote Cement",
+          "quote": "Its parent company is Dangote Industries Limited (\"DIL\" or \"the Parent Company\").",
+          "sourceUrl": "https://cement.dangote.com/wp-content/uploads/2025/05/Dangote-Cement-FY-2024-Annual-Report.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://www.africaoutlookmag.com/company-profiles/1229-dangote-cement-ethiopia-plc",
+        "title": "Dangote Cement Ethiopia PLC | Africa Outlook Magazine",
+        "date": "2020-02-26"
+      },
+      {
+        "url": "https://ecae.org.et/?page_id=430",
+        "title": "System Certified Companies – Ethiopian Conformity Assessment Enterprise",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.ethiopianconstruction.com/ethiopian-construction-news/dangote-inaugurate-east-africa%E2%80%99s-biggest-cement-factory-ethiopia",
+        "title": "Dangote to inaugurate East Africa’s biggest cement factory in Ethiopia | Ethiopian Construction",
+        "date": "unknown"
+      },
+      {
+        "url": "https://cement.dangote.com/wp-content/uploads/2025/05/Dangote-Cement-FY-2024-Annual-Report.pdf",
+        "title": "FOR SOCIAL DEVELOPMENT",
+        "date": "unknown"
+      },
+      {
+        "url": "https://doclib.ngxgroup.com/Financial_NewsDocs/Dangote_Cement_Plc_-_NCCG_Report_for_the_Year_Ended_31_December_2025.pdf",
+        "title": "(Federal Ministry of Industry, Trade & Investment)",
+        "date": "unknown"
+      },
+      {
+        "url": "https://moneycentral.com.ng/exclusive/article/dangote-cements-500m-ethiopia-plant-at-risk-as-war-escalates/",
+        "title": "Dangote Cement’s $500m Ethiopia Plant at Risk as War Escalates - Moneycentral",
+        "date": "2021-11-09"
+      },
+      {
+        "url": "https://cement.dangote.com/wp-content/uploads/2024/04/DCP-Annual-Report%5FAR23%5Ffull.pdf",
+        "title": "Diversity",
+        "date": "unknown"
+      },
+      {
+        "url": "https://cement.dangote.com/wp-content/uploads/2021/04/DangoteCementPlc_2019_AnnualReport-2.pdf",
+        "title": "Driving opportunities in new markets",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.dnb.com/business-directory/company-profiles.dangote_cement_(ethiopia)_plc.f90cb15894f7f8bd46b1632a88a1e2c7.html",
+        "title": "DANGOTE CEMENT (ETHIOPIA) P.L.C Company Profile | Addis Ababa, Addis Ababa |\n        Competitors, Financials & Contacts - Dun & Bradstreet",
+        "date": "unknown"
+      },
+      {
+        "url": "https://cement.dangote.com/wp-content/uploads/2025/05/Dangote-Cement-2024-Sustainability-Report.pdf",
+        "title": "FOR SOCIAL DEVELOPMENT",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.thereporterethiopia.com/3605/",
+        "title": "Dangote Targets Export Market | The Reporter Ethiopia",
+        "date": "2016-09-03"
+      },
+      {
+        "url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47926_DANGOTE_CEMENT_PLC-CAPITAL_MARKETS_DAY_PRESENTATION_CORPORATE_ACTIONS_SEPTEMBER_2026.pdf",
+        "title": "Dangote Cement",
+        "date": "unknown"
+      },
+      {
+        "url": "https://eih.et/aliko-dangote-announce-major-expansion-new-investments-in-et/",
+        "title": "Aliko Dangote Announce Major Expansion & New Investments in Et – Ethiopian Investment Holdings",
+        "date": "2025-02-15"
+      },
+      {
+        "url": "https://peopledaily.digital/business/list-of-dangote-mega-infrastructure-projects-in-east-africa-ethiopia-gets-more-investments-than-kenya",
+        "title": "List of Dangote mega-infrastructure projects in East Africa: Ethiopia gets more investments than Kenya – People Daily",
+        "date": "2026-11-21"
+      }
+    ],
+    "builtAt": "2026-12-25T11:31:42.581Z",
+    "status": "built",
+    "notes": []
+  },
+  "habesha-cement": {
+    "slug": "habesha-cement",
+    "name": "Habesha Cement",
+    "amharicName": "ሐበሻ ሲሚንቶ",
+    "aliases": [
+      "Habesha Cement Share Company",
+      "Habesha Cement S.C.",
+      "HCSC",
+      "Habesha"
+    ],
+    "sector": "Cement & construction materials",
+    "facts": {
+      "overview": [
+        {
+          "value": "Habesha Cement Share Company is a cement manufacturing business in Ethiopia producing OPC (Ordinary Portland Cement) and PPC (Portland Pozzolana Cement).",
+          "quote": "Our factory currently produces and supplies two types of cement products: OPC (Ordinary Portland Cement) and PPC (Portland Pozzolana Cement).",
+          "sourceUrl": "https://habeshacement.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "2008",
+          "quote": "Dates back to 2008 GC when shares were floated to the general public on boarding more than 16,500 local shareholders.",
+          "sourceUrl": "https://habeshacement.com/about-habesha-cement/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "September 2008",
+          "quote": "Habesha Cement was incorporated in September 2008 with 30 founding shareholders.",
+          "sourceUrl": "https://addisfortune.news/getu-gelete-snaps-up-majority-stake-in-habesha-cement",
+          "sourceDate": "2022-07-02",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Arada Sub City, Woreda 01 Get-As International Bldg., 7th Floor Addis Ababa, Ethiopia",
+          "quote": "Head Office Arada Sub City, Woreda 01 Get-As International Bldg., 7th Floor Addis Ababa, Ethiopia",
+          "sourceUrl": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "43.8% owned by Get-As International PLC",
+          "quote": "The current shareholding structure of Habesha cement shows that, 43.8% of the shareholding is owned by Get-As international plc",
+          "sourceUrl": "https://habeshacement.com/about-habesha-cement/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Industrial Development Corporation (IDC) holds 14%",
+          "quote": "followed by industrial development corporation (IDC) a south African share holder acquiring 14% of the total shares as at 2023.",
+          "sourceUrl": "https://habeshacement.com/about-habesha-cement/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [],
+      "leaders": [
+        {
+          "value": "Adugna Bekele (Board Chairman)",
+          "quote": "Adugna Bekele Chairman",
+          "sourceUrl": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mikias Getu (Chief Executive Officer)",
+          "quote": "Mikias Getu Chief Executive Officer",
+          "sourceUrl": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mesfin Mulugeta (Chief Finance Officer)",
+          "quote": "Mesfin Mulugeta Chief Finance Officer",
+          "sourceUrl": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Atif Saed (Chief Operations Officer)",
+          "quote": "Atif Saed Chief Operations Officer",
+          "sourceUrl": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "Holeta town, Wolmera Woreda, West Shoa Zone, Oromia Regional State, 35Km from Addis Ababa",
+          "quote": "Factory Near Holeta Town, Wolmera Woreda West Shoa Zone Oromia Regional State 35Km from Addis Ababa",
+          "sourceUrl": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Offers 941 job opportunities",
+          "quote": "Offering 941 Job opportunities to the national citizens.",
+          "sourceUrl": "https://habeshacement.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "OPC (Ordinary Portland Cement)",
+          "quote": "Our factory currently produces and supplies two types of cement products: OPC (Ordinary Portland Cement) and PPC (Portland Pozzolana Cement).",
+          "sourceUrl": "https://habeshacement.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "PPC (Portland Pozzolana Cement)",
+          "quote": "Our factory currently produces and supplies two types of cement products: OPC (Ordinary Portland Cement) and PPC (Portland Pozzolana Cement).",
+          "sourceUrl": "https://habeshacement.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "news": [],
+      "hiring": [],
+      "expansion": []
+    },
+    "relationships": [
+      {
+        "relatedName": "Get-As International PLC",
+        "relationType": "owner",
+        "fact": {
+          "value": "Get-As International PLC owns a 43.8% stake in Habesha Cement.",
+          "quote": "The current shareholding structure of Habesha cement shows that, 43.8% of the shareholding is owned by Get-As international plc",
+          "sourceUrl": "https://habeshacement.com/about-habesha-cement/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Industrial Development Corporation (IDC)",
+        "relationType": "owner",
+        "fact": {
+          "value": "IDC holds a 14% share in Habesha Cement.",
+          "quote": "followed by industrial development corporation (IDC) a south African share holder acquiring 14% of the total shares as at 2023.",
+          "sourceUrl": "https://habeshacement.com/about-habesha-cement/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "founded",
+        "values": [
+          "2008",
+          "September 2008"
+        ]
+      }
+    ],
+    "sourcesUsed": [
+      {
+        "url": "https://habeshacement.com/",
+        "title": "HABESHA CEMENT – First Choice!",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/how-a-family-salvages-habesha-cement-kindles-promise-for-shareholders",
+        "title": "How a Family Salvages Habesha Cement, Kindles Promise for Shareholders",
+        "date": "2024-06-29"
+      },
+      {
+        "url": "https://addisfortune.news/getu-gelete-snaps-up-majority-stake-in-habesha-cement",
+        "title": "Getu Gelete Snaps Up Majority Stake in Habesha Cement",
+        "date": "2022-07-02"
+      },
+      {
+        "url": "http://www.ppc-reports.co.za/iar-2017/operations-review.php",
+        "title": "Operations review | PPC | Integrated report 2017",
+        "date": "unknown"
+      },
+      {
+        "url": "https://habeshacement.com/wp-content/uploads/2026/06/Annual-Report-2024.pdf",
+        "title": "HCSC_AR2024_Amharic Version_2C_V1",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/82186/",
+        "title": "ቁጥራቸው ያልታወቀ የሐበሻ ሲሚንቶ ፋብሪካ ሠራተኞች መታሰራቸው ተጠቆመ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/55343/",
+        "title": "ሐበሻ ሲሚንቶ በኃይል አቅርቦት ማነስ የተነሳ ለከፍተኛ ወጪና ኪሳራ መዳረጉን ገለጸ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/43569/",
+        "title": "ሐበሻ ሲሚንቶ በገጠመው የፀጥታ ችግር ማምረት አቆመ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/42338/",
+        "title": "‹‹ግባችን ሲሚንቶ አምርቶ ከመሸጥ በላይ ነው››",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/54624/",
+        "title": "ኢትዮጵያ ቡናና ሐበሻ ሲሚንቶ የስፖንሰርሺፕ ስምምነት አደረጉ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://habeshacement.com/about-habesha-cement/",
+        "title": "About Habesha Cement – HABESHA CEMENT",
+        "date": "unknown"
+      },
+      {
+        "url": "https://habeshacement.com/jobs/",
+        "title": "Jobs – HABESHA CEMENT",
+        "date": "unknown"
+      },
+      {
+        "url": "https://getasplc.com/history/",
+        "title": "Our History – GETAS PLC",
+        "date": "unknown"
+      },
+      {
+        "url": "https://habeshacement.com/governance/",
+        "title": "Governance – HABESHA CEMENT",
+        "date": "unknown"
+      }
+    ],
+    "builtAt": "2026-12-25T11:31:54.006Z",
+    "status": "built",
+    "notes": [
+      "1 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown.",
+      "Some sources disagree — conflicting values are shown side by side."
+    ]
+  },
+  "national-cement": {
+    "slug": "national-cement",
+    "name": "National Cement",
+    "amharicName": "ናሽናል ሲሚንቶ",
+    "aliases": [
+      "National Cement Share Company",
+      "National Cement S.C.",
+      "NCSC",
+      "National Cement Plant"
+    ],
+    "sector": "Cement & construction materials",
+    "facts": {
+      "overview": [
+        {
+          "value": "National Cement Share Company is a pioneer cement manufacturing and selling company in Ethiopia producing Ordinary Portland Cement (OPC), Pozzolanic Portland Cement (PPC), and Clinker.",
+          "quote": "National Cement Share Company is located in the Eastern part of Ethiopia, right at the entrance of Diredawa city at 515 km away from the capital city of Addis Ababa. The establishment of the current National Cement Share Company (NCSC), the former Diredawa Cement & Limestone Factory, dates back to 1936 G.C. Established by Italians, during occupation in 1936, and being the pioneering cement producing and selling factory in the country...",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "1936",
+          "quote": "The establishment of the current National Cement Share Company (NCSC), the former Diredawa Cement & Limestone Factory, dates back to 1936 G.C.",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Dire Dawa, Ethiopia",
+          "quote": "National Cement Share Company is located in the Eastern part of Ethiopia, right at the entrance of Diredawa city at 515 km away from the capital city of Addis Ababa.",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "West China Cement (through West International Holding) owns a 61.99% stake, operated together with local partner East African Mining Corporation PLC.",
+          "quote": "In 2022, the Group acquired a 61.99% stake in the 1.3-million ton-per-annum National Cement Plant, which it subsequently upgraded and now operates together with its local partner East African Mining Corporation PLC.",
+          "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700696.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [],
+      "leaders": [
+        {
+          "value": "Mr. Egziael Buzuayehu, Chief Executive Officer",
+          "quote": "Mr. Egziael Buzuayehu Chief Executive Officer",
+          "sourceUrl": "https://nationalcementsc.com/about.php?what=comp-struc",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mr. Amanuel Tadesse, D/CEO Plant Operations",
+          "quote": "Mr. Amanuel Tadesse D/CEO Plant Operations",
+          "sourceUrl": "https://nationalcementsc.com/about.php?what=comp-struc",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Dr. Biftu Mohammed, D/DCEO, Administration, Community & Facility",
+          "quote": "Dr. Biftu Mohammed D/DCEO, Administration,Community & Facility",
+          "sourceUrl": "https://nationalcementsc.com/about.php?what=comp-struc",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mr. Emishaw Menkir, Assistant to CFO (Finance Manager)",
+          "quote": "Mr. Emishaw Menkir Assistant to CFO (Finance Manager)",
+          "sourceUrl": "https://nationalcementsc.com/about.php?what=comp-struc",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "Dire Dawa, Ethiopia",
+          "quote": "National Cement Share Company is located in the Eastern part of Ethiopia, right at the entrance of Diredawa city at 515 km away from the capital city of Addis Ababa.",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Lemi Industrial Park, Amhara Region, Ethiopia",
+          "quote": "The Lemi plant, located in the Amhara Region approximately 150 km from Ethiopia’s capital Addis Ababa, is one of the largest and most modern single production facilities in Africa.",
+          "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700696.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Koka Grinding Plant",
+          "quote": "Incorporate, a couple of years ago, a new grinding plant, namely Koka Grinding Plant",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Offers job opportunities for 1,450 national citizens at its Dire Dawa operations.",
+          "quote": "At the moment, the company offers job opportunity for a total of 1450 national citizens, both at managerial and operational occupations.",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Lemi National Cement has an annual production capacity of 5 million tonnes and a daily clinker capacity of 10,000 tonnes.",
+          "quote": "Commissioned in September 2024, Lemi National Cement has an annual production capacity of five million tonnes of cement and a daily clinker manufacturing capacity of 10,000 tonnes",
+          "sourceUrl": "https://birrmetrics.com/west-china-cement-moves-to-expand-lemi-national-operations-after-repatriating-five-million-us-dollars/",
+          "sourceDate": "2026-12-14",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "OPC (Ordinary Portland Cement)",
+          "quote": "Currently, the factory supplies two cement products, namely: OPC (Ordinary Portland Cement) and PPC (Pozzolanic Portland Cement)",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "PPC (Pozzolanic Portland Cement)",
+          "quote": "Currently, the factory supplies two cement products, namely: OPC (Ordinary Portland Cement) and PPC (Pozzolanic Portland Cement)",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Clinker",
+          "quote": "It also supplies semi processed cement product called Clinker both for use as input for its grinding plant and for the external market as well.",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Lemi National Cement Factory officially inaugurated its plant in September 2024 in the presence of Prime Minister Abiy Ahmed.",
+          "quote": "Buzuayehu Tadele, Chairman of East African Holding and National Cement, said on Saturday, September 28, when the cement mill was officially inaugurated in the presence of Prime Minister Abiy Ahmed.",
+          "sourceUrl": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+          "sourceDate": "2024-10-07",
+          "confidence": "high"
+        },
+        {
+          "value": "National Cement Share Company provided over 1.2 million birr worth of educational supplies to eleven rural and urban primary schools in Dire Dawa.",
+          "quote": "የድሬዳዋ ናሽናል ሲሚንቶ አክሲዮን ማህበር ከአንድ ነጥብ ሁለት ሚሊየን ብር በላይ የሚያወጡ የትምህርት መማሪያ ቁሳቁሶችን በዛሬው እለት በገጠር እና በከተማ ለሚገኙ አስራ አንድ የአንደኛ ደረጃ ትምህርት ቤቶች ድጋፍ አድርጓል፡፡",
+          "sourceUrl": "https://diredawacommunication.org/2024/09/20/%e1%8b%a8%e1%8a%93%e1%88%bd%e1%8a%93%e1%88%8d-%e1%88%b2%e1%88%9a%e1%8a%95%e1%89%b6-%e1%8a%a0%e1%8a%ad%e1%88%b2%e1%8b%ae%e1%8a%95-%e1%88%9b%e1%88%85%e1%89%a0%e1%88%ad-%e1%89%a0%e1%8a%a0%e1%88%b5/",
+          "sourceDate": "2024-09-20",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [],
+      "expansion": [
+        {
+          "value": "Lemi National Cement Plc initiated preliminary procurement for a second production line at Lemi to potentially double annual manufacturing capacity to 10 million tonnes.",
+          "quote": "The Chinese cement giant’s Ethiopian joint venture has initiated preliminary procurement for a second production line at Lemi that could double the factory’s annual manufacturing capacity to 10 million tonnes.",
+          "sourceUrl": "https://birrmetrics.com/west-china-cement-moves-to-expand-lemi-national-operations-after-repatriating-five-million-us-dollars/",
+          "sourceDate": "2026-12-14",
+          "confidence": "high"
+        },
+        {
+          "value": "Lemi National Cement planned to expand further to increase output by double following a USD 600 million greenfield investment.",
+          "quote": "Lemi National Cement, which was the first to invest a significant amount in a greenfield project and formally opened a week ago, plans to expand further in order to increase its output by double.",
+          "sourceUrl": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+          "sourceDate": "2024-10-07",
+          "confidence": "high"
+        },
+        {
+          "value": "National Cement Share Company erected a new factory in Dire Dawa in December 2012 and incorporated the Koka Grinding Plant, expanding overall capacity.",
+          "quote": "Erect in Diredawa, alongside the old factory, a new factory, with state- of- the-art-technology, has been erected in December 2012. Incorporate, a couple of years ago, a new grinding plant, namely Koka Grinding Plant",
+          "sourceUrl": "https://nationalcementsc.com/about.php",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "West China Cement Limited",
+        "relationType": "parent-group",
+        "fact": {
+          "value": "West China Cement acquired a majority stake in National Cement and operates it as an overseas subsidiary/joint venture.",
+          "quote": "In 2022, the Group acquired a 61.99% stake in the 1.3-million ton-per-annum National Cement Plant, which it subsequently upgraded and now operates together with its local partner East African Mining Corporation PLC.",
+          "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700696.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "East African Mining Corporation PLC",
+        "relationType": "partner",
+        "fact": {
+          "value": "East African Mining Corporation PLC is a local partner operating National Cement and Lemi National Cement alongside West China Cement.",
+          "quote": "In 2022, the Group acquired a 61.99% stake in the 1.3-million ton-per-annum National Cement Plant, which it subsequently upgraded and now operates together with its local partner East African Mining Corporation PLC.",
+          "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700696.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "East African Holding",
+        "relationType": "owner",
+        "fact": {
+          "value": "East African Holding is an industrial conglomerate that formed a joint venture with West International Holding for the Lemi National Cement project.",
+          "quote": "The facility was built with a USD 600 million joint venture (JV) investment by the leading Ethiopian industrial conglomerate East African Holding and Hong Kong-based Western International Holdings.",
+          "sourceUrl": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+          "sourceDate": "2024-10-07",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://nationalcementsc.com/about.php",
+        "title": "Company Profile - National Cement Share Company",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700696.pdf",
+        "title": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700696.pdf",
+        "date": "unknown"
+      },
+      {
+        "url": "https://doc.irasia.com/listco/hk/westchinacement/announcement/a211018.pdf",
+        "title": "E215684A_West China Cement 1..3",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.westchinacement.com/en/ir/presentation/pre2608.pdf",
+        "title": "Project Simba - RSP",
+        "date": "unknown"
+      },
+      {
+        "url": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+        "title": "Lemi National Cement unveils ambitious expansion plans following historic $600 million greenfield investment | Capital Newspaper",
+        "date": "2024-10-07"
+      },
+      {
+        "url": "https://birrmetrics.com/west-china-cement-moves-to-expand-lemi-national-operations-after-repatriating-five-million-us-dollars/",
+        "title": "West China Cement Moves to Expand Lemi National Operations After Repatriating Five Million US Dollars",
+        "date": "2026-12-14"
+      },
+      {
+        "url": "https://www.worldcement.com/special-reports/17072025/built-to-withstand/",
+        "title": "Built To Withstand | World Cement",
+        "date": "2025-07-17"
+      },
+      {
+        "url": "https://diredawacommunication.org/2024/09/20/%e1%8b%a8%e1%8a%93%e1%88%bd%e1%8a%93%e1%88%8d-%e1%88%b2%e1%88%9a%e1%8a%95%e1%89%b6-%e1%8a%a0%e1%8a%ad%e1%88%b2%e1%8b%ae%e1%8a%95-%e1%88%9b%e1%88%85%e1%89%a0%e1%88%ad-%e1%89%a0%e1%8a%a0%e1%88%b5/",
+        "title": "የናሽናል ሲሚንቶ አክሲዮን ማህበር በአስተዳደሩ ስር ለሚገኙ አስራ አንድ ትምህርት ቤቶች ድጋፍ አደረገ – Dire Dawa Government Communications",
+        "date": "2024-09-20"
+      },
+      {
+        "url": "https://www.nationalcementsc.com/market.php?what=different",
+        "title": "What Makes NCSC Different from the rest? - National Cement Share Company",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eanationaldistribution.com/lemi-nc",
+        "title": "Lemi NC",
+        "date": "unknown"
+      },
+      {
+        "url": "https://nationalcementsc.com/about.php?what=comp-struc",
+        "title": "Company's Organizational Structure & Management Team - National Cement Share Company",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eastafricanholding.com/projects/national-cement-sc",
+        "title": "National Cement_Dire Dawa Plant",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eastafricanholding.com/projects/national-cement-plc",
+        "title": "National Cement _ Lemi Plant",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.nationalcementsc.com/",
+        "title": "Welcome to National Cement Share Company",
+        "date": "unknown"
+      }
+    ],
+    "builtAt": "2026-12-25T11:32:06.669Z",
+    "status": "built",
+    "notes": []
+  },
+  "midroc-ethiopia": {
+    "slug": "midroc-ethiopia",
+    "name": "MIDROC Ethiopia",
+    "amharicName": "ሚድሮክ ኢትዮጵያ",
+    "aliases": [
+      "MIDROC Ethiopia PLC",
+      "Mohammed International Development Research and Organization Companies",
+      "MIDROC",
+      "MIG"
+    ],
+    "sector": "Groups & manufacturing",
+    "facts": {
+      "overview": [
+        {
+          "value": "MIDROC Investment Group is one of Ethiopia's largest and most diversified private investment groups, operating across multiple business sectors including agriculture and agro-processing, manufacturing, mining, commerce, hotel and tourism, and construction real estate.",
+          "quote": "As one of the nation’s largest and most diversified investment groups, we operate across six key clusters: Agriculture & Agro-Processing, Manufacturing, Mining, Commerce, Hotel & Tourism, and Construction Real Estate.",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "1994",
+          "quote": "MIDROC Ethiopia was established in 1994.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/MIDROC",
+          "sourceDate": "2026-12-11",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [],
+      "ownership": [
+        {
+          "value": "MIDROC Ethiopia PLC is owned by Sheikh Mohammed Hussein Ali Al-Amoudi (75%) and Mrs. Sofia Saleh Al-Amoudi (25%).",
+          "quote": "As stated by the IFC, MIDROC Ethiopia PLC is owned by Sheikh Mohammed Hussein Ali Al-Amoudi (75%) and Mrs. Sofia Saleh Al-Amoudi (25%).",
+          "sourceUrl": "https://ewsdata.rightsindevelopment.org/temp/tmpANuSzZ/IFC-51174.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [],
+      "leaders": [
+        {
+          "value": "Mr. Feleke Tadesse (Deputy CEO, Agro Cluster)",
+          "quote": "1. Agro Cluster – Mr. Feleke Tadesse",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mr. Hussien Ahmed (Deputy CEO, Commerce Cluster)",
+          "quote": "2. Commerce cluster – Mr. Hussien Ahmed",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Zahra Abdulhadi (Deputy CEO, Construction and Real Estate)",
+          "quote": "3. Construction and Real Estate- Zahra Abdulhadi",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mr. Solomon Zewdu (Deputy CEO, Hospitality)",
+          "quote": "4. Hospitality – Mr. Solomon Zewdu",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mr. Akalewold Admassu (Deputy CEO, Manufacturing)",
+          "quote": "5. Manufacturing – Mr. Akalewold Admassu",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Mr. Dula Mekonen (Deputy CEO, Mining)",
+          "quote": "6. Mining – Mr. Dula Mekonen",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "Nani building, Near Ghion Hotel, Stadium, Addis Ababa Ethiopia",
+          "quote": "Address: Nani building, Near Ghion Hotel, Stadium, Addis Ababa Ethiopia",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "The group has created direct employment for approximately 72,000 to 74,000 employees.",
+          "quote": "Currently the group has created a direct employment opportunity for more than 72,000 employees.",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/wp-content/uploads/2025/02/MIG-Brochure-1.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "The group contains 45 companies organized under six clusters.",
+          "quote": "Currently the number of company’s under MIG reached 45.",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/about-us-l/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Dore gold and dimensional stones",
+          "quote": "MIDROC Investment Group, under its Mining Cluster, produces mainly Dore Gold and Dimensional Stones.",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/divi_mega_pro/our-products-and-services/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Tyre and tube, polypropylene bags, leather and leather products, food-grade tin cans, crown corks, PET preforms and closure caps, edible oil, bread, flour, dairy, pharmaceutical products, steel, paints, quartz reinforced plastic tiles, industrial fillers, concrete products, furniture, and aluminum products",
+          "quote": "Products including Tyre and Tube, Polypropylene (PP) bags , Leather and Leather products, Food grade Tin Cans , Crown Corks, High quality Pet Preform and Closure Caps , Edible Oil, Bread, Flour, Dairy , Pharmaceutical products, Steel , Decorative and protective paints, quartz reinforced plastic tiles, industrial fillers and concrete products, Household furniture and Aluminum products and partition walls and the like",
+          "sourceUrl": "https://www.midrocinvestmentgroup.com/divi_mega_pro/our-products-and-services/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "news": [],
+      "hiring": [
+        {
+          "value": "MIDROC Investment Group plans to increase its workforce from 80,000 to between 100,000 and 120,000 employees as part of upcoming mega projects.",
+          "quote": "MIDROC Investment Group plans to increase its workforce from 80,000 to as many as 120,000 as it prepares a new wave of mega projects, its founder and chairman, Sheikh Mohammed Hussein Ali Al-Amoudi, has announced.",
+          "sourceUrl": "https://birrmetrics.com/midroc-expansion-120000-jobs-target/",
+          "sourceDate": "2026-09-18",
+          "confidence": "high"
+        }
+      ],
+      "expansion": [
+        {
+          "value": "MIDROC Investment Group is developing Mohammedia Village in two phases, with the first phase approximately 95 percent complete as of December 2026.",
+          "quote": "MIDROC Investment Group says the first phase of its Mohammedia Village is about 95 per cent complete.",
+          "sourceUrl": "https://ethiopianbusinessreview.net/addis-ababa-leans-on-private-capital-to-bridge-cop32-bed-gap-as-midroc-village-nears-completion/",
+          "sourceDate": "2026-12-12",
+          "confidence": "high"
+        },
+        {
+          "value": "MIDROC Technology Group inaugurated three major expansion projects under Daylight Applied Technology Plc in August 2019, investing 229 million Br to expand crown cork, tin can, and glass bottle factories.",
+          "quote": "MIDROC Technology Group inaugurated the third major expansion project in a month, pushing the total investment for the projects to 574 million Br. In the latest round of expansion, the company invested 229 million Br to expand three factories under Daylight Applied Technology Plc",
+          "sourceUrl": "https://addisfortune.news/midroc-expands-three-plants-boosting-capacity",
+          "sourceDate": "2019-08-17",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "National Mining Corporation PLC",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "National Mining Corporation PLC is engaged in prospecting, exploration, development, production, and processing of minerals and dimension stones.",
+          "quote": "National Mining Corporation PLC: established in 1993; is engaged in prospecting, exploration, development, production and processing of minerals, dimension stones and mineral products.",
+          "sourceUrl": "https://www.theigc.org/sites/default/files/2010/09/An-Enterprise-Map-of-Ethiopia-English.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Starwood Hotels & Resorts Worldwide Inc.",
+        "relationType": "partner",
+        "fact": {
+          "value": "Starwood Hotels & Resorts operated the Sheraton Addis hotel following its commissioning.",
+          "quote": "Sheraton Addis: established in 1998; is a member of Starwood Hotels & Resorts Worldwide Inc.",
+          "sourceUrl": "https://www.theigc.org/sites/default/files/2010/09/An-Enterprise-Map-of-Ethiopia-English.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Marriott International",
+        "relationType": "partner",
+        "fact": {
+          "value": "Marriott International took over operations of the Sheraton Addis after acquiring Starwood.",
+          "quote": "In 2016, Marriot International acquired Starwood Hotel and Resort and took over operations of the Sheraton Addis.",
+          "sourceUrl": "https://ewsdata.rightsindevelopment.org/temp/tmpANuSzZ/IFC-51174.pdf",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://www.midrocinvestmentgroup.com/",
+        "title": "MIDROC Investment Group | Engaged in Agriculture, Agro-Processing, Manufacturing,, Mining, Hotel & Tourism , Construction and Commerce endeavors.",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.midrocinvestmentgroup.com/divi_mega_pro/our-products-and-services/",
+        "title": "Our Products and Services | MIDROC Investment Group",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.midrocinvestmentgroup.com/about-us-l/",
+        "title": "About Us – 3 | MIDROC Investment Group",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.theigc.org/sites/default/files/2010/09/An-Enterprise-Map-of-Ethiopia-English.pdf",
+        "title": "AN ENTERPRISE MAP OF ETHIOPIA",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ewsdata.rightsindevelopment.org/temp/tmpANuSzZ/IFC-51174.pdf",
+        "title": "Project Details PDF",
+        "date": "unknown"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/MIDROC",
+        "title": "MIDROC",
+        "date": "2026-12-11"
+      },
+      {
+        "url": "https://ethiopianbusinessreview.net/addis-ababa-leans-on-private-capital-to-bridge-cop32-bed-gap-as-midroc-village-nears-completion/",
+        "title": "Addis Ababa Leans on Private Capital to Bridge COP32 Bed Gap as MIDROC Village Nears Completion – Ethiopian Business Review",
+        "date": "2026-12-12"
+      },
+      {
+        "url": "https://wanza.midrocinvestmentgroup.com/about/",
+        "title": "About Us – Wanza Furnishings Industry Plc.",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.midrocinvestmentgroup.com/wp-content/uploads/2025/02/MIG-Brochure-1.pdf",
+        "title": "The High Level Organizational Structure of the Group",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/midroc-expands-three-plants-boosting-capacity",
+        "title": "MIDROC Expands Three Plants, Boosting Capacity",
+        "date": "2019-08-17"
+      },
+      {
+        "url": "https://www.yumpu.com/en/document/view/12325384/tiret-october-2012-issue-midroc-ethiopia",
+        "title": "TIRET October 2012 Issue - MIDROC Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.ifc.org/en/pressroom/2026/ifc-partners-with-midroc-ethiopia-to-expand-hospitality-create-jobs-and-strengthen",
+        "title": "IFC Partners with MIDROC Ethiopia to Expand Hospitality, Create Jobs, and Strengthen Ethiopia’s Tourism Economy",
+        "date": "2026-06-15"
+      },
+      {
+        "url": "https://birrmetrics.com/midroc-expansion-120000-jobs-target/",
+        "title": "MIDROC Expansion 120000 Jobs Target: Al-Amoudi Sets Vision",
+        "date": "2026-09-18"
+      },
+      {
+        "url": "https://www.oecd.org/en/publications/blended-finance-case-studies_2fb90b9a-en/cop32-as-a-catalyst-for-private-urban-investment-in-addis-ababa-ethiopia_f015725b-en.html",
+        "title": "COP32 as a catalyst for private urban investment in Addis Ababa, Ethiopia",
+        "date": "2026-12-07"
+      }
+    ],
+    "builtAt": "2026-12-25T11:32:20.275Z",
+    "status": "built",
+    "notes": [
+      "9 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown."
+    ]
+  },
+  "east-african-holding": {
+    "slug": "east-african-holding",
+    "name": "East African Holding",
+    "amharicName": "ኢስት አፍሪካ ሆልዲንግ",
+    "aliases": [
+      "East African Holding S.C.",
+      "East African Group",
+      "EAH",
+      "East African Holding S.Co."
+    ],
+    "sector": "Groups & manufacturing",
+    "facts": {
+      "overview": [
+        {
+          "value": "East African Holding Share Company is a family-owned, diversified industrial group operating lines spanning fast-moving consumer goods, agriculture and agro-processing, cement, coal mining, logistics, real estate, printing and packaging, and mining and energy.",
+          "quote": "East African Holding Share Company (EAH) is a family-owned, diversified industrial group headquartered in Addis Ababa, Ethiopia, whose stated roots go back to 1891 and whose operating lines today span fast-moving consumer goods (FMCG), agriculture and agro-processing, cement, coal mining, logistics, real estate, printing and packaging, and mining and energy.",
+          "sourceUrl": "https://www.edgepedia.org/east-african-holding",
+          "sourceDate": "2026-09-19",
+          "confidence": "high"
+        }
+      ],
+      "founded": [],
+      "headquarters": [],
+      "ownership": [
+        {
+          "value": "100% natural persons (family); not publicly listed",
+          "quote": "registry data show ownership held entirely by natural persons, consistent with family control; the entity is not publicly listed.",
+          "sourceUrl": "https://www.edgepedia.org/east-african-holding",
+          "sourceDate": "2026-09-19",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [],
+      "leaders": [
+        {
+          "value": "Buzuayehu Tadele Bizenu (Chairman) and Biru Wolde (CEO)",
+          "quote": "Buzuayehu Tadele Bizenu (chairman); Biru Wolde (CEO)",
+          "sourceUrl": "https://www.edgepedia.org/east-african-holding",
+          "sourceDate": "2026-09-19",
+          "confidence": "high"
+        }
+      ],
+      "locations": [],
+      "sizeSignals": [
+        {
+          "value": "More than 10,000 employees, over 16 companies, and more than 20 brands",
+          "quote": "The group reports more than 10,000 employees, over 16 companies, and more than 20 brands",
+          "sourceUrl": "https://www.edgepedia.org/east-african-holding",
+          "sourceDate": "2026-09-19",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "More than 20 brands spanning fast-moving consumer goods, agriculture, cement, and more.",
+          "quote": "The group reports more than 10,000 employees, over 16 companies, and more than 20 brands",
+          "sourceUrl": "https://www.edgepedia.org/east-african-holding",
+          "sourceDate": "2026-09-19",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "East African Holding received the Family Business Award at the Africa CEO Forum Awards 2026.",
+          "quote": "East African Holding has been honored with the Family Business Award at the Africa CEO Forum Awards 2026, recognizing more than a century of industrial leadership, resilience, and multigenerational stewardship.",
+          "sourceUrl": "https://www.eastafricanholding.com/blog-posts/east-african-holding-receives-family-business-award-at-africa-ceo-forum-awards-2026",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [],
+      "expansion": [
+        {
+          "value": "Lemi National Cement plans to expand further to increase its output by double, and the company plans to expand its prefabricated home plant and establish facilities for glass, gypsum, and related items at Lemi, as well as a factory in Melka Jebdu, Dire Dawa.",
+          "quote": "Lemi National Cement, which was the first to invest a significant amount in a greenfield project and formally opened a week ago, plans to expand further in order to increase its output by double.",
+          "sourceUrl": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+          "sourceDate": "2024-10-07",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Western International Holdings",
+        "relationType": "partner",
+        "fact": {
+          "value": "Joint venture partner in Lemi National Cement",
+          "quote": "The facility was built with a USD 600 million joint venture (JV) investment by the leading Ethiopian industrial conglomerate East African Holding and Hong Kong-based Western International Holdings.",
+          "sourceUrl": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+          "sourceDate": "2024-10-07",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Zoscales Partners",
+        "relationType": "partner",
+        "fact": {
+          "value": "Partner in Ethio-Asian Industries joint venture",
+          "quote": "Ethio-Asian Industries operates as a joint venture between Swiss private equity firm Zoscales Partners, East African Holding SC, and one private investor.",
+          "sourceUrl": "https://www.edgepedia.org/east-african-holding",
+          "sourceDate": "2026-09-19",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Lemi National Cement",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Direct subsidiary of East African Holding",
+          "quote": "Lemi National Cement | Ethiopia",
+          "sourceUrl": "https://www.gem.wiki/E100002015719",
+          "sourceDate": "2026-12-23",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "East African Mining Corporation",
+        "relationType": "subsidiary",
+        "fact": {
+          "value": "Direct subsidiary of East African Holding",
+          "quote": "East African Mining Corporation | Ethiopia",
+          "sourceUrl": "https://www.gem.wiki/E100002015719",
+          "sourceDate": "2026-12-23",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://www.edgepedia.org/east-african-holding",
+        "title": "East African Holding — Edgepedia",
+        "date": "2026-09-19"
+      },
+      {
+        "url": "https://ethiopianbusinessreview.net/we-have-plans-to-transform-in-to-multinational-company/",
+        "title": "“We have Plans to Transform in to Multinational Company.” – Ethiopian Business Review",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.africanleadershipmagazine.co.uk/biru-wolde-gujo-and-the-industrial-logic-reshaping-ethiopias-economy/",
+        "title": "Biru Wolde Gujo And The Industrial Logic Reshaping Ethiopia’s Economy - African Leadership Magazine",
+        "date": "2026-01-08"
+      },
+      {
+        "url": "https://capitalethiopia.com/2024/10/07/lemi-national-cement-unveils-ambitious-expansion-plans-following-historic-600-million-greenfield-investment/",
+        "title": "Lemi National Cement unveils ambitious expansion plans following historic $600 million greenfield investment | Capital Newspaper",
+        "date": "2024-10-07"
+      },
+      {
+        "url": "https://researchonline.lse.ac.uk/id/eprint/36390/1/An_enterprise_map_of_Ethiopia_%28LSE_RO%29.pdf",
+        "title": "An enterprise map of Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eastafricanholding.com/jobs",
+        "title": "Jobs",
+        "date": "unknown"
+      },
+      {
+        "url": "https://cms.forbesafrica.com/wp-content/uploads/2025/10/PRINT-PENRESA_FA-2025-5Pages-CP-v12-1-1-1.pdf",
+        "title": "Building a New Model for Coffee Farming in Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethio-jobs.net.et/vacancy-detail.php?id=58060",
+        "title": "Investment and Portfolio Director | Ethiojobs | Jobs in Ethiopia | Job at East African Holding",
+        "date": "2026-12-21"
+      },
+      {
+        "url": "https://ethiopianreporter.com/73759/",
+        "title": "የሲሚንቶና የአርማታ ብረት ፋብሪካ በ350 ሚሊዮን ዶላር ለመገንባት የመሠረት ድንጋይ ተቀመጠ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eastafricanholding.com/",
+        "title": "East African Holding",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eastafricanholding.com/our-story",
+        "title": "Our Story",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.eastafricanholding.com/blog-posts/east-african-holding-receives-family-business-award-at-africa-ceo-forum-awards-2026",
+        "title": "East African Holding Receives Family Business Award at Africa CEO Forum Awards 2026",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.gem.wiki/E100002015719",
+        "title": "East African Holding",
+        "date": "2026-12-23"
+      },
+      {
+        "url": "https://ethiopiazare.com/amharic/the-news-50/the-news/5569-%E1%8A%A2%E1%88%B5%E1%89%B5-%E1%8A%A0%E1%8D%8D%E1%88%AA%E1%8A%AB-%E1%88%86%E1%88%8D%E1%8B%B2%E1%8A%95%E1%8C%8D-%E1%8A%A890-%E1%89%A2%E1%88%8A%E1%8B%AE%E1%8A%95-%E1%89%A5%E1%88%AD-%E1%89%A0%E1%88%8B%E1%8B%AD-%E1%8B%88%E1%8C%AA-%E1%8B%A8%E1%88%9A%E1%8C%A0%E1%8B%AD%E1%89%85-%E1%8A%AE%E1%88%9D%E1%8D%95%E1%88%8C%E1%8A%AD%E1%88%B5-%E1%88%8A%E1%8C%88%E1%8A%90%E1%89%A3-%E1%8A%90%E1%8B%8D",
+        "title": "Ethiopia Zare - ኢስት አፍሪካ ሆልዲንግ ከ90 ቢሊዮን ብር በላይ ወጪ የሚጠይቅ ኮምፕሌክስ ሊገነባ ነው",
+        "date": "unknown"
+      }
+    ],
+    "builtAt": "2026-12-25T11:32:36.430Z",
+    "status": "built",
+    "notes": [
+      "3 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown."
+    ]
+  },
+  "east-african-bottling": {
+    "slug": "east-african-bottling",
+    "name": "East African Bottling",
+    "amharicName": "ኢስት አፍሪካ ቦትሊንግ",
+    "aliases": [
+      "East African Bottling Share Company",
+      "East African Bottling S.C.",
+      "Coca-Cola Ethiopia bottler",
+      "EABSC",
+      "East Africa Bottling S.C."
+    ],
+    "sector": "Groups & manufacturing",
+    "facts": {
+      "overview": [
+        {
+          "value": "East Africa Bottling Share Company (EABSC) bottles and distributes Coca-Cola, Fanta, Sprite, Schweppes, Novida, and Predator energy drink in Ethiopia.",
+          "quote": "EABSC bottles and distributes Coca-Cola, Fanta, Sprite, Schweppes, the non-alcoholic malt drink Novida and the Predator energy drink.",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      ],
+      "founded": [],
+      "headquarters": [],
+      "ownership": [
+        {
+          "value": "Fully owned by Coca-Cola Beverages Africa (CCBA) with some local shareholders.",
+          "quote": "CCBA is the major shareholder in EABSC. The chairman has small shares but EABSC is fully owned by CCBA.",
+          "sourceUrl": "https://ethiopianbusinessreview.net/keeping-the-faith/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [
+        {
+          "value": "Coca-Cola Beverages Africa (CCBA), which is controlled by Coca-Cola HBC.",
+          "quote": "Switzerland-based Coca-Cola HBC completed its 2.6 billion-dollar acquisition of 75pc of Coca-Cola Beverages Africa, the Ethiopian bottler's parent",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      ],
+      "leaders": [
+        {
+          "value": "Melkamu Abebe leads CCBA in Ethiopia.",
+          "quote": "As one of CCBA’s lead markets, Ethiopia is under the leadership of Melkamu Abebe.",
+          "sourceUrl": "https://www.ccbagroup.com/where-we-operate/ethiopia/",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "locations": [
+        {
+          "value": "Operates plants in Addis Abeba, Bahir Dar, Dire Dawa and Sebeta (partial list of 4 locations mentioned out of total facilities).",
+          "quote": "It runs plants in Addis Abeba, Bahir Dar, Dire Dawa and Sebeta.",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Employs more than 2,000 people across its operations in Ethiopia.",
+          "quote": "the Group operates five plants in Ethiopia and employs more than 2,000 people.",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Coca-Cola, Fanta, Sprite, Schweppes, Novida, and Predator energy drink.",
+          "quote": "EABSC bottles and distributes Coca-Cola, Fanta, Sprite, Schweppes, the non-alcoholic malt drink Novida and the Predator energy drink.",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Switzerland-based Coca-Cola HBC completed its 2.6 billion-dollar acquisition of 75pc of Coca-Cola Beverages Africa (CCBA), EABSC's parent, on November 27, 2026.",
+          "quote": "The Switzerland-based Coca-Cola HBC completed its 2.6 billion-dollar acquisition of 75pc of Coca-Cola Beverages Africa (CCBA), EABSC's parent, in a deal concluded abroad on November 27, 2026.",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [
+        {
+          "value": "Invited qualified and experienced candidates to apply for 7 job vacancies in Ethiopia in December 2026.",
+          "quote": "East Africa Bottling S.C., part of Coca-Cola Beverages Africa (CCBA), invites qualified and experienced candidates to apply for 7 job vacancies in Ethiopia.",
+          "sourceUrl": "https://bina.et/jobs/coca-cola-beverages-africa-east-africa-bottling-s-c-7-job-vacancies-20",
+          "sourceDate": "2026-12-12",
+          "confidence": "high"
+        }
+      ],
+      "expansion": [
+        {
+          "value": "Investing 300 million dollars in the next three or four years for expansion projects, including new facilities in Sebeta and Hawassa.",
+          "quote": "We will invest 300 million dollars in the next three or four years for the expansion of projects.",
+          "sourceUrl": "https://www.thereporterethiopia.com/11000/",
+          "sourceDate": "2021-03-06",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Coca-Cola Beverages Africa (CCBA)",
+        "relationType": "parent-group",
+        "fact": {
+          "value": "CCBA is the parent company of East Africa Bottling Share Company.",
+          "quote": "Coca-Cola Beverages Africa (CCBA), EABSC's parent",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "Ambo Mineral Water Share Company",
+        "relationType": "other",
+        "fact": {
+          "value": "Ambo Mineral Water is a sister subsidiary operating under the same group.",
+          "quote": "With Ambo Mineral Water, a sister subsidiary, the Group operates five plants in Ethiopia",
+          "sourceUrl": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+          "sourceDate": "2026-12-06",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://addisfortune.news/east-africa-bottling-changes-owners-abroad-tax-claim-uncertain",
+        "title": "East Africa Bottling Changes Owners Abroad, Tax Claim Uncertain",
+        "date": "2026-12-06"
+      },
+      {
+        "url": "https://ethiopianbusinessreview.net/keeping-the-faith/",
+        "title": "Keeping the Faith – Ethiopian Business Review",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ecae.org.et/?page_id=764",
+        "title": "Certified Companies – Soft Drinks and Juice – Ethiopian Conformity Assessment Enterprise",
+        "date": "unknown"
+      },
+      {
+        "url": "https://abaytimes.com/business/coca-cola-hbc-buys-control-of-ethiopian-bottlers-parent",
+        "title": "Coca-Cola HBC buys control of Ethiopian bottlers' parent",
+        "date": "2026-12-05"
+      },
+      {
+        "url": "https://www.thereporterethiopia.com/11000/",
+        "title": "Coca-Cola’s Optimistic Strides In Ethiopia | The Reporter Ethiopia",
+        "date": "2021-03-06"
+      },
+      {
+        "url": "https://capitalethiopia.com/2026/12/06/coca-cola-hbc-completes-2-6b-acquisition-of-ccba-bringing-ethiopias-largest-bottler-under-new-ownership/",
+        "title": "Coca-Cola HBC completes $2.6B acquisition of CCBA, bringing Ethiopia’s largest bottler under new ownership | Capital Newspaper",
+        "date": "2026-12-06"
+      },
+      {
+        "url": "https://bina.et/jobs/coca-cola-beverages-africa-east-africa-bottling-s-c-7-job-vacancies-20",
+        "title": "2026 vacancy",
+        "date": "2026-12-12"
+      },
+      {
+        "url": "https://ethiopianreporter.com/73227/",
+        "title": "ኮካኮላ የውጭ ምንዛሪ ባለማግኘቱ የማስፋፊያ ግንባታ ማከናወን አልቻልኩም አለ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethiopianreporter.com/66896/",
+        "title": "ኮካ-ኮላ ፋብሪካ የስኳር ፋብሪካዎችን ለመግዛት እንደሚወዳደር አስታወቀ",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisbiz.com/business-news/505-east-africa-bottling-to-introduce-dasani-water-to-ethiopia/",
+        "title": "East Africa Bottling to Introduce Dasani Water to Ethiopia | AddisBiz.com",
+        "date": "2014-10-30"
+      },
+      {
+        "url": "https://shega.co/news/machine-automation-leads-to-hundreds-losing-jobs-at-moha-manufacturing-plant-addis-ababa",
+        "title": "Automation Results in Hundreds Losing Jobs at Moha Manufacturing Plant - Shega",
+        "date": "2024-03-21"
+      },
+      {
+        "url": "https://www.ccbagroup.com/where-we-operate/ethiopia/",
+        "title": "Ethiopia - CCBA",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.thereporterethiopia.com/11166/",
+        "title": "Co-founder Of East African Bottling Wins Court Injunction | The Reporter Ethiopia",
+        "date": "2021-04-10"
+      },
+      {
+        "url": "https://ethiopianembassy.be/?p=13317",
+        "title": "Coca-Cola to Invest $300 Million and set up a new factory in Ethiopia – Embassy of Ethiopia,",
+        "date": "2019-06-28"
+      }
+    ],
+    "builtAt": "2026-12-25T11:32:47.314Z",
+    "status": "built",
+    "notes": [
+      "3 extracted fact(s) were rejected by validation (missing quote, quote not found in cited source, unknown source, or non-public source) and are not shown."
+    ]
+  },
+  "repi-soap-detergent": {
+    "slug": "repi-soap-detergent",
+    "name": "Repi Soap & Detergent",
+    "amharicName": "ሬጲ ሳሙና",
+    "aliases": [
+      "Repi Soap and Detergent PLC",
+      "Repi-Wilmar",
+      "Repi Soap & Detergent S.C.",
+      "Repi Soap Factory",
+      "Binali Ethiopia Share Company",
+      "Bianil Ethiopia Share Company"
+    ],
+    "sector": "Groups & manufacturing",
+    "facts": {
+      "overview": [
+        {
+          "value": "An Ethiopian manufacturer of soap, detergents, and household cleaning products",
+          "quote": "Repi Soap & Detergent is an Ethiopian manufacturer of soap, detergents and household cleaning products.",
+          "sourceUrl": "https://alion.io/company/repi-soap-and-detergent",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "founded": [
+        {
+          "value": "1974",
+          "quote": "1974 Repi soap & detergent S.C established under the name of Binali Ethiopia Share Company",
+          "sourceUrl": "https://repieth.com/who-we-are.html",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "headquarters": [
+        {
+          "value": "Addis Ababa, Ethiopia",
+          "quote": "Addis Ababa, Ethiopia",
+          "sourceUrl": "https://alion.io/company/repi-soap-and-detergent",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "ownership": [
+        {
+          "value": "Wilmar International Limited acquired 50% ownership in July 2014",
+          "quote": "In July, 2014 Wilmar International a Singapore based Agro Business group acquired 50% ownership in the company.",
+          "sourceUrl": "https://www.ethyp.com/company/336582/REPI_SOAP_AND_DETERGENT_SC",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "parentGroup": [],
+      "leaders": [],
+      "locations": [
+        {
+          "value": "Addis Ababa, Ethiopia",
+          "quote": "Addis Ababa, Ethiopia",
+          "sourceUrl": "https://alion.io/company/repi-soap-and-detergent",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "sizeSignals": [
+        {
+          "value": "Estimated 201-500 employees",
+          "quote": "Employees 201-500 estimated range",
+          "sourceUrl": "https://alion.io/company/repi-soap-and-detergent",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "products": [
+        {
+          "value": "Largo",
+          "quote": "Repi Soap & Detergent SC continues as the dominant player in laundry care in 2025 with 27% share, sustained by its Largo brand",
+          "sourceUrl": "https://lp.euromonitor.com/laundry-care-in-ethiopia/report",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Diva soap and Tiffany beauty soap",
+          "quote": "Diva soap and Tiffany beauty soap are produced as a soap product.",
+          "sourceUrl": "https://www.scribd.com/document/684920952/new-paper-1234",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "ROL (Bio & All-in-1), Ajax scouring powder (VIM), and Essex",
+          "quote": "Powder detergents include ROL (Bio & All-in-1), Ajax scouring powder (VIM) and Essex.",
+          "sourceUrl": "https://www.scribd.com/document/684920952/new-paper-1234",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        }
+      ],
+      "news": [
+        {
+          "value": "Issued a tender to procure 42,000 kg of washed industrial salt per month for one year",
+          "quote": "ረጲ ሳሙናና ዲተርጀንት ኃ/የተ/የግ/ማህበር ለምርቶች ግባትነት የሚውል የታጠበ ኢንዱስትሪያል ጨው (Industrial Salt) በጨረታ አወዳድሮ መግዛት ይፈልጋል",
+          "sourceUrl": "https://tenders.qelal.et/tender-6b169c5a0a538adde6000001/",
+          "sourceDate": "2026-12-07",
+          "confidence": "high"
+        },
+        {
+          "value": "Noted by Addis Fortune as being in business for over 50 years with a 48,000 tonnes annual production",
+          "quote": "New procurement rules did not shake up those already getting a slice of the pie like Repi Soap & Detergent Plc, in business for over 50 years. With a 48,000tns annual production",
+          "sourceUrl": "https://addisfortune.news/fed-procurement-push-aims-to-fuel-industrial-growth",
+          "sourceDate": "2024-03-23",
+          "confidence": "high"
+        }
+      ],
+      "hiring": [
+        {
+          "value": "Hiring 14 open roles including QA Analyst, Production Quality Control Technician, and Maintenance Planner",
+          "quote": "Repi Soap & Detergent PLC vacancies 2026 – 14 open jobs",
+          "sourceUrl": "https://bina.et/employer/repi-soap-detergent-plc",
+          "sourceDate": "unknown",
+          "confidence": "high"
+        },
+        {
+          "value": "Hiring Assistant Operator (I,II,III)",
+          "quote": "Assistant Operator (I,II,III)",
+          "sourceUrl": "https://ethio-jobs.net.et/vacancy-detail.php?id=56161",
+          "sourceDate": "2026-12-01",
+          "confidence": "high"
+        },
+        {
+          "value": "Hiring Procurement Head-Raw Material",
+          "quote": "Procurement Head-Raw Material – Repi Soap & Detergent PLC",
+          "sourceUrl": "https://bina.et/jobs/procurement-head-raw-material-repi-soap-detergent",
+          "sourceDate": "2026-11-02",
+          "confidence": "high"
+        }
+      ],
+      "expansion": [
+        {
+          "value": "Signed a joint investment agreement for upgrading an existing manufacturing facility in Sebeta Road, Kolfe Karenio Sub City and building a new integrated manufacturing complex in Dima, Sebeta Town, Oromia Region",
+          "quote": "Repi Soap and Detergent S. Co. (Repi) and Wilmar International Limited (Wilmar) have signed a joint investment agreement for the upgrading of an existing manufacturing facility in Sebeta Road, Kolfe Karenio Sub City and building of a new integrated manufacturing complex in Dima, Sebeta Town, Oromia Region in Ethiopia",
+          "sourceUrl": "https://media-wilmar.todayir.com/20%20Jun%202014%20Repi%20Soap%20and%20Detergent%20S.%20Co.%20and%20Wilmar%20International%20Limited%20to%20undertake%20a%2050%2050%20Joint%20Investment%20in%20Ethiopia.pdf",
+          "sourceDate": "2014-06-20",
+          "confidence": "high"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "relatedName": "Wilmar International Limited",
+        "relationType": "partner",
+        "fact": {
+          "value": "Entered into a 50:50 joint investment agreement with Repi Soap and Detergent S. Co.",
+          "quote": "Repi Soap and Detergent S. Co. (Repi) and Wilmar International Limited (Wilmar) have signed a joint investment agreement for the upgrading of an existing manufacturing facility in Sebeta Road, Kolfe Karenio Sub City and building of a new integrated manufacturing complex in Dima, Sebeta Town, Oromia Region in Ethiopia that will house an edible oil refinery and packing plant, production plants for specialty fats, soft oils, soaps and detergents, as well as a facility for sesame seed processing. Repi and Wilmar will each have a 50% participation in the joint investment.",
+          "sourceUrl": "https://media-wilmar.todayir.com/20%20Jun%202014%20Repi%20Soap%20and%20Detergent%20S.%20Co.%20and%20Wilmar%20International%20Limited%20to%20undertake%20a%2050%2050%20Joint%20Investment%20in%20Ethiopia.pdf",
+          "sourceDate": "2014-06-20",
+          "confidence": "high"
+        }
+      },
+      {
+        "relatedName": "AL-SAM Private Limited Company",
+        "relationType": "other",
+        "fact": {
+          "value": "Sister company of AL-SAM Private Limited Company",
+          "quote": "Repi is a sister company of AL-SAM Private Limited Company, incorporated and existing under the laws of the Democratic Republic of Ethiopia.",
+          "sourceUrl": "https://media-wilmar.todayir.com/20%20Jun%202014%20Repi%20Soap%20and%20Detergent%20S.%20Co.%20and%20Wilmar%20International%20Limited%20to%20undertake%20a%2050%2050%20Joint%20Investment%20in%20Ethiopia.pdf",
+          "sourceDate": "2014-06-20",
+          "confidence": "high"
+        }
+      }
+    ],
+    "conflicts": [],
+    "sourcesUsed": [
+      {
+        "url": "https://lp.euromonitor.com/laundry-care-in-ethiopia/report",
+        "title": "Laundry Care in Ethiopia | Market Research Report | Euromonitor",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.scribd.com/document/684920952/new-paper-1234",
+        "title": "Repi Soap and Detergent Internship Report | PDF | Surfactant | Sodium Hydroxide",
+        "date": "unknown"
+      },
+      {
+        "url": "https://media-wilmar.todayir.com/20%20Jun%202014%20Repi%20Soap%20and%20Detergent%20S.%20Co.%20and%20Wilmar%20International%20Limited%20to%20undertake%20a%2050%2050%20Joint%20Investment%20in%20Ethiopia.pdf",
+        "title": "Asset Acquisitions and D... Investment in Ethiopia",
+        "date": "unknown"
+      },
+      {
+        "url": "https://addisfortune.news/fed-procurement-push-aims-to-fuel-industrial-growth",
+        "title": "Fed Procurement Push Aims to Fuel Industrial Growth",
+        "date": "2024-03-23"
+      },
+      {
+        "url": "https://bina.et/jobs/procurement-head-raw-material-repi-soap-detergent",
+        "title": "Procurement Head-Raw Material – Repi Soap & Detergent PLC",
+        "date": "2026-11-02"
+      },
+      {
+        "url": "https://getchereta.com/tender/list?companyId=951",
+        "title": "REPI SOAP AND DETERGENT S.C (ረጲ ሣሙናና ዲተርጀንት ኃ/የተ/የግ/ማ) Tenders and Bids | GetChereta",
+        "date": "unknown"
+      },
+      {
+        "url": "https://businesses.et/business/repi-soap-and-detergent-sc",
+        "title": "Repi Soap and Detergent S.c. Phone Number, Booking & Address",
+        "date": "unknown"
+      },
+      {
+        "url": "https://ethio-jobs.net.et/vacancy-detail.php?id=56161",
+        "title": "Assistant Operator (I,II,III) | Ethiojobs | Jobs in Ethiopia | Job at Repi Soap & Detergent PLC",
+        "date": "2026-12-01"
+      },
+      {
+        "url": "https://alion.io/company/repi-soap-and-detergent",
+        "title": "Repi Soap & Detergent: 7 Jobs & Salaries (2026) | Alion",
+        "date": "unknown"
+      },
+      {
+        "url": "https://prestasisawit.mpob.gov.my/en/palmnews/news/19017",
+        "title": "Prestasi Sawit Malaysia",
+        "date": "2015-05-20"
+      },
+      {
+        "url": "https://repieth.com/who-we-are.html",
+        "title": "Repi Wilmar",
+        "date": "unknown"
+      },
+      {
+        "url": "https://www.ethyp.com/company/336582/REPI_SOAP_AND_DETERGENT_SC",
+        "title": "Repi Soap and Detergent S.c. - Addis Ababa, Ethiopia - Contact Number, Email Address",
+        "date": "unknown"
+      },
+      {
+        "url": "https://bina.et/employer/repi-soap-detergent-plc",
+        "title": "Repi Soap & Detergent PLC vacancies 2026 – 12 open jobs",
+        "date": "unknown"
+      },
+      {
+        "url": "https://tenders.qelal.et/tender-6b169c5a0a538adde6000001/",
+        "title": "ረጲ ሳሙናና ዲተርጀንት ኃ/የተ/የግ/ማህበር ለምርቶች ግባትነት የሚውል የታጠበ ኢንዱስትሪያል ጨው (Industrial Salt) በጨረታ አወዳድሮ መግዛት ይፈልጋል",
+        "date": "2026-12-07"
+      }
+    ],
+    "builtAt": "2026-12-25T11:33:00.351Z",
+    "status": "built",
+    "notes": [
+      "Audit cleanup: removed 2015 MD from current leaders, corrected AL-SAM relation from parent-group to sister company, removed undated Scribd ownership claim."
+    ]
+  }
+}

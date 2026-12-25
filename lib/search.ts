@@ -21,7 +21,8 @@ export interface RetrievedSource {
   content: string;
 }
 
-export const BLOCKED_DOMAINS = ["facebook.com", "linkedin.com", "instagram.com"];
+export const BLOCKED_DOMAINS = ["facebook.com", "linkedin.com", "instagram.com", "brand.com"];
+export const BLOCKED_URL_PATTERNS = ["exa.ai/library"];
 
 export type SearchProvider = "exa" | "tavily-key" | "tavily-keyless";
 
@@ -48,7 +49,11 @@ export function searchProviderLabel(provider: SearchProvider): string {
 }
 
 function isBlocked(url: string): boolean {
-  return BLOCKED_DOMAINS.some((b) => url.includes(b));
+  const lower = url.toLowerCase();
+  return (
+    BLOCKED_DOMAINS.some((b) => lower.includes(b)) ||
+    BLOCKED_URL_PATTERNS.some((p) => lower.includes(p))
+  );
 }
 
 function isoDate(value?: string | null): string {

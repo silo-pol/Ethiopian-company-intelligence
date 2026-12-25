@@ -52,6 +52,13 @@ const RESPONSE_SCHEMA = {
   required: ["facts", "relationships"],
 };
 
+export const MAX_SOURCE_CONTENT_CHARS = 4500;
+
+/** The exact slice of retrieved source text sent to Gemini for extraction. */
+export function sourceTextForGemini(source: Pick<RetrievedSource, "content">): string {
+  return source.content.slice(0, MAX_SOURCE_CONTENT_CHARS);
+}
+
 export async function extractWithGemini(
   companyName: string,
   sources: RetrievedSource[],
@@ -61,7 +68,7 @@ export async function extractWithGemini(
   const sourceBlock = sources
     .map(
       (s, i) =>
-        `--- SOURCE ${i + 1} ---\nURL: ${s.url}\nTITLE: ${s.title}\nDATE: ${s.date}\nCONTENT:\n${s.content.slice(0, 4500)}`,
+        `--- SOURCE ${i + 1} ---\nURL: ${s.url}\nTITLE: ${s.title}\nDATE: ${s.date}\nCONTENT:\n${sourceTextForGemini(s)}`,
     )
     .join("\n\n");
 
@@ -70,8 +77,13 @@ export async function extractWithGemini(
 STRICT RULES:
 - Use ONLY information stated in the sources. Never use your own knowledge.
 - Every fact MUST have: value, sourceUrl (copied EXACTLY from a source URL below), sourceDate (the source DATE, or "unknown"), quote (a short exact snippet from that source supporting the fact), confidence.
+- Prefer official company websites, established Ethiopian/international news, and government or regulatory notices over directories or wiki summaries.
+- Always include a short factual "overview" ("What it does") supported by the sources whenever available.
 - If a field is not supported by the sources, return an empty array for it. "Not found" is correct; guessing is forbidden.
 - If sources disagree (e.g. different founding years), include BOTH facts. Do not choose.
+- For "leaders", include only current leaders based on the most recent dated source; do NOT list a former or superseded CEO/executive as a current leader.
+- If a source mentions a total count larger than the list it names (e.g. says "seven cities" but names six), note in value that the list is partial.
+- Do not include unverified legal allegations or lawsuits naming private individuals.
 - Do not include phone numbers, personal emails, or private individuals' personal details. Company leaders' names and roles are fine.
 - Watch out for similarly named companies: only include facts clearly about "${companyName}".
 - relationships: parent group, subsidiaries, owners, partners mentioned in sources, each with its own fact+quote.
